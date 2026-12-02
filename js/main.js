@@ -2,41 +2,61 @@
  * MSK STUDIO - Interactive Features & Dynamic Engine
  */
 
-document.addEventListener("DOMContentLoaded", () => {
+let ACTIVE_STUDIO_CONFIG = typeof STUDIO_CONFIG !== "undefined" ? { ...STUDIO_CONFIG } : {};
+
+document.addEventListener("DOMContentLoaded", async () => {
     initHeader();
     initParticleCanvas();
     initTypewriter();
     initServices();
     initBeforeAfterSlider();
-    initPortfolio();
+    await initStudioConfigLinks();
+    await initPortfolio();
     initPriceEstimator();
     initTestimonials();
     initFaqAccordion();
     initLightbox();
     initInquiryForm();
     initTiltEffect();
-    initStudioConfigLinks();
 });
 
 /* ==========================================================================
-   1. Setup Links & Info from STUDIO_CONFIG
+   1. Setup Links & Info from Cloud + Local + STUDIO_CONFIG
    ========================================================================== */
 async function initStudioConfigLinks() {
+    let cloudSnap = null;
     let customConfig = {};
+    let customLogo = null;
+
     if (window.MSK_STORAGE) {
-        customConfig = await window.MSK_STORAGE.getSetting("customConfig", {}) || {};
-        const customLogo = await window.MSK_STORAGE.getSetting("customLogo", null);
+        try {
+            cloudSnap = await window.MSK_STORAGE.loadCloudSnapshot();
+        } catch (e) {
+            console.warn("Cloud snapshot skipped:", e);
+        }
+
+        const localConfig = (await window.MSK_STORAGE.getSetting("customConfig", {})) || {};
+        customConfig = {
+            ...((cloudSnap && cloudSnap.customConfig) || {}),
+            ...localConfig
+        };
+
+        const localLogo = await window.MSK_STORAGE.getSetting("customLogo", null);
+        customLogo = localLogo || (cloudSnap && cloudSnap.customLogo) || null;
         if (customLogo) {
             const logoImgs = document.querySelectorAll("#siteHeaderLogo, #siteFooterLogo");
-            logoImgs.forEach(img => img.src = customLogo);
+            logoImgs.forEach(img => { img.src = customLogo; });
         }
     }
 
-    const mergedConfig = { ...STUDIO_CONFIG, ...customConfig };
+    ACTIVE_STUDIO_CONFIG = {
+        ...(typeof STUDIO_CONFIG !== "undefined" ? STUDIO_CONFIG : {}),
+        ...customConfig
+    };
 
     // Replace WhatsApp links
     const whatsappElements = document.querySelectorAll(".dynamic-whatsapp-link");
-    const waUrl = `https://wa.me/${mergedConfig.whatsappNumber}?text=${encodeURIComponent("Vanakkam MSK Studio! I saw your website and would like to inquire about your design services.")}`;
+    const waUrl = `https://wa.me/${ACTIVE_STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent("Vanakkam MSK Studio! I saw your website and would like to inquire about your design services.")}`;
     
     whatsappElements.forEach(el => {
         el.href = waUrl;
@@ -44,24 +64,32 @@ async function initStudioConfigLinks() {
         el.rel = "noopener noreferrer";
     });
 
-    // Replace Instagram links
+    // Replace Instagram links & handle
     const instaElements = document.querySelectorAll(".dynamic-insta-link");
     instaElements.forEach(el => {
-        el.href = mergedConfig.instagramUrl;
+        el.href = ACTIVE_STUDIO_CONFIG.instagramUrl;
         el.target = "_blank";
         el.rel = "noopener noreferrer";
     });
+    document.querySelectorAll(".dynamic-insta-handle").forEach(el => {
+        el.textContent = ACTIVE_STUDIO_CONFIG.instagramHandle || "@__msk__studio__";
+    });
 
-    // Replace phone displays
+    // Replace phone & location displays
     const phoneDisplayElements = document.querySelectorAll(".dynamic-phone-display");
     phoneDisplayElements.forEach(el => {
-        el.textContent = mergedConfig.defaultPhoneDisplay;
+        el.textContent = `${ACTIVE_STUDIO_CONFIG.defaultPhoneDisplay} (Fastest Response)`;
+    });
+    document.querySelectorAll(".dynamic-location-display").forEach(el => {
+        if (ACTIVE_STUDIO_CONFIG.location) {
+            el.textContent = ACTIVE_STUDIO_CONFIG.location;
+        }
     });
 
     // Dynamic stats
     const statsContainer = document.getElementById("heroStatsRow");
-    if (statsContainer && mergedConfig.stats) {
-        statsContainer.innerHTML = mergedConfig.stats.map(s => `
+    if (statsContainer && ACTIVE_STUDIO_CONFIG.stats) {
+        statsContainer.innerHTML = ACTIVE_STUDIO_CONFIG.stats.map(s => `
             <div class="stat-item">
                 <h3>${s.value}</h3>
                 <p>${s.label}</p>
@@ -359,21 +387,48 @@ async function initPortfolio() {
     const paginationContainer = document.getElementById("portfolioPagination");
     if (!grid) return;
 
-    // Load custom uploads from storage if available
-    let customItems = [];
+    // Load custom uploads from Cloud Snapshot + local storage
+    let cloudItems = [];
+    let localItems = [];
+    let deletedIds = new Set();
+
     if (window.MSK_STORAGE) {
         try {
-            customItems = await window.MSK_STORAGE.getAllPortfolio();
+            const cloudSnap = await window.MSK_STORAGE.loadCloudSnapshot();
+            if (cloudSnap && Array.isArray(cloudSnap.portfolioItems)) {
+                cloudItems = cloudSnap.portfolioItems;
+            }
+            localItems = await window.MSK_STORAGE.getAllPortfolio();
+            const delList = (await window.MSK_STORAGE.getSetting("deletedCloudIds", [])) || [];
+            deletedIds = new Set(delList.map(Number));
         } catch (e) {
             console.warn("Storage load:", e);
         }
     }
 
     const defaultItems = typeof PORTFOLIO_ITEMS !== "undefined" ? PORTFOLIO_ITEMS : [];
-    CURRENT_ALL_PORTFOLIO = [
-        ...customItems.map(item => ({ ...item, isCustom: true })),
-        ...defaultItems.map(item => ({ ...item, isCustom: false }))
-    ];
+
+    // Deduplicate: Local edits > Cloud items > Built-in presets
+    const mergedMap = new Map();
+    localItems.forEach(item => {
+        if (!deletedIds.has(Number(item.id))) {
+            mergedMap.set(String(item.id), { ...item, isCustom: true });
+        }
+    });
+    cloudItems.forEach(item => {
+        const key = String(item.id);
+        if (!deletedIds.has(Number(item.id)) && !mergedMap.has(key)) {
+            mergedMap.set(key, { ...item, isCustom: true });
+        }
+    });
+    defaultItems.forEach(item => {
+        const key = String(item.id);
+        if (!mergedMap.has(key)) {
+            mergedMap.set(key, { ...item, isCustom: false });
+        }
+    });
+
+    CURRENT_ALL_PORTFOLIO = Array.from(mergedMap.values());
 
     function renderItems(filter = "all", page = 1) {
         currentFilterCategory = filter;
@@ -403,7 +458,7 @@ async function initPortfolio() {
         grid.innerHTML = pageItems.map(item => `
             <div class="portfolio-item ${item.ratio ? 'ratio-' + item.ratio : 'ratio-auto'}" onclick="openLightbox('${item.id}')">
                 <div class="portfolio-img-wrap ${item.ratio ? 'ratio-' + item.ratio : 'ratio-auto'}">
-                    <img src="${item.image}" alt="${item.title}" loading="lazy">
+                    <img src="${item.image}" ${item.cloudUrl ? `onerror="if(this.src !== '${item.cloudUrl}') this.src='${item.cloudUrl}';"` : ''} alt="${item.title}" loading="lazy">
                     <span class="portfolio-tag-pill">${item.tag || 'MSK Art'}</span>
                     <span class="portfolio-badge-pill">${item.badge || 'Featured'}</span>
                     <div class="portfolio-overlay">
@@ -413,6 +468,13 @@ async function initPortfolio() {
                             <span class="btn btn-secondary btn-sm" style="font-size: 0.8rem; padding: 0.45rem 1rem;">Full View 🔍</span>
                         </div>
                     </div>
+                </div>
+                <div class="portfolio-card-meta">
+                    <div class="portfolio-card-meta-text">
+                        <h4 class="portfolio-card-meta-title">${item.title}</h4>
+                        <p class="portfolio-card-meta-sub">${item.subtitle || item.tag || 'MSK Studio Creation'}</p>
+                    </div>
+                    <span class="portfolio-card-zoom-pill" aria-hidden="true">🔍</span>
                 </div>
             </div>
         `).join("");
@@ -556,7 +618,7 @@ function initPriceEstimator() {
 ━━━━━━━━━━━━━━━━━
 Please guide me on sending photos/files and payment details!`;
 
-            const waLink = `https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+            const waLink = `https://wa.me/${ACTIVE_STUDIO_CONFIG.whatsappNumber || STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
             waOrderBtn.href = waLink;
         }
     }
@@ -677,14 +739,23 @@ window.openLightbox = function(itemId) {
     const imgEl = document.getElementById("lightboxImg");
     const titleEl = document.getElementById("lightboxTitle");
     const tagEl = document.getElementById("lightboxTag");
+    const orderBtn = document.getElementById("lightboxOrderBtn");
     
     const item = CURRENT_ALL_PORTFOLIO.find(p => String(p.id) === String(itemId)) || 
                  (typeof PORTFOLIO_ITEMS !== "undefined" ? PORTFOLIO_ITEMS.find(p => String(p.id) === String(itemId)) : null);
 
     if (modal && item) {
+        imgEl.onerror = item.cloudUrl ? () => { if (imgEl.src !== item.cloudUrl) imgEl.src = item.cloudUrl; } : null;
         imgEl.src = item.image;
         titleEl.textContent = item.title;
         tagEl.textContent = `${item.tag || 'Artwork'} • ${item.badge || 'MSK Studio'}`;
+        if (orderBtn) {
+            const waNum = ACTIVE_STUDIO_CONFIG.whatsappNumber || STUDIO_CONFIG.whatsappNumber;
+            const msg = `Vanakkam MSK Studio! I liked "${item.title}" (${item.tag || item.category}) on your website and want to order a similar design.`;
+            orderBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+            orderBtn.target = "_blank";
+            orderBtn.rel = "noopener noreferrer";
+        }
         modal.classList.add("active");
         document.body.style.overflow = "hidden";
     }
@@ -728,7 +799,7 @@ function initInquiryForm() {
 ━━━━━━━━━━━━━━━━━
 Looking forward to your reply!`;
 
-        const waUrl = `https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+        const waUrl = `https://wa.me/${ACTIVE_STUDIO_CONFIG.whatsappNumber || STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
         window.open(waUrl, "_blank");
 
         showToast("Opening WhatsApp with your inquiry! 🚀");

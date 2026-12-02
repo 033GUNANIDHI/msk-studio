@@ -75,6 +75,7 @@ html {
     scroll-behavior: smooth;
     font-size: 16px;
     color-scheme: light;
+    overflow-x: clip;
 }
 
 body {
@@ -82,7 +83,7 @@ body {
     color: var(--text-primary);
     font-family: var(--font-body);
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: clip;
     position: relative;
     min-height: 100vh;
 }
@@ -516,23 +517,39 @@ section {
 .hero-stats-row {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
+    gap: 1rem;
     padding-top: 2rem;
     border-top: 1.5px solid rgba(119, 0, 20, 0.12);
 }
 
+.stat-item {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(119, 0, 20, 0.1);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 0.75rem;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(119, 0, 20, 0.04);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.stat-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-xanthous);
+}
+
 .stat-item h3 {
-    font-size: 1.9rem;
+    font-size: 1.75rem;
     font-weight: 900;
     color: var(--color-burgundy);
     margin-bottom: 0.2rem;
+    line-height: 1.1;
 }
 
 .stat-item p {
-    font-size: 0.82rem;
+    font-size: 0.76rem;
     color: var(--text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     font-weight: 700;
 }
 
@@ -613,8 +630,8 @@ section {
    ========================================================================== */
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 1.8rem;
 }
 
 .service-card {
@@ -758,6 +775,7 @@ section {
     box-shadow: 0 20px 50px -15px rgba(119, 0, 20, 0.2);
     aspect-ratio: 16 / 9;
     user-select: none;
+    touch-action: none;
     background: #000;
 }
 
@@ -883,8 +901,8 @@ section {
 
 .portfolio-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 1.8rem;
 }
 
 .portfolio-item {
@@ -896,6 +914,8 @@ section {
     transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     box-shadow: var(--shadow-card);
     cursor: pointer;
+    display: flex;
+    flex-direction: column;
 }
 
 .portfolio-item:hover {
@@ -1015,6 +1035,63 @@ section {
     display: flex;
     align-items: center;
     gap: 0.8rem;
+}
+
+/* Crisp Bottom Caption Footer (Professional on both Desktop & Mobile Touch) */
+.portfolio-card-meta {
+    padding: 1rem 1.25rem;
+    background: #FFFFFF;
+    border-top: 1px solid rgba(119, 0, 20, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+}
+
+.portfolio-card-meta-text {
+    min-width: 0;
+    flex: 1;
+}
+
+.portfolio-card-meta-title {
+    font-family: var(--font-heading);
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--color-burgundy);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 0.15rem;
+}
+
+.portfolio-card-meta-sub {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.portfolio-card-zoom-pill {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-xanthous-subtle);
+    border: 1.5px solid var(--color-xanthous);
+    color: var(--color-burgundy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 800;
+    transition: all 0.25s ease;
+}
+
+.portfolio-item:hover .portfolio-card-zoom-pill {
+    background: var(--color-burgundy);
+    color: var(--color-xanthous);
+    border-color: var(--color-burgundy);
 }
 
 /* Portfolio Pagination */
@@ -1260,7 +1337,7 @@ section {
    ========================================================================== */
 .testimonials-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
     gap: 1.8rem;
 }
 
@@ -1713,14 +1790,19 @@ section {
    Responsive Breakpoints & Mobile Bottom Bar
    ========================================================================== */
 @media (max-width: 992px) {
+    .hero-section {
+        padding: 3.5rem 0 4.5rem 0;
+        min-height: auto;
+    }
+
     .hero-grid {
         grid-template-columns: 1fr;
-        gap: 3rem;
+        gap: 2.5rem;
         text-align: center;
     }
 
     .hero-title {
-        font-size: 2.8rem;
+        font-size: 2.7rem;
     }
 
     .hero-description {
@@ -1734,12 +1816,25 @@ section {
 
     .hero-stats-row {
         grid-template-columns: repeat(2, 1fr);
-        gap: 1.2rem;
+        gap: 0.9rem;
     }
 
     .hero-visual-card {
         max-width: 520px;
+        width: 100%;
         margin: 0 auto;
+        padding: 1rem;
+    }
+
+    /* Keep floating pills cleanly inside card bounds on tablet/mobile */
+    .floating-pill.pill-1 {
+        top: 14px;
+        left: 14px;
+    }
+
+    .floating-pill.pill-2 {
+        bottom: 14px;
+        right: 14px;
     }
 
     .estimator-grid {
@@ -1747,28 +1842,100 @@ section {
         gap: 2rem;
     }
 
+    .estimator-summary-card {
+        position: static;
+    }
+
     .contact-card-grid {
         grid-template-columns: 1fr;
-        gap: 2.5rem;
+        gap: 2.2rem;
     }
 }
 
 @media (max-width: 768px) {
+    .container {
+        padding: 0 1.05rem;
+    }
+
+    section {
+        padding: 3.8rem 0;
+    }
+
+    .section-header {
+        margin-bottom: 2.2rem;
+    }
+
+    .section-title {
+        font-size: 1.85rem;
+    }
+
+    .section-desc {
+        font-size: 0.98rem;
+    }
+
+    /* Crisp Mobile Navbar */
+    .nav-container {
+        height: 68px;
+        padding: 0 1rem;
+        gap: 0.5rem;
+    }
+
+    .brand-logo {
+        gap: 0.6rem;
+        min-width: 0;
+        flex: 1;
+    }
+
+    .brand-logo-img {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+    }
+
+    .logo-text {
+        min-width: 0;
+    }
+
+    .logo-name {
+        font-size: 1.08rem;
+        white-space: nowrap;
+    }
+
+    .logo-sub {
+        font-size: 0.62rem;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 175px;
+    }
+
+    .nav-actions {
+        gap: 0.5rem;
+        flex-shrink: 0;
+    }
+
+    .nav-actions .btn-sm {
+        padding: 0.42rem 0.8rem;
+        font-size: 0.78rem;
+    }
+
     .nav-links {
         position: fixed;
-        top: 80px;
+        top: 68px;
         left: 0;
         width: 100%;
         background: rgba(255, 253, 249, 0.98);
         backdrop-filter: blur(20px);
         flex-direction: column;
-        padding: 2rem 1.5rem;
-        gap: 1.5rem;
-        border-bottom: 1.5px solid rgba(119, 0, 20, 0.15);
+        align-items: center;
+        padding: 1.5rem 1.25rem 2rem 1.25rem;
+        gap: 1.15rem;
+        border-bottom: 2px solid var(--color-xanthous);
         transform: translateY(-150%);
         transition: transform 0.35s ease;
         z-index: 99;
-        box-shadow: 0 15px 30px rgba(119, 0, 20, 0.1);
+        box-shadow: 0 15px 30px rgba(119, 0, 20, 0.14);
     }
 
     .nav-links.active {
@@ -1783,33 +1950,103 @@ section {
         display: flex;
     }
 
-    .section-title {
-        font-size: 2rem;
+    /* Mobile Hero */
+    .hero-section {
+        padding: 2.5rem 0 3.5rem 0;
+    }
+
+    .hero-badge-wrap {
+        font-size: 0.76rem;
+        padding: 0.4rem 0.95rem;
+        margin-bottom: 1.2rem;
     }
 
     .hero-title {
-        font-size: 2.2rem;
+        font-size: 2.05rem;
+        line-height: 1.16;
+        margin-bottom: 1rem;
     }
 
-    .estimator-wrapper {
-        padding: 1.6rem;
+    .hero-description {
+        font-size: 1rem;
+        margin-bottom: 1.6rem;
     }
 
-    .form-row {
-        grid-template-columns: 1fr;
+    .hero-cta-group {
+        gap: 0.75rem;
+        margin-bottom: 2rem;
     }
 
-    .footer-bottom {
-        flex-direction: column;
-        text-align: center;
+    .hero-cta-group .btn {
+        padding: 0.72rem 1.25rem;
+        font-size: 0.9rem;
     }
 
-    /* Mobile Horizontal Scroll for Filter Pills */
+    .showcase-featured-img {
+        height: 290px;
+    }
+
+    .floating-pill {
+        padding: 0.48rem 0.85rem;
+        gap: 0.55rem;
+    }
+
+    .pill-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 0.85rem;
+    }
+
+    .pill-title {
+        font-size: 0.78rem;
+    }
+
+    .pill-sub {
+        font-size: 0.66rem;
+    }
+
+    /* Service Cards Mobile Alignment */
+    .service-card {
+        padding: 1.5rem;
+    }
+
+    .service-footer {
+        flex-wrap: wrap;
+        gap: 0.9rem;
+    }
+
+    /* Before/After Slider Mobile */
+    .comparison-container {
+        aspect-ratio: 4 / 3;
+        border-radius: var(--radius-md);
+    }
+
+    .comparison-badge {
+        top: 10px;
+        padding: 0.3rem 0.75rem;
+        font-size: 0.7rem;
+    }
+
+    .badge-before {
+        right: 10px;
+    }
+
+    .badge-after {
+        left: 10px;
+    }
+
+    .comparison-handle {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* Portfolio Mobile Scroll Pills & Cards */
     .portfolio-filter-nav {
         flex-wrap: nowrap;
         overflow-x: auto;
         justify-content: flex-start;
-        padding: 0 1rem 0.8rem 1rem;
+        padding: 0 0.25rem 0.8rem 0.25rem;
+        margin-bottom: 1.8rem;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
     }
@@ -1818,6 +2055,124 @@ section {
     }
     .filter-btn {
         flex-shrink: 0;
+        padding: 0.55rem 1.1rem;
+        font-size: 0.84rem;
+    }
+
+    .portfolio-grid {
+        gap: 1.25rem;
+    }
+
+    /* Disable hover-only overlay confusion on touch phones; card footer handles title nicely */
+    .portfolio-overlay {
+        display: none;
+    }
+
+    .pagination-wrapper {
+        flex-wrap: wrap;
+        justify-content: center;
+        border-radius: var(--radius-md);
+        padding: 0.5rem 0.65rem;
+        gap: 0.35rem;
+    }
+
+    .pagination-btn, .pagination-nav-btn {
+        padding: 0.42rem 0.85rem;
+        font-size: 0.82rem;
+    }
+
+    /* Estimator & Contact Mobile */
+    .estimator-wrapper {
+        padding: 1.35rem;
+    }
+
+    .estimator-summary-card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .summary-price-display {
+        font-size: 2.5rem;
+    }
+
+    .inquiry-form-card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .contact-channel-item {
+        padding: 0.95rem 1rem;
+        gap: 0.9rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .faq-question {
+        padding: 1.1rem 1.2rem;
+        font-size: 0.96rem;
+    }
+
+    .faq-answer, .faq-item.active .faq-answer {
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+    }
+
+    .contact-section {
+        padding: 4rem 0 2.5rem 0;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    /* Lightbox Mobile Alignment */
+    .lightbox-modal {
+        padding: 1rem;
+    }
+
+    .lightbox-details {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.2rem;
+    }
+
+    .lightbox-details .btn {
+        width: 100%;
+    }
+
+    /* Hide floating WA button on mobile since Mobile Bottom Bar has prominent WA */
+    .floating-whatsapp-btn {
+        display: none;
+    }
+}
+
+@media (max-width: 440px) {
+    .logo-sub {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: 1.85rem;
+    }
+
+    .hero-cta-group {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-cta-group .btn {
+        width: 100%;
+    }
+
+    .stat-item h3 {
+        font-size: 1.5rem;
+    }
+
+    .stat-item p {
+        font-size: 0.68rem;
     }
 }
 
@@ -1828,39 +2183,44 @@ section {
 
 @media (max-width: 768px) {
     body {
-        padding-bottom: 70px;
+        padding-bottom: 76px;
     }
 
     .mobile-bottom-bar {
-        display: flex;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
         position: fixed;
         bottom: 0;
         left: 0;
         width: 100%;
-        height: 64px;
-        background: rgba(255, 255, 255, 0.96);
+        height: 66px;
+        padding: 0 0.25rem env(safe-area-inset-bottom, 0px) 0.25rem;
+        background: rgba(255, 253, 249, 0.97);
         backdrop-filter: blur(18px);
         border-top: 2px solid var(--color-xanthous);
         z-index: 98;
         align-items: center;
-        justify-content: space-around;
-        box-shadow: 0 -4px 20px rgba(119, 0, 20, 0.1);
+        box-shadow: 0 -6px 24px rgba(119, 0, 20, 0.12);
     }
 
     .mobile-bar-btn {
         display: flex;
         flex-direction: column;
         align-items: center;
+        justify-content: center;
         gap: 2px;
         text-decoration: none;
         color: var(--text-secondary);
-        font-size: 0.72rem;
+        font-size: 0.68rem;
         font-weight: 800;
-        transition: color 0.2s ease;
+        padding: 0.3rem 0.1rem;
+        border-radius: var(--radius-sm);
+        transition: color 0.2s ease, transform 0.2s ease;
     }
 
     .mobile-bar-btn span:first-child {
-        font-size: 1.25rem;
+        font-size: 1.2rem;
+        line-height: 1.1;
     }
 
     .mobile-bar-btn:hover, .mobile-bar-btn.active {
@@ -1868,6 +2228,10 @@ section {
     }
 
     .mobile-bar-btn.highlight {
-        color: #16a34a;
+        background: #16a34a;
+        color: #FFFFFF;
+        padding: 0.35rem 0.45rem;
+        border-radius: var(--radius-md);
+        box-shadow: 0 3px 12px rgba(22, 163, 74, 0.35);
     }
 }

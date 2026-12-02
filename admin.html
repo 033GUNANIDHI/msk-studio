@@ -7,7 +7,7 @@
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     
     <!-- Core CSS -->
@@ -22,9 +22,10 @@
         }
 
         .admin-nav {
-            background: #FFFFFF;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(16px);
             border-bottom: 1.5px solid rgba(119, 0, 20, 0.12);
-            padding: 1rem 1.5rem;
+            padding: 0.85rem 1.5rem;
             position: sticky;
             top: 0;
             z-index: 100;
@@ -38,31 +39,31 @@
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 0.85rem;
         }
 
         .admin-brand {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 0.85rem;
             text-decoration: none;
         }
 
         .admin-logo-img {
-            width: 48px;
-            height: 48px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid var(--color-burgundy);
+            border: 2px solid var(--color-xanthous);
             box-shadow: 0 2px 10px rgba(119, 0, 20, 0.25);
         }
 
         .admin-badge {
             background: var(--color-burgundy);
             color: var(--color-xanthous);
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 800;
-            padding: 0.25rem 0.65rem;
+            padding: 0.22rem 0.6rem;
             border-radius: var(--radius-full);
             text-transform: uppercase;
             letter-spacing: 0.08em;
@@ -71,25 +72,30 @@
 
         .admin-tabs {
             display: flex;
-            gap: 0.5rem;
+            gap: 0.45rem;
             background: var(--color-xanthous-subtle, #FFF9EE);
             padding: 0.35rem;
             border-radius: var(--radius-full);
             border: 1px solid rgba(119, 0, 20, 0.12);
-            flex-wrap: wrap;
+            overflow-x: auto;
+            max-width: 100%;
+            scrollbar-width: none;
         }
+        .admin-tabs::-webkit-scrollbar { display: none; }
 
         .admin-tab-btn {
-            padding: 0.5rem 1.2rem;
+            padding: 0.5rem 1.05rem;
             border-radius: var(--radius-full);
             border: none;
             background: none;
             color: var(--text-secondary);
             font-family: var(--font-heading);
-            font-size: 0.88rem;
-            font-weight: 600;
+            font-size: 0.85rem;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.2s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .admin-tab-btn:hover {
@@ -104,28 +110,74 @@
 
         .admin-container {
             max-width: 1250px;
-            margin: 2.5rem auto 0 auto;
-            padding: 0 1.5rem;
+            margin: 1.8rem auto 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* Cloud Sync Status Bar */
+        .cloud-status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            padding: 0.95rem 1.35rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1.5rem;
+            border: 1.5px solid rgba(119, 0, 20, 0.15);
+            background: #FFFFFF;
+            box-shadow: var(--shadow-card);
+        }
+
+        .cloud-status-bar.connected {
+            background: linear-gradient(135deg, #F0FDF4 0%, #FFFFFF 100%);
+            border-color: rgba(22, 163, 74, 0.35);
+        }
+
+        .cloud-status-bar.local-only {
+            background: linear-gradient(135deg, #FFF9EE 0%, #FFFFFF 100%);
+            border-color: var(--color-xanthous);
         }
 
         .admin-panel-card {
             background: #FFFFFF;
             border: 1.5px solid rgba(119, 0, 20, 0.12);
             border-radius: var(--radius-lg);
-            padding: 2.5rem;
+            padding: 2.2rem;
             box-shadow: var(--shadow-card);
-            margin-bottom: 2rem;
+            margin-bottom: 1.8rem;
         }
 
         .admin-title-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 1.8rem;
+            margin-bottom: 1.6rem;
             padding-bottom: 1rem;
             border-bottom: 1px solid rgba(119, 0, 20, 0.1);
             flex-wrap: wrap;
             gap: 1rem;
+        }
+
+        .admin-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: 1.25rem;
+            margin-top: 1.6rem;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .settings-form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
         }
 
         /* Edit Mode Banner */
@@ -134,10 +186,11 @@
             background: linear-gradient(135deg, #FFF9EE 0%, #FDF5E6 100%);
             border: 2px solid var(--color-xanthous);
             border-radius: var(--radius-md);
-            padding: 1.1rem 1.4rem;
-            margin-bottom: 1.8rem;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
             gap: 1rem;
             box-shadow: 0 4px 16px rgba(248, 183, 57, 0.2);
         }
@@ -147,7 +200,7 @@
             border: 2px dashed rgba(119, 0, 20, 0.35);
             background: var(--color-xanthous-subtle, #FFF9EE);
             border-radius: var(--radius-md);
-            padding: 2.5rem 1.5rem;
+            padding: 2.2rem 1.2rem;
             text-align: center;
             cursor: pointer;
             transition: all 0.25s ease;
@@ -161,16 +214,16 @@
         }
 
         .dropzone-icon {
-            font-size: 2.8rem;
-            margin-bottom: 0.8rem;
+            font-size: 2.6rem;
+            margin-bottom: 0.6rem;
             display: block;
         }
 
         .dropzone-preview {
             display: none;
             max-width: 100%;
-            max-height: 380px;
-            margin: 1.5rem auto;
+            max-height: 360px;
+            margin: 1.25rem auto;
             border-radius: var(--radius-md);
             box-shadow: 0 8px 25px rgba(119, 0, 20, 0.15);
             border: 2px solid var(--color-burgundy);
@@ -186,17 +239,18 @@
             border: 1px solid rgba(119, 0, 20, 0.18);
             padding: 0.35rem 0.9rem;
             border-radius: var(--radius-full);
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
             color: var(--color-burgundy);
-            margin-top: 0.8rem;
+            margin-top: 0.6rem;
+            max-width: 100%;
         }
 
         /* Grid for Manage Items */
         .items-manage-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+            gap: 1.35rem;
         }
 
         .manage-card {
@@ -233,45 +287,164 @@
         }
 
         .manage-card-body {
-            padding: 1.2rem;
+            padding: 1.1rem;
             flex: 1;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
 
+        /* Security Key Lock Screen (Only appears when user configures a Security Key) */
+        .security-gate-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(59, 0, 11, 0.94);
+            backdrop-filter: blur(18px);
+            z-index: 1200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+        }
+
+        .security-gate-overlay.active {
+            display: flex;
+        }
+
+        .security-gate-card {
+            background: #FFFFFF;
+            border: 2.5px solid var(--color-xanthous);
+            border-radius: var(--radius-lg);
+            padding: 2.4rem 1.8rem;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .security-gate-logo {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            border: 3px solid var(--color-xanthous);
+            margin: 0 auto 1rem auto;
+            object-fit: cover;
+            box-shadow: 0 4px 18px rgba(119, 0, 20, 0.28);
+        }
+
         /* Mobile Simulator Frame */
         .mobile-sim-wrapper {
             max-width: 390px;
+            width: 100%;
             margin: 0 auto;
             background: #1a1a1a;
-            border-radius: 44px;
-            padding: 14px;
+            border-radius: 40px;
+            padding: 12px;
             box-shadow: 0 25px 60px -10px rgba(119, 0, 20, 0.35);
             border: 3px solid #333;
         }
 
         .mobile-sim-screen {
             background: #FAF6F0;
-            border-radius: 34px;
-            height: 640px;
+            border-radius: 30px;
+            height: 620px;
             overflow-y: auto;
             position: relative;
         }
 
         .mobile-sim-notch {
-            width: 120px;
-            height: 18px;
+            width: 110px;
+            height: 16px;
             background: #1a1a1a;
-            border-radius: 0 0 14px 14px;
+            border-radius: 0 0 12px 12px;
             margin: 0 auto;
             position: sticky;
             top: 0;
             z-index: 20;
         }
+
+        /* Responsive Mobile Polish for Admin Panel */
+        @media (max-width: 900px) {
+            .settings-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .admin-nav {
+                padding: 0.75rem 1rem;
+            }
+
+            .admin-nav-container {
+                gap: 0.7rem;
+            }
+
+            .admin-tabs {
+                order: 3;
+                width: 100%;
+                border-radius: var(--radius-md);
+                padding: 0.3rem;
+            }
+
+            .admin-tab-btn {
+                padding: 0.48rem 0.85rem;
+                font-size: 0.8rem;
+            }
+
+            .admin-container {
+                margin-top: 1.2rem;
+                padding: 0 0.85rem;
+            }
+
+            .admin-panel-card {
+                padding: 1.35rem 1.1rem;
+                border-radius: var(--radius-md);
+            }
+
+            .settings-form-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .cloud-status-bar {
+                padding: 0.85rem 1rem;
+            }
+
+            .dropzone-area {
+                padding: 1.6rem 0.9rem;
+            }
+        }
     </style>
 </head>
 <body>
+
+    <!-- Configurable Security Key Gate (Shown ONLY if user sets a Security Key in Settings) -->
+    <div class="security-gate-overlay" id="adminSecurityGate">
+        <div class="security-gate-card">
+            <img src="assets/images/logo.jpg" alt="MSK Studio Logo" class="security-gate-logo" id="gateLogo">
+            <span class="admin-badge" style="margin-bottom: 0.6rem;">Protected Studio</span>
+            <h2 style="font-size: 1.5rem; color: var(--color-burgundy); margin-bottom: 0.35rem;">MSK STUDIO Admin</h2>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">Enter your Admin Security Key to manage artwork, logo, and live sync.</p>
+
+            <form id="securityGateForm">
+                <div style="margin-bottom: 1rem;">
+                    <input type="password" id="gateKeyInput" class="form-input" placeholder="Enter your Security Key" required style="text-align: center; font-size: 1.1rem; letter-spacing: 1.5px;">
+                </div>
+                <label class="custom-checkbox" style="justify-content: center; margin-bottom: 1.25rem;">
+                    <input type="checkbox" id="rememberDeviceCheck" checked>
+                    <span>Keep unlocked on this device</span>
+                </label>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <span>Unlock Admin Panel 🔓</span>
+                </button>
+            </form>
+            <p id="gateKeyError" style="color: #dc2626; font-size: 0.85rem; font-weight: 700; margin-top: 0.85rem; display: none;">Incorrect Security Key! Please try again.</p>
+            <div style="margin-top: 1.25rem;">
+                <a href="index.html" style="font-size: 0.84rem; color: var(--text-muted); text-decoration: none; font-weight: 600;">← Back to Customer Website</a>
+            </div>
+        </div>
+    </div>
 
     <!-- Admin Navigation Header -->
     <header class="admin-nav">
@@ -279,7 +452,7 @@
             <a href="index.html" class="admin-brand">
                 <img src="assets/images/logo.jpg" alt="MSK Logo" class="admin-logo-img" id="navLogo">
                 <div>
-                    <h2 style="font-size: 1.25rem; line-height: 1.1; margin: 0; color: var(--text-primary);">MSK STUDIO</h2>
+                    <h2 style="font-size: 1.15rem; line-height: 1.1; margin: 0; color: var(--color-burgundy);">MSK STUDIO</h2>
                     <span class="admin-badge">Admin Studio</span>
                 </div>
             </a>
@@ -288,42 +461,61 @@
             <div class="admin-tabs">
                 <button class="admin-tab-btn active" onclick="switchAdminTab('tab-upload')">📤 Upload & Edit</button>
                 <button class="admin-tab-btn" onclick="switchAdminTab('tab-manage')">🖼️ Manage Items</button>
-                <button class="admin-tab-btn" onclick="switchAdminTab('tab-settings')">⚙️ Logo & Info</button>
+                <button class="admin-tab-btn" onclick="switchAdminTab('tab-settings')">⚙️ Settings, Key & Sync</button>
                 <button class="admin-tab-btn" onclick="switchAdminTab('tab-mobile')">📱 Mobile View</button>
             </div>
 
-            <div style="display: flex; gap: 0.8rem; align-items: center;">
+            <div style="display: flex; gap: 0.55rem; align-items: center;">
                 <a href="index.html" target="_blank" class="btn btn-secondary btn-sm">
-                    <span>View Live Site ↗</span>
+                    <span>Live Site ↗</span>
                 </a>
+                <button id="btnLockAdmin" onclick="lockAdminNow()" class="btn btn-sm" style="display: none; background: var(--color-burgundy); color: var(--color-xanthous); border: 1px solid var(--color-xanthous);" title="Lock Admin Panel">
+                    Lock 🔒
+                </button>
             </div>
         </div>
     </header>
 
     <main class="admin-container">
 
+        <!-- Cross-Device Cloud Sync Status Bar -->
+        <div class="cloud-status-bar local-only" id="cloudStatusBar">
+            <div style="display: flex; align-items: center; gap: 0.75rem; min-width: 0;">
+                <span id="cloudStatusIcon" style="font-size: 1.35rem; flex-shrink: 0;">🟡</span>
+                <div>
+                    <div id="cloudStatusTitle" style="font-weight: 800; font-size: 0.94rem; color: var(--color-burgundy);">Local Device Preview Mode</div>
+                    <div id="cloudStatusDesc" style="font-size: 0.82rem; color: var(--text-secondary);">Connect Cloud Sync once so customers on any phone/device see your uploads live!</div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                <button type="button" id="btnCloudAction" class="btn btn-primary btn-sm" onclick="handleCloudBarAction()">
+                    <span>Setup Cloud Sync ☁️</span>
+                </button>
+            </div>
+        </div>
+
         <!-- ==========================================
-             TAB 1: UPLOAD & EDIT ARTWORK (No Code Needed!)
+             TAB 1: UPLOAD & EDIT ARTWORK
              ========================================== -->
         <section id="tab-upload" class="admin-tab-content">
             <div class="admin-panel-card">
                 <div class="admin-title-row">
                     <div>
-                        <h2 style="font-size: 1.6rem; margin-bottom: 0.2rem; color: var(--text-primary);" id="uploadSectionHeading">Upload or Edit Artwork</h2>
-                        <p style="color: var(--text-secondary); font-size: 0.92rem;">Upload image files directly from your phone or PC. They will display in their <strong>true natural dimensions</strong>!</p>
+                        <h2 style="font-size: 1.5rem; margin-bottom: 0.2rem; color: var(--color-burgundy);" id="uploadSectionHeading">Upload or Edit Artwork</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Upload images from your phone or PC. Photos are auto-optimized while keeping their <strong>true natural dimensions</strong>.</p>
                     </div>
                     <button class="btn btn-secondary btn-sm" onclick="exportDataJsFile()">
-                        <span>💾 Export updated data.js</span>
+                        <span>💾 Export data.js</span>
                     </button>
                 </div>
 
-                <!-- Active Edit Banner (Shows when editing an artwork) -->
+                <!-- Active Edit Banner -->
                 <div class="editing-banner" id="editingBanner">
                     <div style="display: flex; align-items: center; gap: 0.8rem;">
-                        <span style="font-size: 1.6rem;">✏️</span>
+                        <span style="font-size: 1.5rem;">✏️</span>
                         <div>
-                            <div style="font-weight: 800; font-size: 1.05rem; color: var(--color-burgundy);">Editing Artwork: <span id="editingItemTitle" style="color: var(--text-primary);"></span></div>
-                            <div style="font-size: 0.85rem; color: var(--text-secondary);">Modify details below or choose a new image, then click Save & Update.</div>
+                            <div style="font-weight: 800; font-size: 1rem; color: var(--color-burgundy);">Editing Artwork: <span id="editingItemTitle" style="color: var(--text-primary);"></span></div>
+                            <div style="font-size: 0.83rem; color: var(--text-secondary);">Modify details below or choose a new image, then click Save & Update.</div>
                         </div>
                     </div>
                     <button type="button" class="btn btn-secondary btn-sm" onclick="cancelEditMode()">
@@ -332,15 +524,14 @@
                 </div>
 
                 <form id="artworkUploadForm">
-                    <!-- Hidden field to track edit mode -->
                     <input type="hidden" id="editArtId" value="">
                     <input type="hidden" id="existingArtImage" value="">
 
                     <!-- Dropzone -->
                     <div class="dropzone-area" id="dropzoneBox" onclick="document.getElementById('fileUploadInput').click()">
                         <span class="dropzone-icon">📁</span>
-                        <h4 style="font-size: 1.15rem; color: var(--color-burgundy); margin-bottom: 0.3rem;" id="dropzoneText">Click to Select or Drag & Drop File Here</h4>
-                        <p style="color: var(--text-muted); font-size: 0.88rem;">Supports JPG, PNG, WEBP, GIF (Frames, Posters, Flex, Digital Paintings)</p>
+                        <h4 style="font-size: 1.1rem; color: var(--color-burgundy); margin-bottom: 0.3rem;" id="dropzoneText">Tap to Select or Drag & Drop Image Here</h4>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">Supports JPG, PNG, WEBP, GIF (Frames, Posters, Flex, Digital Art)</p>
                         
                         <input type="file" id="fileUploadInput" accept="image/*" style="display: none;">
                         
@@ -348,7 +539,7 @@
                         <div id="imageMetaPill" style="display: none;"></div>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 1.8rem;">
+                    <div class="admin-form-grid">
                         <!-- Title -->
                         <div>
                             <label class="field-label" for="artTitle">Artwork / Project Title *</label>
@@ -371,13 +562,13 @@
                         <!-- Tag -->
                         <div>
                             <label class="field-label" for="artTag">Display Tag</label>
-                            <input type="text" id="artTag" class="form-input" placeholder="e.g. 12x18 Acrylic, 4K Poster, Teaser">
+                            <input type="text" id="artTag" class="form-input" placeholder="e.g. 12x18 Acrylic, 4K Poster">
                         </div>
 
                         <!-- Badge -->
                         <div>
                             <label class="field-label" for="artBadge">Badge Pill</label>
-                            <input type="text" id="artBadge" class="form-input" placeholder="e.g. Bestseller, Trending, Client Choice">
+                            <input type="text" id="artBadge" class="form-input" placeholder="e.g. Bestseller, Trending">
                         </div>
                     </div>
 
@@ -397,35 +588,35 @@
                             <option value="wide">Widescreen Flex / Banner (16:9)</option>
                             <option value="story">Reels / Shorts Format (9:16)</option>
                         </select>
-                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem;">💡 "Natural & True Size" keeps the exact height and width of your design so customer sees it without distortion.</p>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem;">💡 "Natural & True Size" keeps the exact height and width of your design without distortion.</p>
                     </div>
 
-                    <div style="margin-top: 2rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
-                        <button type="submit" id="btnPublishArt" class="btn btn-primary" style="padding: 0.85rem 2.2rem;">
+                    <div style="margin-top: 1.8rem; display: flex; gap: 0.9rem; align-items: center; flex-wrap: wrap;">
+                        <button type="submit" id="btnPublishArt" class="btn btn-primary" style="padding: 0.85rem 2rem;">
                             <span id="btnPublishArtText">Publish to Website Now 🚀</span>
                         </button>
-                        <button type="button" id="btnCancelEditBottom" class="btn btn-secondary" style="display: none; padding: 0.85rem 1.6rem;" onclick="cancelEditMode()">
+                        <button type="button" id="btnCancelEditBottom" class="btn btn-secondary" style="display: none; padding: 0.85rem 1.5rem;" onclick="cancelEditMode()">
                             <span>Cancel Edit</span>
                         </button>
-                        <span id="uploadStatusNotice" style="font-weight: 700; font-size: 0.95rem;"></span>
+                        <span id="uploadStatusNotice" style="font-weight: 700; font-size: 0.92rem;"></span>
                     </div>
                 </form>
             </div>
         </section>
 
         <!-- ==========================================
-             TAB 2: MANAGE EXISTING ITEMS (Edit / Delete)
+             TAB 2: MANAGE EXISTING ITEMS
              ========================================== -->
         <section id="tab-manage" class="admin-tab-content" style="display: none;">
             <div class="admin-panel-card">
                 <div class="admin-title-row">
                     <div>
-                        <h2 style="font-size: 1.6rem; margin-bottom: 0.2rem; color: var(--text-primary);">Current Portfolio Gallery</h2>
-                        <p style="color: var(--text-secondary); font-size: 0.92rem;">Edit details, change pictures, or delete items shown to your customers.</p>
+                        <h2 style="font-size: 1.5rem; margin-bottom: 0.2rem; color: var(--color-burgundy);">Current Portfolio Gallery</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Edit details, change pictures, or remove items from your live showcase.</p>
                     </div>
-                    <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                    <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
                         <button class="btn btn-secondary btn-sm" onclick="loadManageItems()">
-                            <span>🔄 Refresh List</span>
+                            <span>🔄 Refresh</span>
                         </button>
                         <button class="btn btn-primary btn-sm" onclick="exportDataJsFile()">
                             <span>💾 Download data.js</span>
@@ -433,28 +624,115 @@
                     </div>
                 </div>
 
-                <div class="items-manage-grid" id="manageItemsGrid">
-                    <!-- Loaded dynamically -->
-                </div>
+                <div class="items-manage-grid" id="manageItemsGrid"></div>
             </div>
         </section>
 
         <!-- ==========================================
-             TAB 3: LOGO & STUDIO CONFIG
+             TAB 3: SETTINGS, SECURITY KEY & CLOUD SYNC
              ========================================== -->
         <section id="tab-settings" class="admin-tab-content" style="display: none;">
-            <div class="admin-panel-card">
+            
+            <!-- 1. Cross-Device Cloud Sync (So all customers see uploads!) -->
+            <div class="admin-panel-card" id="cloudSyncCard" style="border-color: var(--color-xanthous);">
                 <div class="admin-title-row">
                     <div>
-                        <h2 style="font-size: 1.6rem; margin-bottom: 0.2rem; color: var(--text-primary);">Logo & Contact Details</h2>
-                        <p style="color: var(--text-secondary); font-size: 0.92rem;">Update your official logo, WhatsApp number, and Instagram handle without code editing.</p>
+                        <h2 style="font-size: 1.45rem; margin-bottom: 0.2rem; color: var(--color-burgundy);">☁️ Cross-Device Cloud Sync (Live Client Visibility)</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Connect your GitHub repo once so anything you upload or edit from <strong>your phone or PC</strong> automatically goes live for <strong>every customer on all devices</strong>!</p>
                     </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 240px 1fr; gap: 2.5rem; align-items: start;" class="settings-grid">
+                <div style="background: var(--color-xanthous-subtle, #FFF9EE); border: 1px solid rgba(119, 0, 20, 0.12); border-radius: var(--radius-md); padding: 1rem 1.2rem; margin-bottom: 1.4rem; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
+                    <strong>1-Minute Setup Guide:</strong><br>
+                    1. Push your <code>msk-studio</code> project to GitHub and connect it to <strong>Vercel / Render / Netlify</strong>.<br>
+                    2. On GitHub, open <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</strong>.<br>
+                    3. Select only your <code>msk-studio</code> repository, set <strong>Repository permissions → Contents: Read &amp; write</strong>, and paste the token below.<br>
+                    <em>(Token stays strictly private inside your Admin browser — customers never see it!)</em>
+                </div>
+
+                <form id="cloudSyncForm">
+                    <div class="settings-form-row">
+                        <div>
+                            <label class="field-label" for="ghRepoSlug">GitHub Repository (username/repo) *</label>
+                            <input type="text" id="ghRepoSlug" class="form-input" placeholder="e.g. 033GUNANIDHI/msk-studio" required>
+                        </div>
+                        <div>
+                            <label class="field-label" for="ghBranch">Branch Name</label>
+                            <input type="text" id="ghBranch" class="form-input" value="main" placeholder="main" required>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 1.35rem;">
+                        <label class="field-label" for="ghToken">GitHub Personal Access Token *</label>
+                        <input type="password" id="ghToken" class="form-input" placeholder="github_pat_... or ghp_..." required>
+                    </div>
+
+                    <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center;">
+                        <button type="submit" class="btn btn-primary btn-sm" style="padding: 0.72rem 1.5rem;">
+                            <span>Test &amp; Save Cloud Sync ☁️</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" style="padding: 0.72rem 1.4rem;" onclick="manualPushAllToCloud()">
+                            <span>Sync All Existing Items Now 🚀</span>
+                        </button>
+                        <button type="button" class="btn btn-sm" style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5;" onclick="disconnectCloudSync()">
+                            <span>Disconnect</span>
+                        </button>
+                    </div>
+                    <p id="cloudSyncMsg" style="margin-top: 0.85rem; font-weight: 700; font-size: 0.88rem;"></p>
+                </form>
+            </div>
+
+            <!-- 2. Admin Security Key Setup -->
+            <div class="admin-panel-card">
+                <div class="admin-title-row">
+                    <div>
+                        <h2 style="font-size: 1.45rem; margin-bottom: 0.2rem; color: var(--color-burgundy);">🔐 Admin Security Key</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Set your own custom Security Key so only you can access <code>admin.html</code> on any device.</p>
+                    </div>
+                    <span id="secKeyStatusPill" class="admin-badge" style="background: #FFF9EE; color: var(--color-burgundy); border: 1px solid var(--color-xanthous);">Status: Checking...</span>
+                </div>
+
+                <form id="securityKeyForm">
+                    <div class="settings-form-row">
+                        <div id="currentSecKeyGroup" style="display: none;">
+                            <label class="field-label" for="secCurrentKey">Current Security Key *</label>
+                            <input type="password" id="secCurrentKey" class="form-input" placeholder="Enter existing Security Key">
+                        </div>
+                        <div>
+                            <label class="field-label" for="secNewKey">New Security Key *</label>
+                            <input type="password" id="secNewKey" class="form-input" placeholder="Minimum 4 characters" minlength="4">
+                        </div>
+                        <div>
+                            <label class="field-label" for="secConfirmKey">Confirm Security Key *</label>
+                            <input type="password" id="secConfirmKey" class="form-input" placeholder="Re-enter Security Key" minlength="4">
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center;">
+                        <button type="submit" class="btn btn-primary btn-sm" style="padding: 0.72rem 1.6rem;">
+                            <span id="btnSaveSecKeyText">Set Security Key 🔐</span>
+                        </button>
+                        <button type="button" id="btnRemoveSecKey" class="btn btn-sm" style="display: none; background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; padding: 0.72rem 1.2rem;" onclick="removeSecurityKey()">
+                            <span>Remove Lock</span>
+                        </button>
+                        <span id="secKeyStatusMsg" style="font-weight: 700; font-size: 0.88rem;"></span>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 3. Logo & Contact Details -->
+            <div class="admin-panel-card">
+                <div class="admin-title-row">
+                    <div>
+                        <h2 style="font-size: 1.45rem; margin-bottom: 0.2rem; color: var(--color-burgundy);">🎨 Logo &amp; Contact Details</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Update your official logo, WhatsApp number, and Instagram handle without code editing.</p>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
                     <!-- Current Logo Box -->
-                    <div style="text-align: center; background: var(--color-xanthous-subtle, #FFF9EE); border: 1.5px solid rgba(119,0,20,0.12); padding: 1.8rem 1.2rem; border-radius: var(--radius-md);">
-                        <img src="assets/images/logo.jpg" alt="Current Logo" id="settingsLogoPreview" style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 3px solid var(--color-burgundy); box-shadow: 0 4px 20px rgba(119,0,20,0.25); margin-bottom: 1.2rem;">
+                    <div style="text-align: center; background: var(--color-xanthous-subtle, #FFF9EE); border: 1.5px solid rgba(119,0,20,0.12); padding: 1.6rem 1.2rem; border-radius: var(--radius-md);">
+                        <img src="assets/images/logo.jpg" alt="Current Logo" id="settingsLogoPreview" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 3px solid var(--color-burgundy); box-shadow: 0 4px 20px rgba(119,0,20,0.25); margin-bottom: 1.1rem;">
                         <input type="file" id="logoUploadInput" accept="image/*" style="display: none;">
                         <button type="button" class="btn btn-secondary btn-sm" style="width: 100%;" onclick="document.getElementById('logoUploadInput').click()">
                             <span>Change Logo 📷</span>
@@ -464,7 +742,7 @@
 
                     <!-- Config Form -->
                     <form id="settingsForm">
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                        <div class="settings-form-row">
                             <div>
                                 <label class="field-label" for="cfgWhatsApp">WhatsApp Number (with 91 country code)</label>
                                 <input type="text" id="cfgWhatsApp" class="form-input" placeholder="919585133671" required>
@@ -475,7 +753,7 @@
                             </div>
                         </div>
 
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                        <div class="settings-form-row">
                             <div>
                                 <label class="field-label" for="cfgInstaHandle">Instagram Handle</label>
                                 <input type="text" id="cfgInstaHandle" class="form-input" placeholder="@__msk__studio__" required>
@@ -487,13 +765,13 @@
                         </div>
 
                         <div>
-                            <label class="field-label" for="cfgLocation">Studio Location & Shipping</label>
+                            <label class="field-label" for="cfgLocation">Studio Location &amp; Shipping</label>
                             <input type="text" id="cfgLocation" class="form-input" placeholder="Tamil Nadu, India (All-India Safe Box Delivery)">
                         </div>
 
-                        <div style="margin-top: 2rem;">
-                            <button type="submit" class="btn btn-primary" style="padding: 0.8rem 2.2rem;">
-                                <span>Save Settings ✨</span>
+                        <div style="margin-top: 1.6rem;">
+                            <button type="submit" class="btn btn-primary" style="padding: 0.8rem 2rem;">
+                                <span>Save Studio Details ✨</span>
                             </button>
                         </div>
                     </form>
@@ -506,12 +784,12 @@
              ========================================== -->
         <section id="tab-mobile" class="admin-tab-content" style="display: none;">
             <div class="admin-panel-card" style="text-align: center;">
-                <h2 style="font-size: 1.6rem; margin-bottom: 0.4rem; color: var(--text-primary);">Live Mobile View Simulator</h2>
-                <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 2rem;">Check how your customer sees the website, logo, and artwork on a smartphone!</p>
+                <h2 style="font-size: 1.5rem; margin-bottom: 0.35rem; color: var(--color-burgundy);">Live Mobile View Simulator</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.8rem;">Preview how customers see your website, alignment, and artwork on a smartphone.</p>
 
                 <div class="mobile-sim-wrapper">
                     <div class="mobile-sim-notch"></div>
-                    <iframe src="index.html" class="mobile-sim-screen" style="width: 100%; border: none;"></iframe>
+                    <iframe src="index.html" id="mobileSimFrame" class="mobile-sim-screen" style="width: 100%; border: none;"></iframe>
                 </div>
             </div>
         </section>
@@ -524,16 +802,311 @@
     <script>
         let currentUploadedImageBase64 = null;
         let detectedDimensions = null;
+        let activeSecurityHash = null;
 
-        document.addEventListener("DOMContentLoaded", () => {
+        const SESSION_UNLOCK_KEY = "msk_admin_session_unlocked";
+        const DEVICE_UNLOCK_KEY = "msk_admin_device_unlocked_hash";
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            await initSecurityGate();
             initDropzone();
             initSettingsForm();
             initLogoUpload();
-            loadManageItems();
-            loadSettingsValues();
+            initCloudSyncForm();
+            initSecurityKeyForm();
+            await loadSettingsValues();
+            await loadManageItems();
+            refreshCloudStatusBar();
         });
 
-        /* Tab Switcher */
+        /* ======================================================================
+           Security Key Gate (Only Active If User Configured a Security Key)
+           ====================================================================== */
+        async function initSecurityGate() {
+            const gate = document.getElementById("adminSecurityGate");
+            const form = document.getElementById("securityGateForm");
+            const input = document.getElementById("gateKeyInput");
+            const err = document.getElementById("gateKeyError");
+            const lockBtn = document.getElementById("btnLockAdmin");
+
+            activeSecurityHash = await window.MSK_STORAGE.getEffectiveSecurityHash();
+            updateSecurityKeyUI();
+
+            if (!activeSecurityHash) {
+                gate.classList.remove("active");
+                if (lockBtn) lockBtn.style.display = "none";
+                return;
+            }
+
+            if (lockBtn) lockBtn.style.display = "inline-flex";
+
+            const sessionOk = sessionStorage.getItem(SESSION_UNLOCK_KEY) === activeSecurityHash;
+            const deviceOk = localStorage.getItem(DEVICE_UNLOCK_KEY) === activeSecurityHash;
+
+            if (sessionOk || deviceOk) {
+                gate.classList.remove("active");
+            } else {
+                gate.classList.add("active");
+            }
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const entered = input.value;
+                const enteredHash = await window.MSK_STORAGE.hashSecurityKey(entered);
+
+                if (enteredHash === activeSecurityHash) {
+                    sessionStorage.setItem(SESSION_UNLOCK_KEY, activeSecurityHash);
+                    if (document.getElementById("rememberDeviceCheck").checked) {
+                        localStorage.setItem(DEVICE_UNLOCK_KEY, activeSecurityHash);
+                    }
+                    gate.classList.remove("active");
+                    err.style.display = "none";
+                    input.value = "";
+                } else {
+                    err.style.display = "block";
+                    input.value = "";
+                    input.focus();
+                }
+            });
+        }
+
+        function lockAdminNow() {
+            sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+            localStorage.removeItem(DEVICE_UNLOCK_KEY);
+            if (activeSecurityHash) {
+                document.getElementById("adminSecurityGate").classList.add("active");
+            }
+        }
+
+        function updateSecurityKeyUI() {
+            const pill = document.getElementById("secKeyStatusPill");
+            const currGroup = document.getElementById("currentSecKeyGroup");
+            const btnText = document.getElementById("btnSaveSecKeyText");
+            const btnRemove = document.getElementById("btnRemoveSecKey");
+            const lockBtn = document.getElementById("btnLockAdmin");
+
+            if (activeSecurityHash) {
+                if (pill) {
+                    pill.textContent = "Protected 🔒";
+                    pill.style.background = "#16a34a";
+                    pill.style.color = "#fff";
+                }
+                if (currGroup) currGroup.style.display = "block";
+                if (btnText) btnText.textContent = "Update Security Key 🔐";
+                if (btnRemove) btnRemove.style.display = "inline-flex";
+                if (lockBtn) lockBtn.style.display = "inline-flex";
+            } else {
+                if (pill) {
+                    pill.textContent = "Not Set (Open Access)";
+                    pill.style.background = "#FFF9EE";
+                    pill.style.color = "var(--color-burgundy)";
+                }
+                if (currGroup) currGroup.style.display = "none";
+                if (btnText) btnText.textContent = "Set Security Key 🔐";
+                if (btnRemove) btnRemove.style.display = "none";
+                if (lockBtn) lockBtn.style.display = "none";
+            }
+        }
+
+        function initSecurityKeyForm() {
+            const form = document.getElementById("securityKeyForm");
+            const msgEl = document.getElementById("secKeyStatusMsg");
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const currVal = document.getElementById("secCurrentKey").value;
+                const newVal = document.getElementById("secNewKey").value.trim();
+                const confVal = document.getElementById("secConfirmKey").value.trim();
+
+                if (activeSecurityHash) {
+                    const currHash = await window.MSK_STORAGE.hashSecurityKey(currVal);
+                    if (currHash !== activeSecurityHash) {
+                        msgEl.textContent = "❌ Current Security Key is incorrect.";
+                        msgEl.style.color = "#dc2626";
+                        return;
+                    }
+                }
+
+                if (newVal.length < 4) {
+                    msgEl.textContent = "❌ Security Key must be at least 4 characters.";
+                    msgEl.style.color = "#dc2626";
+                    return;
+                }
+
+                if (newVal !== confVal) {
+                    msgEl.textContent = "❌ New key and confirmation do not match.";
+                    msgEl.style.color = "#dc2626";
+                    return;
+                }
+
+                const newHash = await window.MSK_STORAGE.hashSecurityKey(newVal);
+                await window.MSK_STORAGE.setSecurityHash(newHash);
+                activeSecurityHash = newHash;
+                sessionStorage.setItem(SESSION_UNLOCK_KEY, newHash);
+                localStorage.setItem(DEVICE_UNLOCK_KEY, newHash);
+
+                updateSecurityKeyUI();
+                form.reset();
+
+                if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                    msgEl.textContent = "Saving Security Key & syncing to cloud...";
+                    msgEl.style.color = "var(--color-burgundy)";
+                    try {
+                        await window.MSK_STORAGE.syncAllToCloud("Update Admin Security Key");
+                        msgEl.textContent = "✓ Security Key active & synced across all devices! 🔐";
+                        msgEl.style.color = "#16a34a";
+                    } catch (err) {
+                        msgEl.textContent = "✓ Security Key saved locally (Cloud sync error: " + err.message + ")";
+                        msgEl.style.color = "#d97706";
+                    }
+                } else {
+                    msgEl.textContent = "✓ Security Key active on this device! 🔐";
+                    msgEl.style.color = "#16a34a";
+                }
+            });
+        }
+
+        async function removeSecurityKey() {
+            const currVal = document.getElementById("secCurrentKey").value;
+            const msgEl = document.getElementById("secKeyStatusMsg");
+
+            if (activeSecurityHash) {
+                if (!currVal) {
+                    msgEl.textContent = "Enter your Current Security Key first to remove the lock.";
+                    msgEl.style.color = "#dc2626";
+                    return;
+                }
+                const currHash = await window.MSK_STORAGE.hashSecurityKey(currVal);
+                if (currHash !== activeSecurityHash) {
+                    msgEl.textContent = "❌ Current Security Key is incorrect.";
+                    msgEl.style.color = "#dc2626";
+                    return;
+                }
+            }
+
+            await window.MSK_STORAGE.setSecurityHash(null);
+            activeSecurityHash = null;
+            sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+            localStorage.removeItem(DEVICE_UNLOCK_KEY);
+            updateSecurityKeyUI();
+            document.getElementById("securityKeyForm").reset();
+
+            if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                try {
+                    await window.MSK_STORAGE.syncAllToCloud("Disable Admin Security Key");
+                } catch {}
+            }
+            msgEl.textContent = "✓ Security Key lock removed.";
+            msgEl.style.color = "#16a34a";
+        }
+
+        /* ======================================================================
+           Cloud Sync UI & Actions
+           ====================================================================== */
+        function refreshCloudStatusBar() {
+            const bar = document.getElementById("cloudStatusBar");
+            const icon = document.getElementById("cloudStatusIcon");
+            const title = document.getElementById("cloudStatusTitle");
+            const desc = document.getElementById("cloudStatusDesc");
+            const btn = document.getElementById("btnCloudAction");
+
+            const cfg = window.MSK_STORAGE.getGitHubConfig();
+            if (cfg && cfg.owner && cfg.repo && cfg.token) {
+                bar.classList.remove("local-only");
+                bar.classList.add("connected");
+                icon.textContent = "🟢";
+                title.textContent = `Cloud Sync Active (${cfg.owner}/${cfg.repo})`;
+                desc.textContent = "All uploads, edits, and logo changes automatically publish to live customer devices!";
+                btn.innerHTML = "<span>Sync Now ☁️</span>";
+            } else {
+                bar.classList.remove("connected");
+                bar.classList.add("local-only");
+                icon.textContent = "🟡";
+                title.textContent = "Local Preview Only (Same Device)";
+                desc.textContent = "Connect GitHub Cloud Sync once so customers on any device see your uploads live!";
+                btn.innerHTML = "<span>Setup Cloud Sync ☁️</span>";
+            }
+        }
+
+        async function handleCloudBarAction() {
+            if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                await manualPushAllToCloud();
+            } else {
+                switchAdminTab("tab-settings");
+                document.getElementById("cloudSyncCard").scrollIntoView({ behavior: "smooth" });
+            }
+        }
+
+        function initCloudSyncForm() {
+            const form = document.getElementById("cloudSyncForm");
+            const msgEl = document.getElementById("cloudSyncMsg");
+            const saved = window.MSK_STORAGE.getGitHubConfig();
+
+            if (saved) {
+                document.getElementById("ghRepoSlug").value = saved.repoSlug || "";
+                document.getElementById("ghBranch").value = saved.branch || "main";
+                document.getElementById("ghToken").value = saved.token || "";
+            }
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const repoSlug = document.getElementById("ghRepoSlug").value.trim();
+                const branch = document.getElementById("ghBranch").value.trim() || "main";
+                const token = document.getElementById("ghToken").value.trim();
+
+                msgEl.textContent = "Testing GitHub connection...";
+                msgEl.style.color = "var(--color-burgundy)";
+
+                try {
+                    await window.MSK_STORAGE.testGitHubConnection({ repoSlug, branch, token });
+                    refreshCloudStatusBar();
+                    msgEl.textContent = "Connected! Syncing studio data to live repository...";
+                    await window.MSK_STORAGE.syncAllToCloud("Connect MSK Studio Cloud Sync");
+                    msgEl.textContent = "✓ Cloud Sync Connected & Live! Customers on all devices will see updates automatically. 🎉";
+                    msgEl.style.color = "#16a34a";
+                } catch (err) {
+                    msgEl.textContent = "❌ " + err.message;
+                    msgEl.style.color = "#dc2626";
+                }
+            });
+        }
+
+        async function manualPushAllToCloud() {
+            const barTitle = document.getElementById("cloudStatusTitle");
+            const msgEl = document.getElementById("cloudSyncMsg");
+            if (!window.MSK_STORAGE.isCloudSyncConnected()) {
+                switchAdminTab("tab-settings");
+                return;
+            }
+
+            if (barTitle) barTitle.textContent = "Syncing all changes to live site...";
+            try {
+                await window.MSK_STORAGE.syncAllToCloud("Manual Sync: MSK Studio Portfolio & Settings");
+                refreshCloudStatusBar();
+                if (msgEl) {
+                    msgEl.textContent = "✓ Synced cleanly to live website!";
+                    msgEl.style.color = "#16a34a";
+                }
+                refreshMobileSim();
+            } catch (err) {
+                refreshCloudStatusBar();
+                alert("Cloud Sync Error: " + err.message);
+            }
+        }
+
+        function disconnectCloudSync() {
+            if (confirm("Disconnect Cloud Sync from this browser?")) {
+                window.MSK_STORAGE.saveGitHubConfig(null);
+                document.getElementById("cloudSyncForm").reset();
+                document.getElementById("ghBranch").value = "main";
+                refreshCloudStatusBar();
+                document.getElementById("cloudSyncMsg").textContent = "Disconnected from this browser.";
+            }
+        }
+
+        /* ======================================================================
+           Tab Switcher & Simulator Refresh
+           ====================================================================== */
         function switchAdminTab(tabId) {
             document.querySelectorAll(".admin-tab-content").forEach(el => el.style.display = "none");
             document.querySelectorAll(".admin-tab-btn").forEach(el => el.classList.remove("active"));
@@ -544,12 +1117,20 @@
             const btn = Array.from(document.querySelectorAll(".admin-tab-btn")).find(b => b.getAttribute("onclick") && b.getAttribute("onclick").includes(tabId));
             if (btn) btn.classList.add("active");
 
-            if (tabId === "tab-manage") {
-                loadManageItems();
+            if (tabId === "tab-manage") loadManageItems();
+            if (tabId === "tab-mobile") refreshMobileSim();
+        }
+
+        function refreshMobileSim() {
+            const iframe = document.getElementById("mobileSimFrame");
+            if (iframe) {
+                iframe.src = "index.html?preview=" + Date.now();
             }
         }
 
-        /* Dropzone & File Handling */
+        /* ======================================================================
+           Dropzone & Upload / Edit Form
+           ====================================================================== */
         function initDropzone() {
             const dropzone = document.getElementById("dropzoneBox");
             const fileInput = document.getElementById("fileUploadInput");
@@ -573,8 +1154,7 @@
             });
 
             dropzone.addEventListener('drop', (e) => {
-                const dt = e.dataTransfer;
-                const files = dt.files;
+                const files = e.dataTransfer.files;
                 if (files.length) handleFile(files[0]);
             });
 
@@ -582,36 +1162,36 @@
                 if (e.target.files.length) handleFile(e.target.files[0]);
             });
 
-            function handleFile(file) {
+            async function handleFile(file) {
                 if (!file.type.startsWith('image/')) {
                     alert("Please select a valid image file!");
                     return;
                 }
 
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    currentUploadedImageBase64 = e.target.result;
+                metaPill.className = "meta-pill";
+                metaPill.innerHTML = "<span>⏳ Optimizing image quality...</span>";
+                metaPill.style.display = "inline-flex";
+
+                try {
+                    const processed = await window.MSK_STORAGE.processImageFile(file, 1400, 0.85);
+                    currentUploadedImageBase64 = processed.dataUrl;
+                    detectedDimensions = { width: processed.width, height: processed.height };
+
                     preview.src = currentUploadedImageBase64;
                     preview.style.display = "block";
 
-                    // Detect true image dimensions
-                    const img = new Image();
-                    img.onload = () => {
-                        detectedDimensions = { width: img.naturalWidth, height: img.naturalHeight };
-                        const ratioStr = img.naturalWidth > img.naturalHeight 
-                            ? "Widescreen / Landscape" 
-                            : (img.naturalWidth === img.naturalHeight ? "Square" : "Portrait / Tall");
+                    const ratioStr = processed.width > processed.height
+                        ? "Landscape"
+                        : (processed.width === processed.height ? "Square" : "Portrait");
 
-                        metaPill.className = "meta-pill";
-                        metaPill.innerHTML = `<span>📐 True Size: ${img.naturalWidth} x ${img.naturalHeight} px (${ratioStr})</span>`;
-                        metaPill.style.display = "inline-flex";
-                    };
-                    img.src = currentUploadedImageBase64;
-                };
-                reader.readAsDataURL(file);
+                    metaPill.innerHTML = `<span>📐 True Size: ${processed.width} x ${processed.height} px (${ratioStr})</span>`;
+                } catch (err) {
+                    console.error(err);
+                    alert("Could not process image file. Try JPG or PNG.");
+                    metaPill.style.display = "none";
+                }
             }
 
-            // Form Submit: Save or Update in IndexedDB
             form.addEventListener("submit", async (e) => {
                 e.preventDefault();
 
@@ -636,7 +1216,6 @@
 
                 try {
                     if (editId) {
-                        // Update existing item
                         await window.MSK_STORAGE.updatePortfolioItem({
                             id: Number(editId),
                             title,
@@ -648,9 +1227,7 @@
                             ratio,
                             dimensions: detectedDimensions
                         });
-                        statusNotice.textContent = "✓ Artwork updated successfully! 🎉";
                     } else {
-                        // Add new item
                         await window.MSK_STORAGE.addPortfolioItem({
                             title,
                             category,
@@ -661,48 +1238,70 @@
                             ratio,
                             dimensions: detectedDimensions
                         });
-                        statusNotice.textContent = "✓ Published successfully to Website! 🎉";
+                    }
+
+                    if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                        statusNotice.textContent = "☁️ Uploading & publishing to ALL customer devices...";
+                        const res = await window.MSK_STORAGE.syncAllToCloud(`${editId ? 'Update' : 'Add'} artwork: ${title}`);
+                        statusNotice.textContent = res.synced
+                            ? "✓ Live for ALL customers across all devices! 🎉"
+                            : "✓ Saved locally!";
+                    } else {
+                        statusNotice.textContent = "✓ Saved locally! (Connect Cloud Sync in Settings to show on all client phones)";
                     }
 
                     statusNotice.style.color = "#16a34a";
-
-                    cancelEditMode();
-                    loadManageItems();
+                    cancelEditMode(true);
+                    await loadManageItems();
 
                     setTimeout(() => {
                         statusNotice.textContent = "";
-                    }, 4000);
+                    }, 5500);
                 } catch (err) {
                     console.error(err);
-                    statusNotice.textContent = "Error saving artwork. Please retry.";
-                    statusNotice.style.color = "red";
+                    statusNotice.textContent = "⚠️ Saved locally, but Cloud Sync failed: " + err.message;
+                    statusNotice.style.color = "#d97706";
                 }
             });
         }
 
-        /* Edit and Update Operations */
-        async function startEditItem(id, isPreset = false) {
-            let itemToEdit = null;
-            if (isPreset) {
-                const defaultItems = typeof PORTFOLIO_ITEMS !== "undefined" ? PORTFOLIO_ITEMS : [];
-                itemToEdit = defaultItems.find(it => String(it.id) === String(id));
-            } else {
-                itemToEdit = await window.MSK_STORAGE.getPortfolioItem(id);
-                if (!itemToEdit) {
-                    const all = await window.MSK_STORAGE.getAllPortfolio();
-                    itemToEdit = all.find(it => String(it.id) === String(id));
+        /* ======================================================================
+           Edit & Manage Operations (Local + Cloud + Preset)
+           ====================================================================== */
+        async function getAllMergedItemsForAdmin() {
+            const cloudSnap = await window.MSK_STORAGE.loadCloudSnapshot();
+            const cloudItems = (cloudSnap && cloudSnap.portfolioItems) ? cloudSnap.portfolioItems : [];
+            const localItems = await window.MSK_STORAGE.getAllPortfolio();
+            const delIds = new Set(((await window.MSK_STORAGE.getSetting("deletedCloudIds", [])) || []).map(Number));
+            const defaultItems = typeof PORTFOLIO_ITEMS !== "undefined" ? PORTFOLIO_ITEMS : [];
+
+            const map = new Map();
+            localItems.forEach(item => {
+                if (!delIds.has(Number(item.id))) map.set(String(item.id), { ...item, isCustom: true });
+            });
+            cloudItems.forEach(item => {
+                if (!delIds.has(Number(item.id)) && !map.has(String(item.id))) {
+                    map.set(String(item.id), { ...item, isCustom: true });
                 }
-            }
+            });
+            defaultItems.forEach(item => {
+                if (!map.has(String(item.id))) map.set(String(item.id), { ...item, isCustom: false });
+            });
+
+            return Array.from(map.values());
+        }
+
+        async function startEditItem(id, isPreset = false) {
+            const allItems = await getAllMergedItemsForAdmin();
+            const itemToEdit = allItems.find(it => String(it.id) === String(id));
 
             if (!itemToEdit) {
                 alert("Artwork item not found!");
                 return;
             }
 
-            // Switch to upload tab
             switchAdminTab("tab-upload");
 
-            // Populate form fields
             document.getElementById("editArtId").value = isPreset ? "" : String(itemToEdit.id);
             document.getElementById("existingArtImage").value = itemToEdit.image || "";
             document.getElementById("artTitle").value = itemToEdit.title || "";
@@ -712,26 +1311,23 @@
             document.getElementById("artSubtitle").value = itemToEdit.subtitle || "";
             document.getElementById("artRatio").value = itemToEdit.ratio || "auto";
 
-            // Load and display image preview
             const preview = document.getElementById("imagePreview");
             const metaPill = document.getElementById("imageMetaPill");
 
             if (itemToEdit.image) {
+                preview.onerror = itemToEdit.cloudUrl ? () => { preview.src = itemToEdit.cloudUrl; } : null;
                 preview.src = itemToEdit.image;
                 preview.style.display = "block";
-                currentUploadedImageBase64 = itemToEdit.image;
+                currentUploadedImageBase64 = null; // Only replaced if user picks a new file
                 detectedDimensions = itemToEdit.dimensions || null;
 
                 metaPill.className = "meta-pill";
-                if (detectedDimensions && detectedDimensions.width) {
-                    metaPill.innerHTML = `<span>📐 Current Image: ${detectedDimensions.width} x ${detectedDimensions.height} px</span>`;
-                } else {
-                    metaPill.innerHTML = `<span>🖼️ Current Image Loaded (Click dropzone to replace if desired)</span>`;
-                }
+                metaPill.innerHTML = detectedDimensions && detectedDimensions.width
+                    ? `<span>📐 Current Image: ${detectedDimensions.width} x ${detectedDimensions.height} px</span>`
+                    : `<span>🖼️ Current Image Loaded (Tap box to replace if needed)</span>`;
                 metaPill.style.display = "inline-flex";
             }
 
-            // Activate editing banner & controls
             const banner = document.getElementById("editingBanner");
             const bannerTitle = document.getElementById("editingItemTitle");
             const btnText = document.getElementById("btnPublishArtText");
@@ -741,17 +1337,13 @@
                 banner.style.display = "flex";
                 if (bannerTitle) bannerTitle.textContent = itemToEdit.title;
             }
-            if (btnText) {
-                btnText.textContent = isPreset ? "Save as New Custom Artwork 💾" : "Save & Update Artwork 💾";
-            }
-            if (btnCancelBottom) {
-                btnCancelBottom.style.display = "inline-flex";
-            }
+            if (btnText) btnText.textContent = isPreset ? "Save as New Custom Artwork 💾" : "Save & Update Artwork 💾";
+            if (btnCancelBottom) btnCancelBottom.style.display = "inline-flex";
 
             document.getElementById("tab-upload").scrollIntoView({ behavior: "smooth" });
         }
 
-        function cancelEditMode() {
+        function cancelEditMode(keepStatusMessage = false) {
             document.getElementById("editArtId").value = "";
             document.getElementById("existingArtImage").value = "";
 
@@ -777,24 +1369,18 @@
 
             currentUploadedImageBase64 = null;
             detectedDimensions = null;
-            const statusNotice = document.getElementById("uploadStatusNotice");
-            if (statusNotice) statusNotice.textContent = "";
+            if (!keepStatusMessage) {
+                const statusNotice = document.getElementById("uploadStatusNotice");
+                if (statusNotice) statusNotice.textContent = "";
+            }
         }
 
-        /* Load & Render Items in Manage Tab */
         async function loadManageItems() {
             const container = document.getElementById("manageItemsGrid");
             if (!container) return;
 
-            container.innerHTML = "<p style='color: var(--text-secondary);'>Loading items...</p>";
-
-            const customItems = await window.MSK_STORAGE.getAllPortfolio();
-            const defaultItems = typeof PORTFOLIO_ITEMS !== "undefined" ? PORTFOLIO_ITEMS : [];
-
-            const all = [
-                ...customItems.map(item => ({ ...item, isCustom: true })),
-                ...defaultItems.map(item => ({ ...item, isCustom: false }))
-            ];
+            container.innerHTML = "<p style='color: var(--text-secondary);'>Loading portfolio items...</p>";
+            const all = await getAllMergedItemsForAdmin();
 
             if (all.length === 0) {
                 container.innerHTML = "<p>No items found. Upload your first artwork above!</p>";
@@ -804,26 +1390,26 @@
             container.innerHTML = all.map(item => `
                 <div class="manage-card">
                     <div class="manage-card-img-box">
-                        <img src="${item.image}" alt="${item.title}" loading="lazy">
+                        <img src="${item.image}" ${item.cloudUrl ? `onerror="this.src='${item.cloudUrl}'"` : ''} alt="${item.title}" loading="lazy">
                     </div>
                     <div class="manage-card-body">
                         <div>
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
                                 <span class="admin-badge" style="background: ${item.isCustom ? '#16a34a' : 'var(--color-burgundy)'}; color: ${item.isCustom ? '#fff' : 'var(--color-xanthous)'};">
-                                    ${item.isCustom ? 'Uploaded via Admin' : 'Default Preset'}
+                                    ${item.isCustom ? 'Custom Upload' : 'Preset'}
                                 </span>
                                 <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">${item.category}</span>
                             </div>
-                            <h4 style="font-size: 1.05rem; margin-bottom: 0.3rem; color: var(--text-primary);">${item.title}</h4>
+                            <h4 style="font-size: 1.02rem; margin-bottom: 0.3rem; color: var(--text-primary);">${item.title}</h4>
                             <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.8rem;">${item.subtitle || ''}</p>
                         </div>
                         <div>
                             ${item.isCustom ? `
                                 <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
-                                    <button class="btn btn-sm" style="flex: 1; background: var(--color-xanthous); color: var(--color-burgundy); border: 1px solid rgba(119,0,20,0.2); font-weight: 700;" onclick="startEditItem(${item.id})">
+                                    <button class="btn btn-sm" style="flex: 1; background: var(--color-xanthous); color: var(--color-burgundy); border: 1px solid rgba(119,0,20,0.2); font-weight: 700;" onclick="startEditItem('${item.id}')">
                                         ✏️ Edit & Update
                                     </button>
-                                    <button class="btn btn-sm" style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; padding: 0.4rem 0.8rem;" onclick="deleteItem(${item.id})" title="Delete artwork">
+                                    <button class="btn btn-sm" style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; padding: 0.4rem 0.8rem;" onclick="deleteItem('${item.id}')" title="Delete artwork">
                                         🗑️
                                     </button>
                                 </div>
@@ -844,47 +1430,76 @@
         async function deleteItem(id) {
             if (confirm("Are you sure you want to delete this artwork from your website?")) {
                 await window.MSK_STORAGE.deletePortfolioItem(id);
-                loadManageItems();
+                await window.MSK_STORAGE.markCloudItemDeleted(id);
+
+                if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                    try {
+                        await window.MSK_STORAGE.syncAllToCloud(`Delete artwork #${id}`);
+                    } catch (err) {
+                        alert("Deleted locally, Cloud Sync error: " + err.message);
+                    }
+                }
+                await loadManageItems();
             }
         }
 
-        /* Logo & Settings Operations */
+        /* ======================================================================
+           Logo & Studio Config Operations
+           ====================================================================== */
         function initLogoUpload() {
             const logoInput = document.getElementById("logoUploadInput");
             const preview = document.getElementById("settingsLogoPreview");
             const navLogo = document.getElementById("navLogo");
+            const gateLogo = document.getElementById("gateLogo");
 
             logoInput.addEventListener("change", async (e) => {
                 if (e.target.files.length) {
                     const file = e.target.files[0];
-                    const reader = new FileReader();
-                    reader.onload = async (ev) => {
-                        const base64 = ev.target.result;
+                    try {
+                        const processed = await window.MSK_STORAGE.processImageFile(file, 500, 0.9);
+                        const base64 = processed.dataUrl;
                         preview.src = base64;
                         if (navLogo) navLogo.src = base64;
+                        if (gateLogo) gateLogo.src = base64;
                         await window.MSK_STORAGE.setSetting("customLogo", base64);
-                        alert("✓ Logo updated successfully! It is now active on your website.");
-                    };
-                    reader.readAsDataURL(file);
+
+                        if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                            await window.MSK_STORAGE.syncAllToCloud("Update MSK Studio Logo");
+                            alert("✓ Logo updated & published live across all customer devices!");
+                        } else {
+                            alert("✓ Logo updated on this device! Connect Cloud Sync so all customers see the new logo.");
+                        }
+                    } catch (err) {
+                        alert("Could not update logo: " + err.message);
+                    }
                 }
             });
         }
 
         async function loadSettingsValues() {
-            const customConfig = await window.MSK_STORAGE.getSetting("customConfig", {});
-            const savedLogo = await window.MSK_STORAGE.getSetting("customLogo", null);
+            const cloudSnap = await window.MSK_STORAGE.loadCloudSnapshot();
+            const localConfig = await window.MSK_STORAGE.getSetting("customConfig", {});
+            const customConfig = {
+                ...((cloudSnap && cloudSnap.customConfig) || {}),
+                ...(localConfig || {})
+            };
+
+            const localLogo = await window.MSK_STORAGE.getSetting("customLogo", null);
+            const savedLogo = localLogo || (cloudSnap && cloudSnap.customLogo) || null;
 
             if (savedLogo) {
                 const setPreview = document.getElementById("settingsLogoPreview");
                 const navLogo = document.getElementById("navLogo");
+                const gateLogo = document.getElementById("gateLogo");
                 if (setPreview) setPreview.src = savedLogo;
                 if (navLogo) navLogo.src = savedLogo;
+                if (gateLogo) gateLogo.src = savedLogo;
             }
 
             const base = typeof STUDIO_CONFIG !== "undefined" ? { ...STUDIO_CONFIG, ...customConfig } : customConfig;
 
             document.getElementById("cfgWhatsApp").value = base.whatsappNumber || "919585133671";
-            document.getElementById("cfgPhone").value = base.defaultPhoneDisplay || "+91 95851 33671";
+            document.getElementById("cfgPhone").value = base.defaultPhoneDisplay || "+91 9585133671";
             document.getElementById("cfgInstaHandle").value = base.instagramHandle || "@__msk__studio__";
             document.getElementById("cfgInstaUrl").value = base.instagramUrl || "https://www.instagram.com/__msk__studio__?fqnt=MWdnaHA1bWhmdmozdQ==";
             document.getElementById("cfgLocation").value = base.location || "Tamil Nadu, India";
@@ -904,13 +1519,25 @@
                 };
 
                 await window.MSK_STORAGE.setSetting("customConfig", customConfig);
-                alert("✓ Studio details saved successfully!");
+
+                if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                    try {
+                        await window.MSK_STORAGE.syncAllToCloud("Update Studio Contact Info");
+                        alert("✓ Studio details saved & published live for all customers!");
+                    } catch (err) {
+                        alert("Saved locally, Cloud Sync error: " + err.message);
+                    }
+                } else {
+                    alert("✓ Studio details saved on this device!");
+                }
             });
         }
 
         /* 1-Click Export updated data.js */
         async function exportDataJsFile() {
-            const content = await window.MSK_STORAGE.generateDataJsContent();
+            const merged = await getAllMergedItemsForAdmin();
+            const customOnly = merged.filter(it => it.isCustom);
+            const content = await window.MSK_STORAGE.generateDataJsContent(null, customOnly);
             const blob = new Blob([content], { type: "application/javascript" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
@@ -920,7 +1547,7 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            alert("✓ Downloaded 'data.js'! You can replace your existing js/data.js with this file to permanently save all uploads.");
+            alert("✓ Downloaded 'data.js'! Replace js/data.js to save all uploads permanently into your code.");
         }
     </script>
 </body>
