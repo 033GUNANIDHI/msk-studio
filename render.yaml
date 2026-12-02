@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: msk-studio
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .

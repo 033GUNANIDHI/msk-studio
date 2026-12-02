@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSK STUDIO | Frames, Poster Design, Flex, AI Videos & Cinematic Editing</title>
+    
+    <!-- Meta SEO & Social Sharing -->
+    <meta name="description" content="MSK Studio - Premier creative studio for customized acrylic photo frames, movie posters, grand flex design, AI videos, imaginary digital art, and cinematic video editing.">
+    <meta name="keywords" content="MSK Studio, photo frames, poster design, flex design, AI videos, digital art, video editing, reels editor, Tamil Nadu, Instagram creative studio">
+    <meta property="og:title" content="MSK STUDIO | Creative Media & Design Studio">
+    <meta property="og:description" content="Customized Photo Frames, Movie Posters, Flex Banners, AI Art & Cinematic Video Editing.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.instagram.com/__msk__studio__">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+    <!-- Ambient Glow Orbs -->
+    <div class="bg-glow-container">
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+        <div class="glow-orb glow-orb-3"></div>
+    </div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particlesCanvas"></canvas>
+
+    <!-- Navigation Header -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="#" class="brand-logo">
+                <img src="assets/images/logo.jpg" alt="MSK Studio Official Logo" class="brand-logo-img" id="siteHeaderLogo">
+                <div class="logo-text">
+                    <span class="logo-name">MSK STUDIO</span>
+                    <span class="logo-sub">Capturing Moments • Creating Memories</span>
+                </div>
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#transformation" class="nav-link">Before / After</a></li>
+                    <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                    <li><a href="#calculator" class="nav-link">Price Calculator</a></li>
+                    <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="admin.html" class="btn btn-secondary btn-sm" title="Studio Admin Panel (Upload without code)">
+                    <span>Admin ⚙️</span>
+                </a>
+
+                <a href="#" class="btn btn-whatsapp btn-sm dynamic-whatsapp-link btn-whatsapp-header">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    <span>WhatsApp Order</span>
+                </a>
+
+                <button class="mobile-toggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <div class="hero-badge-wrap">
+                            <span class="live-dot"></span>
+                            <span>Orders Open • All-India Safe Delivery</span>
+                        </div>
+                        <h1 class="hero-title">
+                            Turn Your Memories & Ideas Into <br>
+                            <span class="text-gradient">Extraordinary Visuals</span>
+                        </h1>
+                        <p class="hero-description">
+                            Specializing in <span id="typewriterText" class="typewriter-word">Customized Photo Frames</span>. From luxury acrylic Spotify frames to cinematic teaser posters, flex prints, AI art and viral Instagram reels.
+                        </p>
+
+                        <div class="hero-cta-group">
+                            <a href="#portfolio" class="btn btn-primary">
+                                <span>Explore Gallery</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                            <a href="#calculator" class="btn btn-secondary">
+                                <span>Estimate Price ⚡</span>
+                            </a>
+                            <a href="#" class="btn btn-whatsapp dynamic-whatsapp-link">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                                <span>Instant Chat</span>
+                            </a>
+                        </div>
+
+                        <!-- Stats Row -->
+                        <div class="hero-stats-row" id="heroStatsRow">
+                            <!-- Populated by data.js -->
+                        </div>
+                    </div>
+
+                    <!-- Hero Visual Card with 3D Tilt -->
+                    <div class="hero-visual-card">
+                        <div class="floating-pill pill-1 animate-float">
+                            <div class="pill-icon">✨</div>
+                            <div class="pill-text">
+                                <span class="pill-title">Acrylic & LED Frames</span>
+                                <span class="pill-sub">Premium 3D Finish</span>
+                            </div>
+                        </div>
+
+                        <img src="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg" alt="MSK Studio Creative Artwork" class="showcase-featured-img">
+
+                        <div class="floating-pill pill-2 animate-float" style="animation-delay: 2s;">
+                            <div class="pill-icon" style="background: linear-gradient(135deg, #10b981, #06b6d4);">🚀</div>
+                            <div class="pill-text">
+                                <span class="pill-title">AI & Cinematic Reels</span>
+                                <span class="pill-sub">High Viral Reach</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">What We Master</span>
+                    <h2 class="section-title">Our Premium Creative Services</h2>
+                    <p class="section-desc">
+                        Whether it's a personalized gift frame for loved ones or high-budget commercial poster and video campaigns, MSK Studio delivers perfection.
+                    </p>
+                </div>
+
+                <div class="services-grid" id="servicesGrid">
+                    <!-- Dynamic services injected by main.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Before & After Transformation Slider -->
+        <section id="transformation" style="background: var(--bg-secondary); border-top: 1px solid var(--border-glass); border-bottom: 1px solid var(--border-glass);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">The MSK Magic</span>
+                    <h2 class="section-title">Normal Photo vs Digital Art Mastery</h2>
+                    <p class="section-desc">
+                        Drag or swipe the slider left and right to see how we turn ordinary smartphone photos into museum-grade digital oil paintings and fantasy artworks!
+                    </p>
+                </div>
+
+                <div class="comparison-container" id="comparisonContainer">
+                    <!-- Before Layer (Original raw photo) -->
+                    <div class="comparison-image-layer comparison-before">
+                        <img src="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM.jpeg" alt="Original Photo Before">
+                        <span class="comparison-badge badge-before">RAW CAMERA PHOTO</span>
+                    </div>
+
+                    <!-- After Layer (Digital Art / Enhanced) -->
+                    <div class="comparison-image-layer comparison-after" id="comparisonAfterLayer">
+                        <img id="comparisonAfterImg" src="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg" alt="MSK Studio Digital Art After">
+                        <span class="comparison-badge badge-after">MSK STUDIO DIGITAL ART</span>
+                    </div>
+
+                    <!-- Handle bar -->
+                    <div class="comparison-handle" id="comparisonHandle">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" opacity="0.3"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left: -10px;"><polyline points="9 18 15 12 9 6"/><polyline points="15 18 21 12 15 6" opacity="0.3"/></svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Gallery Section -->
+        <section id="portfolio">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Our Creations</span>
+                    <h2 class="section-title">Explore Our Work Showcase</h2>
+                    <p class="section-desc">
+                        Filter through our customized frames, commercial posters, flex hoardings, AI animations, and video editing portfolio.
+                    </p>
+                </div>
+
+                <!-- Category Filter Navigation -->
+                <div class="portfolio-filter-nav" id="portfolioFilterNav">
+                    <button class="filter-btn active" data-filter="all">All Creations</button>
+                    <button class="filter-btn" data-filter="frames">Photo Frames</button>
+                    <button class="filter-btn" data-filter="posters">Poster Design</button>
+                    <button class="filter-btn" data-filter="flex">Flex & Banners</button>
+                    <button class="filter-btn" data-filter="ai-videos">AI Videos</button>
+                    <button class="filter-btn" data-filter="digital-art">Digital Art</button>
+                    <button class="filter-btn" data-filter="video-editing">Video Editing</button>
+                </div>
+
+                <!-- Dynamic Portfolio Grid -->
+                <div class="portfolio-grid" id="portfolioGrid">
+                    <!-- Populated by main.js -->
+                </div>
+
+                <!-- Portfolio Pagination Controls (Max 6 items per page) -->
+                <div class="portfolio-pagination" id="portfolioPagination">
+                    <!-- Populated by main.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Price Estimator & Instant Order Generator -->
+        <section id="calculator">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Instant Quote</span>
+                    <h2 class="section-title">Live Price Estimator & WhatsApp Booking</h2>
+                    <p class="section-desc">
+                        Choose your service, size/duration, and finish options. Get an immediate transparent estimate and send the pre-filled order directly to our WhatsApp!
+                    </p>
+                </div>
+
+                <div class="estimator-wrapper">
+                    <div class="estimator-grid">
+                        <!-- Configuration Form -->
+                        <div class="estimator-controls">
+                            <div class="estimator-field-group">
+                                <label class="field-label" for="estimatorServiceSelect">1. Select Service Category</label>
+                                <select id="estimatorServiceSelect" class="form-select">
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+
+                            <div class="estimator-field-group">
+                                <label class="field-label" for="estimatorOptionSelect">2. Dimension / Format / Duration</label>
+                                <select id="estimatorOptionSelect" class="form-select">
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+
+                            <div class="estimator-field-group">
+                                <label class="field-label" for="estimatorFinishSelect">3. Material Finish & Delivery Speed</label>
+                                <select id="estimatorFinishSelect" class="form-select">
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+
+                            <div class="estimator-field-group">
+                                <label class="field-label">4. Optional Add-ons</label>
+                                <div class="checkbox-group">
+                                    <label class="custom-checkbox">
+                                        <input type="checkbox" id="checkGiftWrap">
+                                        <span>Luxury Gift Wrapping & Greeting Note (+₹99)</span>
+                                    </label>
+                                    <label class="custom-checkbox">
+                                        <input type="checkbox" id="checkExpressDelivery">
+                                        <span>Priority 24-Hour Express Dispatch (+₹199)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Breakdown Summary Card -->
+                        <div class="estimator-summary-card">
+                            <span class="summary-heading">Estimated Total</span>
+                            <div class="summary-price-display">
+                                <span class="price-currency">₹</span>
+                                <span id="summaryTotalPrice">299</span>
+                            </div>
+                            <span class="summary-badge-note">✓ Best Price Guaranteed</span>
+
+                            <ul class="order-breakdown-list">
+                                <li>
+                                    <span>Service:</span>
+                                    <span id="summaryServiceName">Photo Frame</span>
+                                </li>
+                                <li>
+                                    <span>Spec:</span>
+                                    <span id="summaryOptionName">8x12 inches</span>
+                                </li>
+                                <li>
+                                    <span>Finish:</span>
+                                    <span id="summaryFinishName">Classic Matte Wood</span>
+                                </li>
+                                <li>
+                                    <span>Digital Preview:</span>
+                                    <span style="color: var(--accent-emerald);">Included FREE</span>
+                                </li>
+                            </ul>
+
+                            <a href="#" id="btnOrderWhatsApp" class="btn btn-whatsapp" style="width: 100%;" target="_blank">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                                <span>Order via WhatsApp Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Client Happiness</span>
+                    <h2 class="section-title">Loved by 50+ Happy Clients</h2>
+                    <p class="section-desc">
+                        Read real experiences from people and brands who trust MSK Studio for their most cherished gifts and high-converting visual media.
+                    </p>
+                </div>
+
+                <div class="testimonials-grid" id="testimonialsGrid">
+                    <!-- Populated by main.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Got Questions?</span>
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-desc">
+                        Everything you need to know about placing an order, preview approval, payment, and delivery.
+                    </p>
+                </div>
+
+                <div class="faq-container" id="faqContainer">
+                    <!-- Populated by main.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="contact-card-grid">
+                    <!-- Contact Channels -->
+                    <div class="contact-info-panel">
+                        <span class="section-badge">Connect With Us</span>
+                        <h2 class="section-title">Let's Create Something <span class="text-gradient">Iconic Together</span></h2>
+                        <p class="section-desc">
+                            Direct message us on Instagram or WhatsApp. Send your photos, videos, or rough ideas and our team will get back to you with custom mockups!
+                        </p>
+
+                        <div class="contact-channels">
+                            <!-- Instagram -->
+                            <a href="#" class="contact-channel-item dynamic-insta-link">
+                                <div class="channel-icon instagram">📸</div>
+                                <div class="channel-info">
+                                    <h4>Instagram (@__msk__studio__)</h4>
+                                    <p>Follow our daily work, reels & direct message us</p>
+                                </div>
+                            </a>
+
+                            <!-- WhatsApp -->
+                            <a href="#" class="contact-channel-item dynamic-whatsapp-link">
+                                <div class="channel-icon whatsapp">💬</div>
+                                <div class="channel-info">
+                                    <h4>WhatsApp Direct Chat</h4>
+                                    <p class="dynamic-phone-display">+91 9585133671(Fastest Response)</p>
+                                </div>
+                            </a>
+
+                            <!-- Location & Delivery -->
+                            <div class="contact-channel-item">
+                                <div class="channel-icon location">📍</div>
+                                <div class="channel-info">
+                                    <h4>Tamil Nadu, India</h4>
+                                    <p>Safe bubble packaging & Pan-India courier delivery</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Inquiry Form -->
+                    <div class="inquiry-form-card">
+                        <h3>Send Quick Inquiry</h3>
+                        <p>Fill out the details below to generate an instant WhatsApp request.</p>
+
+                        <form id="inquiryForm">
+                            <div class="form-row">
+                                <div>
+                                    <label class="field-label" for="inputName">Your Name</label>
+                                    <input type="text" id="inputName" class="form-input" placeholder="e.g. Anand" required>
+                                </div>
+                                <div>
+                                    <label class="field-label" for="inputPhone">WhatsApp Number</label>
+                                    <input type="tel" id="inputPhone" class="form-input" placeholder="e.g. 9585133671" required>
+                                </div>
+                            </div>
+
+                            <div class="estimator-field-group">
+                                <label class="field-label" for="inputService">Required Service</label>
+                                <select id="inputService" class="form-select">
+                                    <option value="Custom Photo Frames">Custom Photo Frames (Acrylic / Wood / LED)</option>
+                                    <option value="Poster Design">Movie / Event Poster Design</option>
+                                    <option value="Flex & Banner">Grand Flex / Shop Banner Design</option>
+                                    <option value="AI Videos & Avatars">AI Videos & Storytelling</option>
+                                    <option value="Digital & Imaginary Art">Digital Oil Painting / Imaginary Art</option>
+                                    <option value="Cinematic Video Editing">Reels / Shorts / Video Editing</option>
+                                </select>
+                            </div>
+
+                            <div class="estimator-field-group">
+                                <label class="field-label" for="inputDetails">Brief Project Details</label>
+                                <textarea id="inputDetails" class="form-input textarea-input" placeholder="Tell us size, reference links, special requests..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <span>Send Request via WhatsApp 🚀</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Footer Bottom -->
+                <div class="footer-bottom">
+                    <p>© 2026 <strong>MSK STUDIO</strong>. Capturing Moments • Creating Memories. All rights reserved.</p>
+                    <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+                        <a href="admin.html" style="color: var(--cherry-main); font-weight: 700; text-decoration: none; font-size: 0.88rem;">⚙️ Admin Panel</a>
+                        <div class="footer-social-links">
+                            <a href="#" class="social-icon-btn dynamic-insta-link" title="Instagram" aria-label="Instagram">📸</a>
+                            <a href="#" class="social-icon-btn dynamic-whatsapp-link" title="WhatsApp" aria-label="WhatsApp">💬</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Mobile Bottom Quick Navigation Bar -->
+    <nav class="mobile-bottom-bar" aria-label="Mobile Navigation">
+        <a href="#portfolio" class="mobile-bar-btn">
+            <span>🖼️</span>
+            <span>Gallery</span>
+        </a>
+        <a href="#calculator" class="mobile-bar-btn">
+            <span>⚡</span>
+            <span>Pricing</span>
+        </a>
+        <a href="#" class="mobile-bar-btn dynamic-whatsapp-link highlight">
+            <span>💬</span>
+            <span>WhatsApp</span>
+        </a>
+        <a href="#contact" class="mobile-bar-btn">
+            <span>📍</span>
+            <span>Contact</span>
+        </a>
+        <a href="admin.html" class="mobile-bar-btn" title="Admin">
+            <span>⚙️</span>
+            <span>Admin</span>
+        </a>
+    </nav>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="#" class="floating-whatsapp-btn dynamic-whatsapp-link animate-pulse-glow" aria-label="Chat on WhatsApp">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+        <span class="floating-whatsapp-tooltip">Chat with MSK Studio</span>
+    </a>
+
+    <!-- Fullscreen Lightbox Modal -->
+    <div class="lightbox-modal" id="lightboxModal">
+        <div class="lightbox-content-box">
+            <button class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="Close Preview">✕</button>
+            <img src="" alt="Artwork Preview" class="lightbox-image" id="lightboxImg">
+            <div class="lightbox-details">
+                <div>
+                    <h3 id="lightboxTitle" style="color: var(--text-primary); margin-bottom: 0.3rem;">Artwork Title</h3>
+                    <p id="lightboxTag" style="color: var(--cherry-main); font-size: 0.85rem; font-weight: 700;">Category</p>
+                </div>
+                <a href="#" class="btn btn-primary btn-sm dynamic-whatsapp-link">
+                    Order Similar Design
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
