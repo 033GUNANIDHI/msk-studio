@@ -1,6 +1,6 @@
 /**
  * MSK STUDIO - Configuration & Content Data
- * Updated via MSK Studio Admin Panel on 04/12/2026, 11:51:18
+ * Updated via MSK Studio Admin Panel on 04/12/2026, 11:52:50
  */
 
 const STUDIO_CONFIG = {
@@ -127,6 +127,23 @@ const SERVICES_DATA = [
 
 const PORTFOLIO_ITEMS = [
     {
+        "title": "a4 frame",
+        "category": "frames",
+        "tag": "A4",
+        "badge": "New Creation",
+        "subtitle": "Custom handcrafted design",
+        "image": "assets/uploads/art_1796365366543_1796365366543.jpg",
+        "ratio": "auto",
+        "dimensions": {
+            "width": 933,
+            "height": 1400
+        },
+        "id": 1796365366543,
+        "createdAt": 1796365366543,
+        "updatedAt": 1796365366543,
+        "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796365366543_1796365366543.jpg"
+    },
+    {
         "title": "flex",
         "category": "flex",
         "tag": "15 x 8",
@@ -140,7 +157,7 @@ const PORTFOLIO_ITEMS = [
         },
         "id": 1796364163981,
         "createdAt": 1796364163981,
-        "updatedAt": 1796364163981,
+        "updatedAt": 1796365276902,
         "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796364163981_1796364163981.jpg"
     },
     {
@@ -157,7 +174,7 @@ const PORTFOLIO_ITEMS = [
         },
         "id": 1796197572258,
         "createdAt": 1796197572258,
-        "updatedAt": 1796197572258,
+        "updatedAt": 1796365278191,
         "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796197572258_1796197572258.jpg"
     },
     {
