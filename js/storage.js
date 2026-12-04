@@ -533,7 +533,16 @@ class MSKStorage {
         // 2. Get current HEAD commit + base tree
         const refRes = await fetch(`${baseApi}/git/ref/heads/${cfg.branch}`, { headers });
         if (!refRes.ok) {
-            throw new Error("Could not read GitHub branch. Make sure branch name (main) and token permissions (Contents: Read & Write) are correct.");
+            if (refRes.status === 409) {
+                throw new Error("GitHub repository is empty! Push your msk-studio files to GitHub first (git push -u origin main).");
+            }
+            if (refRes.status === 404) {
+                throw new Error(`Branch "${cfg.branch}" not found (or repo is still empty). Push your code to "${cfg.branch}" first.`);
+            }
+            if (refRes.status === 401 || refRes.status === 403) {
+                throw new Error("Token rejected or missing permission: enable Repository permissions -> Contents: Read and write.");
+            }
+            throw new Error(`Could not read GitHub branch (${refRes.status}). Check branch name and token permissions.`);
         }
         const refData = await refRes.json();
         const latestCommitSha = refData.object.sha;
