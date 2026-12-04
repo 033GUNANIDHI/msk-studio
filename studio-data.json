@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796368551335,
+  "updatedAt": 1796368596785,
   "securityKeyHash": "aa8f3de13b47464515cd066498f4ca63f706ea1f5a8953e5b08c33a1eb88e351",
   "cloudPublic": {
     "owner": "033GUNANIDHI",
@@ -10,6 +10,23 @@
   "customLogo": null,
   "customConfig": {},
   "portfolioItems": [
+    {
+      "title": "IMGINARY DESIGN FRAME",
+      "category": "frames",
+      "tag": "A3",
+      "badge": "New Creation",
+      "subtitle": "Custom handcrafted design",
+      "image": "assets/uploads/art_1796368587495_1796368587495.jpg",
+      "ratio": "auto",
+      "dimensions": {
+        "width": 1400,
+        "height": 933
+      },
+      "id": 1796368587495,
+      "createdAt": 1796368587495,
+      "updatedAt": 1796368587495,
+      "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796368587495_1796368587495.jpg"
+    },
     {
       "title": "FUNTION FLEX",
       "category": "flex",

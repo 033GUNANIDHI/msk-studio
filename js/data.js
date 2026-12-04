@@ -1,6 +1,6 @@
 /**
  * MSK STUDIO - Configuration & Content Data
- * Updated via MSK Studio Admin Panel on 04/12/2026, 12:45:51
+ * Updated via MSK Studio Admin Panel on 04/12/2026, 12:46:37
  */
 
 const STUDIO_CONFIG = {
@@ -126,6 +126,23 @@ const SERVICES_DATA = [
 ];
 
 const PORTFOLIO_ITEMS = [
+    {
+        "title": "IMGINARY DESIGN FRAME",
+        "category": "frames",
+        "tag": "A3",
+        "badge": "New Creation",
+        "subtitle": "Custom handcrafted design",
+        "image": "assets/uploads/art_1796368587495_1796368587495.jpg",
+        "ratio": "auto",
+        "dimensions": {
+            "width": 1400,
+            "height": 933
+        },
+        "id": 1796368587495,
+        "createdAt": 1796368587495,
+        "updatedAt": 1796368587495,
+        "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796368587495_1796368587495.jpg"
+    },
     {
         "title": "FUNTION FLEX",
         "category": "flex",
