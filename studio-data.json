@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796368232668,
+  "updatedAt": 1796368539911,
   "securityKeyHash": "aa8f3de13b47464515cd066498f4ca63f706ea1f5a8953e5b08c33a1eb88e351",
   "cloudPublic": {
     "owner": "033GUNANIDHI",
@@ -10,6 +10,23 @@
   "customLogo": null,
   "customConfig": {},
   "portfolioItems": [
+    {
+      "title": "IMAGINARY PHOTO FRAME",
+      "category": "frames",
+      "tag": "A3",
+      "badge": "New Creation",
+      "subtitle": "Custom handcrafted design",
+      "image": "assets/uploads/art_1796368273371_1796368273371.jpg",
+      "ratio": "auto",
+      "dimensions": {
+        "width": 1400,
+        "height": 933
+      },
+      "id": 1796368273371,
+      "createdAt": 1796368273371,
+      "updatedAt": 1796368274934,
+      "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796368273371_1796368273371.jpg"
+    },
     {
       "title": "FUNTION FLEX",
       "category": "flex",
@@ -24,7 +41,7 @@
       },
       "id": 1796368229994,
       "createdAt": 1796368229994,
-      "updatedAt": 1796368229994,
+      "updatedAt": 1796368232662,
       "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796368229994_1796368229994.jpg"
     },
     {
