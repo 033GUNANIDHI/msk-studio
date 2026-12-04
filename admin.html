@@ -419,7 +419,35 @@
 </head>
 <body>
 
-    <!-- Configurable Security Key Gate (Shown ONLY if user sets a Security Key in Settings) -->
+    <!-- Server .env Admin ID + Password Login Gate (Active when ADMIN_ID & ADMIN_PASSWORD are set in .env / Vercel) -->
+    <div class="security-gate-overlay" id="adminEnvLoginGate">
+        <div class="security-gate-card">
+            <img src="assets/images/logo.jpg" alt="MSK Studio Logo" class="security-gate-logo" id="envGateLogo">
+            <span class="admin-badge" style="margin-bottom: 0.6rem;">Secure .env Auth</span>
+            <h2 style="font-size: 1.5rem; color: var(--color-burgundy); margin-bottom: 0.35rem;">MSK STUDIO Admin</h2>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">Sign in with your Admin ID and Password.</p>
+
+            <form id="envLoginForm">
+                <div style="margin-bottom: 0.9rem; text-align: left;">
+                    <label class="field-label" for="envAdminIdInput">Admin ID</label>
+                    <input type="text" id="envAdminIdInput" class="form-input" placeholder="Enter Admin ID" autocomplete="username" required>
+                </div>
+                <div style="margin-bottom: 1.25rem; text-align: left;">
+                    <label class="field-label" for="envAdminPassInput">Password</label>
+                    <input type="password" id="envAdminPassInput" class="form-input" placeholder="Enter Password" autocomplete="current-password" required>
+                </div>
+                <button type="submit" id="btnEnvLoginSubmit" class="btn btn-primary" style="width: 100%;">
+                    <span>Sign In to Admin 🔓</span>
+                </button>
+            </form>
+            <p id="envLoginError" style="color: #dc2626; font-size: 0.85rem; font-weight: 700; margin-top: 0.85rem; display: none;">Invalid Admin ID or Password!</p>
+            <div style="margin-top: 1.25rem;">
+                <a href="index.html" style="font-size: 0.84rem; color: var(--text-muted); text-decoration: none; font-weight: 600;">← Back to Customer Website</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fallback Configurable Security Key Gate (Shown if .env not set and user sets a Security Key in Settings) -->
     <div class="security-gate-overlay" id="adminSecurityGate">
         <div class="security-gate-card">
             <img src="assets/images/logo.jpg" alt="MSK Studio Logo" class="security-gate-logo" id="gateLogo">
@@ -682,14 +710,28 @@
                 </form>
             </div>
 
-            <!-- 2. Admin Security Key Setup -->
+            <!-- 2. Admin Authentication (.env Admin ID + Password OR Fallback Security Key) -->
             <div class="admin-panel-card">
                 <div class="admin-title-row">
                     <div>
-                        <h2 style="font-size: 1.45rem; margin-bottom: 0.2rem; color: var(--color-burgundy);">🔐 Admin Security Key</h2>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Set your own custom Security Key so only you can access <code>admin.html</code> on any device.</p>
+                        <h2 style="font-size: 1.45rem; margin-bottom: 0.2rem; color: var(--color-burgundy);">🔐 Admin Authentication (.env &amp; Security Key)</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Protect <code>admin.html</code> across all devices with a unified <strong>Admin ID &amp; Password</strong> in Vercel <code>.env</code> (Environment Variables).</p>
                     </div>
                     <span id="secKeyStatusPill" class="admin-badge" style="background: #FFF9EE; color: var(--color-burgundy); border: 1px solid var(--color-xanthous);">Status: Checking...</span>
+                </div>
+
+                <!-- Shown when Vercel .env ADMIN_ID & ADMIN_PASSWORD are active -->
+                <div id="envAuthActiveBox" style="display: none; background: linear-gradient(135deg, #F0FDF4 0%, #FFFFFF 100%); border: 1.5px solid rgba(22, 163, 74, 0.35); border-radius: var(--radius-md); padding: 1.15rem 1.3rem; margin-bottom: 1rem;">
+                    <div style="font-weight: 800; color: #15803d; font-size: 0.98rem; margin-bottom: 0.3rem;">🟢 Server-Side .env Protection Active</div>
+                    <p style="font-size: 0.86rem; color: var(--text-secondary); margin: 0;">
+                        Logged in as Admin ID: <strong id="envLoggedAdminId">admin</strong>. Your credentials are stored safely inside Vercel <code>.env</code> (Environment Variables) and verified on the server across all devices! To change ID/Password, update <code>ADMIN_ID</code> &amp; <code>ADMIN_PASSWORD</code> in Vercel Settings.
+                    </p>
+                </div>
+
+                <!-- Shown when .env is not yet configured -->
+                <div id="envAuthSetupHint" style="background: var(--color-xanthous-subtle, #FFF9EE); border: 1px solid rgba(119, 0, 20, 0.12); border-radius: var(--radius-md); padding: 0.95rem 1.15rem; margin-bottom: 1.25rem; font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55;">
+                    <strong>💡 How to enable .env Admin ID &amp; Password on Vercel:</strong><br>
+                    Go to <strong>Vercel Dashboard → Project Settings → Environment Variables</strong> and add <code>ADMIN_ID</code> and <code>ADMIN_PASSWORD</code>, then redeploy. Until then, you can also use a quick Security Key below:
                 </div>
 
                 <form id="securityKeyForm">
@@ -803,6 +845,7 @@
         let currentUploadedImageBase64 = null;
         let detectedDimensions = null;
         let activeSecurityHash = null;
+        let authMode = "local"; // "env" when Vercel .env ADMIN_ID & ADMIN_PASSWORD are configured
 
         const SESSION_UNLOCK_KEY = "msk_admin_session_unlocked";
         const DEVICE_UNLOCK_KEY = "msk_admin_device_unlocked_hash";
@@ -820,15 +863,79 @@
         });
 
         /* ======================================================================
-           Security Key Gate (Only Active If User Configured a Security Key)
+           Unified Auth Gate (.env Server Auth on Vercel OR Fallback Security Key)
            ====================================================================== */
         async function initSecurityGate() {
+            const envGate = document.getElementById("adminEnvLoginGate");
+            const envForm = document.getElementById("envLoginForm");
+            const envErr = document.getElementById("envLoginError");
             const gate = document.getElementById("adminSecurityGate");
             const form = document.getElementById("securityGateForm");
             const input = document.getElementById("gateKeyInput");
             const err = document.getElementById("gateKeyError");
             const lockBtn = document.getElementById("btnLockAdmin");
 
+            // 1. Check server-side .env authentication (/api/admin-auth)
+            if (window.location.protocol !== "file:") {
+                try {
+                    const res = await fetch("/api/admin-auth", { credentials: "same-origin" });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && data.mode === "env") {
+                            authMode = "env";
+                            updateEnvAuthUI(data.adminId);
+                            if (lockBtn) lockBtn.style.display = "inline-flex";
+
+                            if (data.authenticated) {
+                                envGate.classList.remove("active");
+                            } else {
+                                envGate.classList.add("active");
+                            }
+
+                            envForm.addEventListener("submit", async (e) => {
+                                e.preventDefault();
+                                const adminId = document.getElementById("envAdminIdInput").value.trim();
+                                const password = document.getElementById("envAdminPassInput").value;
+                                const btn = document.getElementById("btnEnvLoginSubmit");
+
+                                btn.disabled = true;
+                                envErr.style.display = "none";
+
+                                try {
+                                    const loginRes = await fetch("/api/admin-auth", {
+                                        method: "POST",
+                                        headers: { "Content-Type": "application/json" },
+                                        credentials: "same-origin",
+                                        body: JSON.stringify({ action: "login", adminId, password })
+                                    });
+                                    const loginData = await loginRes.json();
+
+                                    if (loginRes.ok && loginData.authenticated) {
+                                        envGate.classList.remove("active");
+                                        updateEnvAuthUI(loginData.adminId);
+                                        envForm.reset();
+                                    } else {
+                                        envErr.textContent = loginData.error || "Invalid Admin ID or Password!";
+                                        envErr.style.display = "block";
+                                        document.getElementById("envAdminPassInput").value = "";
+                                        document.getElementById("envAdminPassInput").focus();
+                                    }
+                                } catch (loginErr) {
+                                    envErr.textContent = "Network error verifying login. Retry.";
+                                    envErr.style.display = "block";
+                                } finally {
+                                    btn.disabled = false;
+                                }
+                            });
+                            return;
+                        }
+                    }
+                } catch (e) {
+                    // Fallback to local/cloud Security Key mode if /api/admin-auth is unavailable
+                }
+            }
+
+            // 2. Fallback: Configurable Security Key Gate
             activeSecurityHash = await window.MSK_STORAGE.getEffectiveSecurityHash();
             updateSecurityKeyUI();
 
@@ -870,7 +977,37 @@
             });
         }
 
-        function lockAdminNow() {
+        function updateEnvAuthUI(adminId) {
+            const pill = document.getElementById("secKeyStatusPill");
+            const activeBox = document.getElementById("envAuthActiveBox");
+            const hintBox = document.getElementById("envAuthSetupHint");
+            const secForm = document.getElementById("securityKeyForm");
+            const idEl = document.getElementById("envLoggedAdminId");
+
+            if (pill) {
+                pill.textContent = ".env Protected 🔐";
+                pill.style.background = "#16a34a";
+                pill.style.color = "#fff";
+            }
+            if (activeBox) activeBox.style.display = "block";
+            if (hintBox) hintBox.style.display = "none";
+            if (secForm) secForm.style.display = "none";
+            if (idEl && adminId) idEl.textContent = adminId;
+        }
+
+        async function lockAdminNow() {
+            if (authMode === "env") {
+                try {
+                    await fetch("/api/admin-auth", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        credentials: "same-origin",
+                        body: JSON.stringify({ action: "logout" })
+                    });
+                } catch {}
+                document.getElementById("adminEnvLoginGate").classList.add("active");
+                return;
+            }
             sessionStorage.removeItem(SESSION_UNLOCK_KEY);
             localStorage.removeItem(DEVICE_UNLOCK_KEY);
             if (activeSecurityHash) {
@@ -1458,9 +1595,14 @@
                     try {
                         const processed = await window.MSK_STORAGE.processImageFile(file, 500, 0.9);
                         const base64 = processed.dataUrl;
+                        const setPreview = document.getElementById("settingsLogoPreview");
+                        const navLogo = document.getElementById("navLogo");
+                        const gateLogo = document.getElementById("gateLogo");
+                        const envGateLogo = document.getElementById("envGateLogo");
                         preview.src = base64;
                         if (navLogo) navLogo.src = base64;
                         if (gateLogo) gateLogo.src = base64;
+                        if (envGateLogo) envGateLogo.src = base64;
                         await window.MSK_STORAGE.setSetting("customLogo", base64);
 
                         if (window.MSK_STORAGE.isCloudSyncConnected()) {
@@ -1491,9 +1633,11 @@
                 const setPreview = document.getElementById("settingsLogoPreview");
                 const navLogo = document.getElementById("navLogo");
                 const gateLogo = document.getElementById("gateLogo");
+                const envGateLogo = document.getElementById("envGateLogo");
                 if (setPreview) setPreview.src = savedLogo;
                 if (navLogo) navLogo.src = savedLogo;
                 if (gateLogo) gateLogo.src = savedLogo;
+                if (envGateLogo) envGateLogo.src = savedLogo;
             }
 
             const base = typeof STUDIO_CONFIG !== "undefined" ? { ...STUDIO_CONFIG, ...customConfig } : customConfig;
