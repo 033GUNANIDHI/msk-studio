@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": 1796365369573,
-  "securityKeyHash": null,
+  "updatedAt": 1796368232668,
+  "securityKeyHash": "aa8f3de13b47464515cd066498f4ca63f706ea1f5a8953e5b08c33a1eb88e351",
   "cloudPublic": {
     "owner": "033GUNANIDHI",
     "repo": "msk-studio",
@@ -10,6 +10,23 @@
   "customLogo": null,
   "customConfig": {},
   "portfolioItems": [
+    {
+      "title": "FUNTION FLEX",
+      "category": "flex",
+      "tag": "10 x 8",
+      "badge": "New Creation",
+      "subtitle": "Custom handcrafted design",
+      "image": "assets/uploads/art_1796368229994_1796368229994.jpg",
+      "ratio": "square",
+      "dimensions": {
+        "width": 1400,
+        "height": 1120
+      },
+      "id": 1796368229994,
+      "createdAt": 1796368229994,
+      "updatedAt": 1796368229994,
+      "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796368229994_1796368229994.jpg"
+    },
     {
       "title": "a4 frame",
       "category": "frames",
@@ -24,7 +41,7 @@
       },
       "id": 1796365366543,
       "createdAt": 1796365366543,
-      "updatedAt": 1796365366543,
+      "updatedAt": 1796365369541,
       "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796365366543_1796365366543.jpg"
     },
     {
