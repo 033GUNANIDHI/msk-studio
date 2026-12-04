@@ -1,6 +1,6 @@
 /**
  * MSK STUDIO - Configuration & Content Data
- * Updated via MSK Studio Admin Panel on 04/12/2026, 12:45:40
+ * Updated via MSK Studio Admin Panel on 04/12/2026, 12:45:49
  */
 
 const STUDIO_CONFIG = {
