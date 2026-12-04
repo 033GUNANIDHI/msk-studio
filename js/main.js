@@ -3,22 +3,27 @@
  */
 
 let ACTIVE_STUDIO_CONFIG = typeof STUDIO_CONFIG !== "undefined" ? { ...STUDIO_CONFIG } : {};
+let CLOUD_SNAPSHOT_REF = null;
 
 document.addEventListener("DOMContentLoaded", async () => {
     initHeader();
     initParticleCanvas();
     initTypewriter();
     initServices();
-    initBeforeAfterSlider();
     await initStudioConfigLinks();
+    initPromoOfferBanner(CLOUD_SNAPSHOT_REF);
+    await applyDynamicBeforeAfter(CLOUD_SNAPSHOT_REF);
+    initBeforeAfterSlider();
+    initFrameMockupStudio();
     await initPortfolio();
     initHeroSlideshow();
     initPriceEstimator();
-    initTestimonials();
+    await initTestimonials(CLOUD_SNAPSHOT_REF);
     initFaqAccordion();
     initLightbox();
     initInquiryForm();
     initTiltEffect();
+    initPwaAndUxPolish();
 });
 
 /* ==========================================================================
@@ -32,6 +37,7 @@ async function initStudioConfigLinks() {
     if (window.MSK_STORAGE) {
         try {
             cloudSnap = await window.MSK_STORAGE.loadCloudSnapshot();
+            CLOUD_SNAPSHOT_REF = cloudSnap;
         } catch (e) {
             console.warn("Cloud snapshot skipped:", e);
         }
@@ -456,17 +462,21 @@ async function initPortfolio() {
         const startIdx = (currentPortfolioPage - 1) * PORTFOLIO_PAGE_SIZE;
         const pageItems = filtered.slice(startIdx, startIdx + PORTFOLIO_PAGE_SIZE);
 
-        grid.innerHTML = pageItems.map(item => `
+        grid.innerHTML = pageItems.map(item => {
+            const isVideo = Boolean(item.videoUrl || item.mediaType === "video");
+            const thumbSrc = item.image || (isVideo && window.MSK_STORAGE ? (window.MSK_STORAGE.parseVideoUrl(item.videoUrl)?.thumbUrl || "assets/images/logo.jpg") : "assets/images/logo.jpg");
+            return `
             <div class="portfolio-item ${item.ratio ? 'ratio-' + item.ratio : 'ratio-auto'}" onclick="openLightbox('${item.id}')">
                 <div class="portfolio-img-wrap ${item.ratio ? 'ratio-' + item.ratio : 'ratio-auto'}">
-                    <img src="${item.image}" ${item.cloudUrl ? `onerror="if(this.src !== '${item.cloudUrl}') this.src='${item.cloudUrl}';"` : ''} alt="${item.title}" loading="lazy">
+                    <img src="${thumbSrc}" ${item.cloudUrl ? `onerror="if(this.src !== '${item.cloudUrl}') this.src='${item.cloudUrl}';"` : ''} alt="${item.title}" loading="lazy">
                     <span class="portfolio-tag-pill">${item.tag || 'MSK Art'}</span>
-                    <span class="portfolio-badge-pill">${item.badge || 'Featured'}</span>
+                    <span class="portfolio-badge-pill">${isVideo ? '▶ VIDEO' : (item.badge || 'Featured')}</span>
+                    ${isVideo ? `<div class="portfolio-play-center" aria-hidden="true"><span>▶</span></div>` : ''}
                     <div class="portfolio-overlay">
                         <h4 class="portfolio-title">${item.title}</h4>
                         <p class="portfolio-subtitle">${item.subtitle || ''}</p>
                         <div class="portfolio-actions">
-                            <span class="btn btn-secondary btn-sm" style="font-size: 0.8rem; padding: 0.45rem 1rem;">Full View 🔍</span>
+                            <span class="btn btn-secondary btn-sm" style="font-size: 0.8rem; padding: 0.45rem 1rem;">${isVideo ? 'Play Video ▶' : 'Full View 🔍'}</span>
                         </div>
                     </div>
                 </div>
@@ -475,10 +485,11 @@ async function initPortfolio() {
                         <h4 class="portfolio-card-meta-title">${item.title}</h4>
                         <p class="portfolio-card-meta-sub">${item.subtitle || item.tag || 'MSK Studio Creation'}</p>
                     </div>
-                    <span class="portfolio-card-zoom-pill" aria-hidden="true">🔍</span>
+                    <span class="portfolio-card-zoom-pill" aria-hidden="true">${isVideo ? '▶' : '🔍'}</span>
                 </div>
             </div>
-        `).join("");
+            `;
+        }).join("");
 
         // Render Pagination
         if (paginationContainer) {
@@ -760,25 +771,44 @@ window.selectServiceForCalculator = function(serviceId) {
 };
 
 /* ==========================================================================
-   9. Testimonials Carousel / Grid
+   9. Testimonials Carousel / Grid (Merged Cloud + Local + Default)
    ========================================================================== */
-function initTestimonials() {
+async function initTestimonials(cloudSnap = null) {
     const container = document.getElementById("testimonialsGrid");
-    if (!container || !TESTIMONIALS_DATA) return;
+    if (!container) return;
 
-    container.innerHTML = TESTIMONIALS_DATA.map(t => `
+    let customReviews = [];
+    if (window.MSK_STORAGE) {
+        try {
+            const localRev = await window.MSK_STORAGE.getSetting("customTestimonials", null);
+            if (Array.isArray(localRev) && localRev.length > 0) {
+                customReviews = localRev;
+            } else if (cloudSnap && Array.isArray(cloudSnap.testimonials) && cloudSnap.testimonials.length > 0) {
+                customReviews = cloudSnap.testimonials;
+            }
+        } catch {}
+    }
+
+    const defaults = typeof TESTIMONIALS_DATA !== "undefined" ? TESTIMONIALS_DATA : [];
+    const merged = [...customReviews, ...defaults];
+
+    container.innerHTML = merged.map(t => {
+        const stars = "★".repeat(Math.min(5, Math.max(1, Number(t.rating) || 5)));
+        const avatarSrc = t.avatar || "assets/images/logo.jpg";
+        return `
         <div class="testimonial-card">
-            <div class="rating-stars">${"★".repeat(t.rating)}</div>
+            <div class="rating-stars">${stars}</div>
             <p class="testimonial-quote">"${t.text}"</p>
             <div class="testimonial-author">
-                <img src="${t.avatar}" alt="${t.name}" class="author-avatar" loading="lazy">
+                <img src="${avatarSrc}" ${t.cloudUrl ? `onerror="if(this.src !== '${t.cloudUrl}') this.src='${t.cloudUrl}';"` : ''} alt="${t.name}" class="author-avatar" loading="lazy">
                 <div class="author-info">
                     <h4>${t.name}</h4>
-                    <p>${t.role}</p>
+                    <p>${t.role || 'Verified Customer'}</p>
                 </div>
             </div>
         </div>
-    `).join("");
+        `;
+    }).join("");
 }
 
 /* ==========================================================================
@@ -852,17 +882,38 @@ function initLightbox() {
 
 window.openLightbox = function(itemId) {
     const modal = document.getElementById("lightboxModal");
-    const imgEl = document.getElementById("lightboxImg");
+    const mediaSlot = document.getElementById("lightboxMediaSlot");
     const titleEl = document.getElementById("lightboxTitle");
     const tagEl = document.getElementById("lightboxTag");
     const orderBtn = document.getElementById("lightboxOrderBtn");
+    const extVideoBtn = document.getElementById("lightboxExternalVideoBtn");
     
     const item = CURRENT_ALL_PORTFOLIO.find(p => String(p.id) === String(itemId)) || 
                  (typeof PORTFOLIO_ITEMS !== "undefined" ? PORTFOLIO_ITEMS.find(p => String(p.id) === String(itemId)) : null);
 
     if (modal && item) {
-        imgEl.onerror = item.cloudUrl ? () => { if (imgEl.src !== item.cloudUrl) imgEl.src = item.cloudUrl; } : null;
-        imgEl.src = item.image;
+        if (mediaSlot) {
+            const parsedVideo = item.videoUrl && window.MSK_STORAGE ? window.MSK_STORAGE.parseVideoUrl(item.videoUrl) : null;
+            if (parsedVideo && parsedVideo.provider === "youtube") {
+                mediaSlot.innerHTML = `<div class="lightbox-video-frame ${parsedVideo.isVertical ? 'vertical' : ''}"><iframe src="${parsedVideo.embedUrl}" title="${item.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+            } else if (parsedVideo && parsedVideo.provider === "mp4") {
+                mediaSlot.innerHTML = `<video class="lightbox-video-player" src="${parsedVideo.embedUrl}" controls autoplay playsinline></video>`;
+            } else {
+                const imgSrc = item.image || (parsedVideo && parsedVideo.thumbUrl) || "assets/images/logo.jpg";
+                mediaSlot.innerHTML = `<img src="${imgSrc}" ${item.cloudUrl ? `onerror="if(this.src !== '${item.cloudUrl}') this.src='${item.cloudUrl}';"` : ''} alt="${item.title}" class="lightbox-image" id="lightboxImg">`;
+            }
+
+            if (extVideoBtn) {
+                if (parsedVideo && parsedVideo.originalUrl) {
+                    extVideoBtn.href = parsedVideo.originalUrl;
+                    extVideoBtn.style.display = "inline-flex";
+                    extVideoBtn.textContent = parsedVideo.provider === "instagram" ? "Watch Reel on Instagram ↗" : "Open Video Link ↗";
+                } else {
+                    extVideoBtn.style.display = "none";
+                }
+            }
+        }
+
         titleEl.textContent = item.title;
         tagEl.textContent = `${item.tag || 'Artwork'} • ${item.badge || 'MSK Studio'}`;
         if (orderBtn) {
@@ -879,9 +930,14 @@ window.openLightbox = function(itemId) {
 
 window.closeLightbox = function() {
     const modal = document.getElementById("lightboxModal");
+    const mediaSlot = document.getElementById("lightboxMediaSlot");
     if (modal) {
         modal.classList.remove("active");
         document.body.style.overflow = "";
+        // Clear video/iframe playback immediately on close
+        if (mediaSlot) {
+            mediaSlot.innerHTML = `<img src="" alt="Artwork Preview" class="lightbox-image" id="lightboxImg">`;
+        }
     }
 };
 
@@ -967,4 +1023,351 @@ function initTiltEffect() {
             card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)";
         });
     });
+}
+
+/* ==========================================================================
+   14. Admin-Controlled Festival Offer & Countdown Banner
+   ========================================================================== */
+async function initPromoOfferBanner(cloudSnap = null) {
+    const banner = document.getElementById("promoOfferBanner");
+    if (!banner) return;
+
+    if (sessionStorage.getItem("msk_offer_dismissed") === "1") return;
+
+    let offer = null;
+    if (window.MSK_STORAGE) {
+        try {
+            const localOffer = await window.MSK_STORAGE.getSetting("offerBanner", null);
+            offer = localOffer || (cloudSnap && cloudSnap.offerBanner) || null;
+        } catch {}
+    }
+
+    if (!offer || !offer.enabled) {
+        banner.style.display = "none";
+        return;
+    }
+
+    const badgeEl = document.getElementById("promoOfferBadge");
+    const textEl = document.getElementById("promoOfferHeadline");
+    const ctaEl = document.getElementById("promoOfferCta");
+    const countdownEl = document.getElementById("promoOfferCountdown");
+    const closeBtn = document.getElementById("promoOfferClose");
+
+    if (badgeEl) badgeEl.textContent = offer.badgeText || "LIMITED OFFER";
+    if (textEl) textEl.textContent = offer.headline || "Special Offer on Custom Frames & Design!";
+    if (ctaEl) ctaEl.textContent = offer.ctaText || "Claim Offer →";
+
+    banner.style.display = "block";
+
+    if (closeBtn) {
+        closeBtn.addEventListener("click", () => {
+            banner.style.display = "none";
+            sessionStorage.setItem("msk_offer_dismissed", "1");
+        });
+    }
+
+    if (countdownEl && offer.endDate) {
+        const targetMs = new Date(offer.endDate).getTime();
+        if (!Number.isNaN(targetMs) && targetMs > Date.now()) {
+            countdownEl.style.display = "inline-flex";
+            const tick = () => {
+                const diff = targetMs - Date.now();
+                if (diff <= 0) {
+                    countdownEl.style.display = "none";
+                    return;
+                }
+                const d = Math.floor(diff / 86400000);
+                const h = Math.floor((diff % 86400000) / 3600000);
+                const m = Math.floor((diff % 3600000) / 60000);
+                const s = Math.floor((diff % 60000) / 1000);
+                const pad = (n) => String(n).padStart(2, "0");
+                countdownEl.textContent = d > 0 ? `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s` : `${pad(h)}:${pad(m)}:${pad(s)}`;
+            };
+            tick();
+            setInterval(tick, 1000);
+        }
+    }
+}
+
+/* ==========================================================================
+   15. Dynamic Before & After Slider Loader (Admin & Cloud Sync)
+   ========================================================================== */
+async function applyDynamicBeforeAfter(cloudSnap = null) {
+    let ba = null;
+    if (window.MSK_STORAGE) {
+        try {
+            const localBA = await window.MSK_STORAGE.getSetting("beforeAfter", null);
+            ba = localBA || (cloudSnap && cloudSnap.beforeAfter) || null;
+        } catch {}
+    }
+    if (!ba) return;
+
+    const beforeImg = document.getElementById("comparisonBeforeImg");
+    const afterImg = document.getElementById("comparisonAfterImg");
+    const beforeBadge = document.getElementById("comparisonBeforeBadge");
+    const afterBadge = document.getElementById("comparisonAfterBadge");
+
+    if (beforeImg && ba.beforeImage) {
+        if (ba.beforeCloudUrl) {
+            beforeImg.onerror = () => { if (beforeImg.src !== ba.beforeCloudUrl) beforeImg.src = ba.beforeCloudUrl; };
+        }
+        beforeImg.src = ba.beforeImage;
+    }
+    if (afterImg && ba.afterImage) {
+        if (ba.afterCloudUrl) {
+            afterImg.onerror = () => { if (afterImg.src !== ba.afterCloudUrl) afterImg.src = ba.afterCloudUrl; };
+        }
+        afterImg.src = ba.afterImage;
+    }
+    if (beforeBadge && ba.beforeLabel) beforeBadge.textContent = ba.beforeLabel;
+    if (afterBadge && ba.afterLabel) afterBadge.textContent = ba.afterLabel;
+}
+
+/* ==========================================================================
+   16. Interactive "Try Your Photo in a Frame" Live Mockup Studio
+   ========================================================================== */
+function initFrameMockupStudio() {
+    const fileInput = document.getElementById("framePhotoInput");
+    const previewImg = document.getElementById("framePreviewImg");
+    const wrapper = document.getElementById("frameMockupWrapper");
+    const fileLabel = document.getElementById("frameUploadFileName");
+    const styleBtns = document.querySelectorAll(".frame-style-btn");
+    const spotifyGroup = document.getElementById("spotifyControlsGroup");
+    const spotifyPlate = document.getElementById("spotifyFramePlate");
+    const songInput = document.getElementById("spotifySongInput");
+    const artistInput = document.getElementById("spotifyArtistInput");
+    const songPreview = document.getElementById("spotifySongPreview");
+    const artistPreview = document.getElementById("spotifyArtistPreview");
+    const sizeSelect = document.getElementById("frameSizeSelect");
+    const fitSelect = document.getElementById("frameFitSelect");
+    const priceEl = document.getElementById("frameMockupPrice");
+    const downloadBtn = document.getElementById("btnDownloadMockup");
+    const orderBtn = document.getElementById("btnOrderFrameMockup");
+
+    if (!wrapper || !previewImg) return;
+
+    let selectedStyle = "led-glow";
+    let selectedStyleLabel = "LED Backlit Glow";
+    let baseStylePrice = 699;
+
+    function updateMockupUI() {
+        wrapper.className = `frame-mockup-wrapper style-${selectedStyle}`;
+        const isSpotify = selectedStyle === "spotify-frame";
+        if (spotifyGroup) spotifyGroup.style.display = isSpotify ? "block" : "none";
+        if (spotifyPlate) spotifyPlate.style.display = isSpotify ? "block" : "none";
+
+        if (fitSelect) {
+            previewImg.style.objectFit = fitSelect.value === "contain" ? "contain" : "cover";
+        }
+
+        const sizeOpt = sizeSelect ? sizeSelect.options[sizeSelect.selectedIndex] : null;
+        const addPrice = sizeOpt ? parseInt(sizeOpt.getAttribute("data-add") || "0", 10) : 0;
+        const total = baseStylePrice + addPrice;
+        if (priceEl) priceEl.textContent = total.toLocaleString("en-IN");
+
+        if (orderBtn) {
+            const waNum = ACTIVE_STUDIO_CONFIG.whatsappNumber || STUDIO_CONFIG.whatsappNumber;
+            const sizeText = sizeOpt ? sizeOpt.value : "8x12 inches";
+            const songLine = isSpotify && songInput ? `\n🎵 Spotify Track: ${songInput.value} - ${artistInput ? artistInput.value : ""}` : "";
+            const msg = `Vanakkam MSK Studio! I created a frame mockup on your website and want to order:\n━━━━━━━━━━━━━━━━━\n🖼️ Frame Style: ${selectedStyleLabel}\n📐 Frame Size: ${sizeText}${songLine}\n💰 Estimated Price: ₹${total.toLocaleString("en-IN")}\n━━━━━━━━━━━━━━━━━\nI will send my photo right now!`;
+            orderBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+        }
+    }
+
+    if (fileInput) {
+        fileInput.addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file || !file.type.startsWith("image/")) return;
+            if (fileLabel) fileLabel.textContent = `Selected: ${file.name}`;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                previewImg.src = ev.target.result;
+                showToast("Photo loaded into your frame preview! 🖼️");
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    styleBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            styleBtns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            selectedStyle = btn.getAttribute("data-style");
+            selectedStyleLabel = btn.getAttribute("data-label");
+            baseStylePrice = parseInt(btn.getAttribute("data-price") || "499", 10);
+            updateMockupUI();
+        });
+    });
+
+    if (songInput && songPreview) {
+        songInput.addEventListener("input", () => {
+            songPreview.textContent = songInput.value || "Your Favorite Song";
+            updateMockupUI();
+        });
+    }
+    if (artistInput && artistPreview) {
+        artistInput.addEventListener("input", () => {
+            artistPreview.textContent = artistInput.value || "Dedicated Memory";
+            updateMockupUI();
+        });
+    }
+    if (sizeSelect) sizeSelect.addEventListener("change", updateMockupUI);
+    if (fitSelect) fitSelect.addEventListener("change", updateMockupUI);
+
+    if (downloadBtn) {
+        downloadBtn.addEventListener("click", () => {
+            try {
+                const canvas = document.createElement("canvas");
+                const isSpotify = selectedStyle === "spotify-frame";
+                canvas.width = 900;
+                canvas.height = isSpotify ? 1240 : 1080;
+                const ctx = canvas.getContext("2d");
+
+                // Soft studio wall background
+                ctx.fillStyle = "#FDF5E6";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Frame outer border & glow
+                const fx = 90, fy = 80, fw = 720, fh = isSpotify ? 1060 : 900;
+                if (selectedStyle === "led-glow") {
+                    ctx.shadowColor = "rgba(248, 183, 57, 0.85)";
+                    ctx.shadowBlur = 45;
+                } else {
+                    ctx.shadowColor = "rgba(59, 0, 11, 0.35)";
+                    ctx.shadowBlur = 32;
+                    ctx.shadowOffsetY = 18;
+                }
+
+                const borderColors = {
+                    "led-glow": "#4E000D",
+                    "matte-black": "#1c1c1e",
+                    "xanthous-gold": "#D49317",
+                    "acrylic-glass": "#FFFFFF",
+                    "spotify-frame": "#121212"
+                };
+                ctx.fillStyle = borderColors[selectedStyle] || "#1c1c1e";
+                ctx.fillRect(fx, fy, fw, fh);
+                ctx.shadowBlur = 0;
+                ctx.shadowOffsetY = 0;
+
+                // Inner mat / photo area
+                const pad = selectedStyle === "acrylic-glass" ? 14 : 36;
+                const matPad = selectedStyle === "matte-black" || selectedStyle === "xanthous-gold" ? 28 : 0;
+                if (matPad > 0) {
+                    ctx.fillStyle = "#FFFDF9";
+                    ctx.fillRect(fx + pad, fy + pad, fw - pad * 2, fh - pad * 2);
+                }
+
+                const ix = fx + pad + matPad;
+                const iy = fy + pad + matPad;
+                const iw = fw - (pad + matPad) * 2;
+                const ih = (isSpotify ? fh - 210 : fh) - (pad + matPad) * 2;
+
+                ctx.fillStyle = "#140003";
+                ctx.fillRect(ix, iy, iw, ih);
+
+                const img = previewImg;
+                if (img && img.naturalWidth > 0) {
+                    const imgRatio = img.naturalWidth / img.naturalHeight;
+                    const boxRatio = iw / ih;
+                    let dw, dh, dx, dy;
+                    const useContain = fitSelect && fitSelect.value === "contain";
+                    if (useContain ? imgRatio > boxRatio : imgRatio < boxRatio) {
+                        dw = iw;
+                        dh = iw / imgRatio;
+                    } else {
+                        dh = ih;
+                        dw = ih * imgRatio;
+                    }
+                    dx = ix + (iw - dw) / 2;
+                    dy = iy + (ih - dh) / 2;
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.rect(ix, iy, iw, ih);
+                    ctx.clip();
+                    ctx.drawImage(img, dx, dy, dw, dh);
+                    ctx.restore();
+                }
+
+                if (isSpotify) {
+                    ctx.fillStyle = "#FFFFFF";
+                    ctx.font = "bold 28px sans-serif";
+                    ctx.fillText(songInput ? songInput.value : "Memory Song", ix, iy + ih + 65);
+                    ctx.fillStyle = "#F8B739";
+                    ctx.font = "600 20px sans-serif";
+                    ctx.fillText(artistInput ? artistInput.value : "MSK STUDIO", ix, iy + ih + 102);
+                }
+
+                // Subtle watermark
+                ctx.fillStyle = "rgba(119, 0, 20, 0.55)";
+                ctx.font = "bold 18px sans-serif";
+                ctx.fillText("MSK STUDIO • Frame Preview", 320, canvas.height - 28);
+
+                const link = document.createElement("a");
+                link.download = `msk-studio-frame-${selectedStyle}.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+                showToast("Frame mockup downloaded! Send it on WhatsApp 💬");
+            } catch (err) {
+                showToast("Preview ready! Take a screenshot or click Order on WhatsApp.");
+            }
+        });
+    }
+
+    updateMockupUI();
+}
+
+/* ==========================================================================
+   17. PWA Install Prompt, Service Worker, Scroll-to-Top & Active Nav Spy
+   ========================================================================== */
+function initPwaAndUxPolish() {
+    // 1. Register Service Worker cleanly
+    if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    // 2. Capture PWA Install Prompt
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("pwaInstallBtn");
+    window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.style.display = "inline-flex";
+    });
+
+    if (installBtn) {
+        installBtn.addEventListener("click", async () => {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            installBtn.style.display = "none";
+        });
+    }
+
+    // 3. Scroll To Top Button & Active Nav Highlighting
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    window.addEventListener("scroll", () => {
+        if (scrollBtn) {
+            scrollBtn.classList.toggle("visible", window.scrollY > 520);
+        }
+
+        let currentId = "";
+        sections.forEach(sec => {
+            const top = sec.offsetTop - 130;
+            if (window.scrollY >= top) currentId = sec.getAttribute("id");
+        });
+        navLinks.forEach(link => {
+            link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+        });
+    }, { passive: true });
+
+    if (scrollBtn) {
+        scrollBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    }
 }

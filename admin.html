@@ -10,6 +10,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     
+    <!-- PWA Meta -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#770014">
+    <link rel="apple-touch-icon" href="assets/images/logo.jpg">
+    <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+
     <!-- Core CSS -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/animations.css">
@@ -489,6 +495,7 @@
             <div class="admin-tabs">
                 <button class="admin-tab-btn active" onclick="switchAdminTab('tab-upload')">📤 Upload & Edit</button>
                 <button class="admin-tab-btn" onclick="switchAdminTab('tab-manage')">🖼️ Manage Items</button>
+                <button class="admin-tab-btn" onclick="switchAdminTab('tab-extras')">✨ Offer, Slider & Reviews</button>
                 <button class="admin-tab-btn" onclick="switchAdminTab('tab-settings')">⚙️ Settings, Key & Sync</button>
                 <button class="admin-tab-btn" onclick="switchAdminTab('tab-mobile')">📱 Mobile View</button>
             </div>
@@ -606,6 +613,21 @@
                         <input type="text" id="artSubtitle" class="form-input" placeholder="e.g. Backlit LED glow with scratch-proof UV coating">
                     </div>
 
+                    <!-- Media Type & Optional Video / Reel Link -->
+                    <div class="admin-form-grid" style="margin-top: 1.2rem;">
+                        <div>
+                            <label class="field-label" for="artMediaType">Media Type</label>
+                            <select id="artMediaType" class="form-select">
+                                <option value="image">Image Artwork (Frames, Posters, Flex, Digital Art)</option>
+                                <option value="video">Video / Reel Showcase (YouTube, Shorts, Reels, MP4)</option>
+                            </select>
+                        </div>
+                        <div id="videoUrlFieldGroup" style="display: none;">
+                            <label class="field-label" for="artVideoUrl">Video / Reel Link *</label>
+                            <input type="url" id="artVideoUrl" class="form-input" placeholder="https://youtube.com/shorts/... or Instagram Reel URL">
+                        </div>
+                    </div>
+
                     <!-- Aspect Ratio / Sizing Preference -->
                     <div style="margin-top: 1.2rem;">
                         <label class="field-label" for="artRatio">Image Sizing & Orientation on Website</label>
@@ -653,6 +675,148 @@
                 </div>
 
                 <div class="items-manage-grid" id="manageItemsGrid"></div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 2B: OFFER BANNER, BEFORE/AFTER & REVIEWS
+             ========================================== -->
+        <section id="tab-extras" class="admin-tab-content" style="display: none;">
+            <!-- 1. Live Festival Offer & Countdown Banner -->
+            <div class="admin-panel-card" style="border-color: var(--color-xanthous);">
+                <div class="admin-title-row">
+                    <div>
+                        <h2 style="font-size: 1.45rem; margin-bottom: 0.2rem; color: var(--color-burgundy);">🔥 Festival Offer &amp; Countdown Banner</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Turn ON a top promo banner with live countdown timer for customers on your website.</p>
+                    </div>
+                </div>
+
+                <form id="offerBannerForm">
+                    <div style="margin-bottom: 1.25rem;">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="offerEnabledCheck">
+                            <span style="font-weight: 800; color: var(--color-burgundy);">Show Live Offer Banner on Website</span>
+                        </label>
+                    </div>
+
+                    <div class="settings-form-row">
+                        <div>
+                            <label class="field-label" for="offerBadgeInput">Offer Tag Badge</label>
+                            <input type="text" id="offerBadgeInput" class="form-input" placeholder="e.g. FESTIVE OFFER, 20% OFF">
+                        </div>
+                        <div>
+                            <label class="field-label" for="offerHeadlineInput">Offer Message *</label>
+                            <input type="text" id="offerHeadlineInput" class="form-input" placeholder="e.g. Flat 15% OFF on LED Acrylic & Spotify Frames!" required>
+                        </div>
+                    </div>
+
+                    <div class="settings-form-row">
+                        <div>
+                            <label class="field-label" for="offerCtaInput">Action Link Text</label>
+                            <input type="text" id="offerCtaInput" class="form-input" placeholder="e.g. Try Live Mockup →">
+                        </div>
+                        <div>
+                            <label class="field-label" for="offerEndDateInput">Countdown End Date/Time (Optional)</label>
+                            <input type="datetime-local" id="offerEndDateInput" class="form-input">
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
+                        <button type="submit" class="btn btn-primary btn-sm" style="padding: 0.75rem 1.7rem;">
+                            <span>Save &amp; Publish Offer 🔥</span>
+                        </button>
+                        <span id="offerSaveStatus" style="font-weight: 700; font-size: 0.88rem;"></span>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 2. Before & After Slider Updater -->
+            <div class="admin-panel-card">
+                <div class="admin-title-row">
+                    <div>
+                        <h2 style="font-size: 1.45rem; margin-bottom: 0.2rem; color: var(--color-burgundy);">🪄 Before &amp; After Slider Photos</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Update the Normal Photo (Before) and Digital Art / Frame (After) slider shown on your homepage.</p>
+                    </div>
+                </div>
+
+                <form id="beforeAfterForm">
+                    <div class="settings-form-row">
+                        <div style="background: var(--color-xanthous-subtle); padding: 1.1rem; border-radius: var(--radius-md); border: 1px solid rgba(119,0,20,0.12);">
+                            <label class="field-label">Before Photo (Raw Camera Photo)</label>
+                            <img id="baBeforePreview" src="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM.jpeg" alt="Before Preview" style="width: 100%; height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 0.75rem; border: 1.5px solid var(--color-burgundy);">
+                            <input type="file" id="baBeforeInput" accept="image/*" style="display: none;">
+                            <button type="button" class="btn btn-secondary btn-sm" style="width: 100%; margin-bottom: 0.75rem;" onclick="document.getElementById('baBeforeInput').click()">Change Before Photo 📷</button>
+                            <input type="text" id="baBeforeLabel" class="form-input" value="RAW CAMERA PHOTO" placeholder="Before Label">
+                        </div>
+
+                        <div style="background: var(--color-xanthous-subtle); padding: 1.1rem; border-radius: var(--radius-md); border: 1px solid rgba(119,0,20,0.12);">
+                            <label class="field-label">After Photo (MSK Studio Artwork)</label>
+                            <img id="baAfterPreview" src="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg" alt="After Preview" style="width: 100%; height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 0.75rem; border: 1.5px solid var(--color-xanthous);">
+                            <input type="file" id="baAfterInput" accept="image/*" style="display: none;">
+                            <button type="button" class="btn btn-secondary btn-sm" style="width: 100%; margin-bottom: 0.75rem;" onclick="document.getElementById('baAfterInput').click()">Change After Photo ✨</button>
+                            <input type="text" id="baAfterLabel" class="form-input" value="MSK STUDIO DIGITAL ART" placeholder="After Label">
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
+                        <button type="submit" class="btn btn-primary btn-sm" style="padding: 0.75rem 1.7rem;">
+                            <span>Save &amp; Publish Slider Photos 🪄</span>
+                        </button>
+                        <span id="baSaveStatus" style="font-weight: 700; font-size: 0.88rem;"></span>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 3. Customer Reviews Manager -->
+            <div class="admin-panel-card">
+                <div class="admin-title-row">
+                    <div>
+                        <h2 style="font-size: 1.45rem; margin-bottom: 0.2rem; color: var(--color-burgundy);">⭐ Customer Reviews Manager</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Add new real customer testimonials &amp; ratings to build trust on your homepage.</p>
+                    </div>
+                </div>
+
+                <form id="reviewsForm" style="margin-bottom: 1.8rem;">
+                    <div class="settings-form-row">
+                        <div>
+                            <label class="field-label" for="revName">Customer Name *</label>
+                            <input type="text" id="revName" class="form-input" placeholder="e.g. Karthik R." required>
+                        </div>
+                        <div>
+                            <label class="field-label" for="revRole">City / Ordered Service *</label>
+                            <input type="text" id="revRole" class="form-input" placeholder="e.g. Chennai • LED Spotify Frame" required>
+                        </div>
+                    </div>
+
+                    <div class="settings-form-row">
+                        <div>
+                            <label class="field-label" for="revRating">Star Rating</label>
+                            <select id="revRating" class="form-select">
+                                <option value="5" selected>5 Stars (★★★★★)</option>
+                                <option value="4">4 Stars (★★★★)</option>
+                                <option value="3">3 Stars (★★★)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label" for="revAvatarInput">Customer Photo (Optional)</label>
+                            <input type="file" id="revAvatarInput" accept="image/*" class="form-input" style="padding: 0.62rem;">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 1.2rem;">
+                        <label class="field-label" for="revText">Customer Review Quote *</label>
+                        <textarea id="revText" class="form-input" rows="2" placeholder="e.g. Super quality packing & frame finishing! Fast delivery." required></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
+                        <button type="submit" class="btn btn-primary btn-sm" style="padding: 0.75rem 1.7rem;">
+                            <span>Add Customer Review ⭐</span>
+                        </button>
+                        <span id="revSaveStatus" style="font-weight: 700; font-size: 0.88rem;"></span>
+                    </div>
+                </form>
+
+                <div id="adminReviewsList" class="items-manage-grid"></div>
             </div>
         </section>
 
@@ -857,6 +1021,7 @@
             initLogoUpload();
             initCloudSyncForm();
             initSecurityKeyForm();
+            await initExtrasManagers();
             await loadSettingsValues();
             await loadManageItems();
             refreshCloudStatusBar();
@@ -1275,6 +1440,29 @@
             const metaPill = document.getElementById("imageMetaPill");
             const form = document.getElementById("artworkUploadForm");
             const statusNotice = document.getElementById("uploadStatusNotice");
+            const mediaTypeSelect = document.getElementById("artMediaType");
+            const videoGroup = document.getElementById("videoUrlFieldGroup");
+            const videoUrlInput = document.getElementById("artVideoUrl");
+
+            if (mediaTypeSelect && videoGroup) {
+                mediaTypeSelect.addEventListener("change", () => {
+                    videoGroup.style.display = mediaTypeSelect.value === "video" ? "block" : "none";
+                });
+            }
+
+            // Auto-fill cover preview if YouTube URL is pasted and no cover file chosen
+            if (videoUrlInput) {
+                videoUrlInput.addEventListener("blur", () => {
+                    const parsed = window.MSK_STORAGE.parseVideoUrl(videoUrlInput.value);
+                    if (parsed && parsed.thumbUrl && !currentUploadedImageBase64 && !document.getElementById("existingArtImage").value) {
+                        preview.src = parsed.thumbUrl;
+                        preview.style.display = "block";
+                        metaPill.className = "meta-pill";
+                        metaPill.innerHTML = "<span>🎬 Auto-loaded YouTube Thumbnail (Optional: upload custom cover)</span>";
+                        metaPill.style.display = "inline-flex";
+                    }
+                });
+            }
 
             ['dragenter', 'dragover'].forEach(eventName => {
                 dropzone.addEventListener(eventName, (e) => {
@@ -1334,9 +1522,18 @@
 
                 const editId = document.getElementById("editArtId").value;
                 const existingImage = document.getElementById("existingArtImage").value;
-                const finalImage = currentUploadedImageBase64 || existingImage;
+                const mediaType = document.getElementById("artMediaType") ? document.getElementById("artMediaType").value : "image";
+                const videoUrl = document.getElementById("artVideoUrl") ? document.getElementById("artVideoUrl").value.trim() : "";
 
-                if (!finalImage) {
+                if (mediaType === "video" && !videoUrl) {
+                    alert("Please paste a Video / YouTube / Reels URL!");
+                    return;
+                }
+
+                const parsedVid = videoUrl ? window.MSK_STORAGE.parseVideoUrl(videoUrl) : null;
+                const finalImage = currentUploadedImageBase64 || existingImage || (parsedVid && parsedVid.thumbUrl) || "";
+
+                if (!finalImage && mediaType !== "video") {
                     alert("Please select or drop an image file first!");
                     return;
                 }
@@ -1344,7 +1541,7 @@
                 const title = document.getElementById("artTitle").value.trim();
                 const category = document.getElementById("artCategory").value;
                 const tag = document.getElementById("artTag").value.trim() || "MSK Studio Design";
-                const badge = document.getElementById("artBadge").value.trim() || "New Creation";
+                const badge = document.getElementById("artBadge").value.trim() || (mediaType === "video" ? "Video Reel" : "New Creation");
                 const subtitle = document.getElementById("artSubtitle").value.trim() || "Custom handcrafted design";
                 const ratio = document.getElementById("artRatio").value;
 
@@ -1352,29 +1549,23 @@
                 statusNotice.style.color = "var(--color-burgundy)";
 
                 try {
+                    const payload = {
+                        title,
+                        category,
+                        tag,
+                        badge,
+                        subtitle,
+                        mediaType,
+                        videoUrl: mediaType === "video" ? videoUrl : "",
+                        image: finalImage || "assets/images/logo.jpg",
+                        ratio,
+                        dimensions: detectedDimensions
+                    };
+
                     if (editId) {
-                        await window.MSK_STORAGE.updatePortfolioItem({
-                            id: Number(editId),
-                            title,
-                            category,
-                            tag,
-                            badge,
-                            subtitle,
-                            image: finalImage,
-                            ratio,
-                            dimensions: detectedDimensions
-                        });
+                        await window.MSK_STORAGE.updatePortfolioItem({ ...payload, id: Number(editId) });
                     } else {
-                        await window.MSK_STORAGE.addPortfolioItem({
-                            title,
-                            category,
-                            tag,
-                            badge,
-                            subtitle,
-                            image: finalImage,
-                            ratio,
-                            dimensions: detectedDimensions
-                        });
+                        await window.MSK_STORAGE.addPortfolioItem(payload);
                     }
 
                     if (window.MSK_STORAGE.isCloudSyncConnected()) {
@@ -1447,6 +1638,12 @@
             document.getElementById("artBadge").value = itemToEdit.badge || "";
             document.getElementById("artSubtitle").value = itemToEdit.subtitle || "";
             document.getElementById("artRatio").value = itemToEdit.ratio || "auto";
+            if (document.getElementById("artMediaType")) {
+                const mType = itemToEdit.mediaType || (itemToEdit.videoUrl ? "video" : "image");
+                document.getElementById("artMediaType").value = mType;
+                document.getElementById("videoUrlFieldGroup").style.display = mType === "video" ? "block" : "none";
+                document.getElementById("artVideoUrl").value = itemToEdit.videoUrl || "";
+            }
 
             const preview = document.getElementById("imagePreview");
             const metaPill = document.getElementById("imageMetaPill");
@@ -1495,6 +1692,9 @@
 
             const form = document.getElementById("artworkUploadForm");
             if (form) form.reset();
+            if (document.getElementById("videoUrlFieldGroup")) {
+                document.getElementById("videoUrlFieldGroup").style.display = "none";
+            }
 
             const preview = document.getElementById("imagePreview");
             if (preview) {
@@ -1692,6 +1892,223 @@
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
             alert("✓ Downloaded 'data.js'! Replace js/data.js to save all uploads permanently into your code.");
+        }
+
+        /* ======================================================================
+           Extras Tab Managers (Offer Banner, Before/After Slider, Customer Reviews)
+           ====================================================================== */
+        async function initExtrasManagers() {
+            const cloudSnap = await window.MSK_STORAGE.loadCloudSnapshot();
+
+            // 1. Offer Banner Manager
+            const offerForm = document.getElementById("offerBannerForm");
+            const offerStatus = document.getElementById("offerSaveStatus");
+            const localOffer = await window.MSK_STORAGE.getSetting("offerBanner", null);
+            const activeOffer = localOffer || (cloudSnap && cloudSnap.offerBanner) || {};
+
+            if (offerForm) {
+                document.getElementById("offerEnabledCheck").checked = Boolean(activeOffer.enabled);
+                document.getElementById("offerBadgeInput").value = activeOffer.badgeText || "LIMITED OFFER";
+                document.getElementById("offerHeadlineInput").value = activeOffer.headline || "Special Festive Discount on Custom LED Acrylic & Spotify Frames!";
+                document.getElementById("offerCtaInput").value = activeOffer.ctaText || "Try Live Mockup →";
+                document.getElementById("offerEndDateInput").value = activeOffer.endDate || "";
+
+                offerForm.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const payload = {
+                        enabled: document.getElementById("offerEnabledCheck").checked,
+                        badgeText: document.getElementById("offerBadgeInput").value.trim() || "LIMITED OFFER",
+                        headline: document.getElementById("offerHeadlineInput").value.trim(),
+                        ctaText: document.getElementById("offerCtaInput").value.trim() || "Claim Offer →",
+                        endDate: document.getElementById("offerEndDateInput").value
+                    };
+                    await window.MSK_STORAGE.setSetting("offerBanner", payload);
+
+                    if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                        offerStatus.textContent = "☁️ Syncing Offer Banner...";
+                        offerStatus.style.color = "var(--color-burgundy)";
+                        try {
+                            await window.MSK_STORAGE.syncAllToCloud("Update Live Offer Banner");
+                            offerStatus.textContent = "✓ Offer Banner published live for all customers! 🔥";
+                            offerStatus.style.color = "#16a34a";
+                        } catch (err) {
+                            offerStatus.textContent = "Saved locally, sync error: " + err.message;
+                            offerStatus.style.color = "#d97706";
+                        }
+                    } else {
+                        offerStatus.textContent = "✓ Offer Banner saved locally!";
+                        offerStatus.style.color = "#16a34a";
+                    }
+                });
+            }
+
+            // 2. Before & After Slider Manager
+            const baForm = document.getElementById("beforeAfterForm");
+            const baStatus = document.getElementById("baSaveStatus");
+            const baBeforeInput = document.getElementById("baBeforeInput");
+            const baAfterInput = document.getElementById("baAfterInput");
+            const baBeforePrev = document.getElementById("baBeforePreview");
+            const baAfterPrev = document.getElementById("baAfterPreview");
+
+            let baBeforeData = null;
+            let baAfterData = null;
+
+            const localBA = await window.MSK_STORAGE.getSetting("beforeAfter", null);
+            const activeBA = localBA || (cloudSnap && cloudSnap.beforeAfter) || null;
+            if (activeBA) {
+                if (activeBA.beforeImage && baBeforePrev) {
+                    if (activeBA.beforeCloudUrl) baBeforePrev.onerror = () => { baBeforePrev.src = activeBA.beforeCloudUrl; };
+                    baBeforePrev.src = activeBA.beforeImage;
+                    baBeforeData = activeBA.beforeImage;
+                }
+                if (activeBA.afterImage && baAfterPrev) {
+                    if (activeBA.afterCloudUrl) baAfterPrev.onerror = () => { baAfterPrev.src = activeBA.afterCloudUrl; };
+                    baAfterPrev.src = activeBA.afterImage;
+                    baAfterData = activeBA.afterImage;
+                }
+                if (activeBA.beforeLabel) document.getElementById("baBeforeLabel").value = activeBA.beforeLabel;
+                if (activeBA.afterLabel) document.getElementById("baAfterLabel").value = activeBA.afterLabel;
+            }
+
+            if (baBeforeInput) {
+                baBeforeInput.addEventListener("change", async (e) => {
+                    const f = e.target.files && e.target.files[0];
+                    if (!f) return;
+                    const res = await window.MSK_STORAGE.processImageFile(f, 1280, 0.86);
+                    baBeforeData = res.dataUrl;
+                    baBeforePrev.src = baBeforeData;
+                });
+            }
+            if (baAfterInput) {
+                baAfterInput.addEventListener("change", async (e) => {
+                    const f = e.target.files && e.target.files[0];
+                    if (!f) return;
+                    const res = await window.MSK_STORAGE.processImageFile(f, 1280, 0.86);
+                    baAfterData = res.dataUrl;
+                    baAfterPrev.src = baAfterData;
+                });
+            }
+
+            if (baForm) {
+                baForm.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const payload = {
+                        beforeImage: baBeforeData || "assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM.jpeg",
+                        afterImage: baAfterData || "assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg",
+                        beforeLabel: document.getElementById("baBeforeLabel").value.trim() || "RAW CAMERA PHOTO",
+                        afterLabel: document.getElementById("baAfterLabel").value.trim() || "MSK STUDIO DIGITAL ART",
+                        beforeCloudUrl: activeBA && !String(baBeforeData || "").startsWith("data:") ? activeBA.beforeCloudUrl : undefined,
+                        afterCloudUrl: activeBA && !String(baAfterData || "").startsWith("data:") ? activeBA.afterCloudUrl : undefined
+                    };
+                    await window.MSK_STORAGE.setSetting("beforeAfter", payload);
+
+                    if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                        baStatus.textContent = "☁️ Uploading Before/After photos...";
+                        baStatus.style.color = "var(--color-burgundy)";
+                        try {
+                            await window.MSK_STORAGE.syncAllToCloud("Update Before & After Slider Photos");
+                            baStatus.textContent = "✓ Before & After photos live across all devices! 🪄";
+                            baStatus.style.color = "#16a34a";
+                        } catch (err) {
+                            baStatus.textContent = "Saved locally, sync error: " + err.message;
+                            baStatus.style.color = "#d97706";
+                        }
+                    } else {
+                        baStatus.textContent = "✓ Slider photos saved locally!";
+                        baStatus.style.color = "#16a34a";
+                    }
+                });
+            }
+
+            // 3. Customer Reviews Manager
+            const revForm = document.getElementById("reviewsForm");
+            const revStatus = document.getElementById("revSaveStatus");
+            const revAvatarInput = document.getElementById("revAvatarInput");
+            let pendingAvatar = null;
+
+            if (revAvatarInput) {
+                revAvatarInput.addEventListener("change", async (e) => {
+                    const f = e.target.files && e.target.files[0];
+                    if (!f) { pendingAvatar = null; return; }
+                    const res = await window.MSK_STORAGE.processImageFile(f, 300, 0.85);
+                    pendingAvatar = res.dataUrl;
+                });
+            }
+
+            await renderAdminReviewsList(cloudSnap);
+
+            if (revForm) {
+                revForm.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const list = await getEditableReviews(cloudSnap);
+                    list.unshift({
+                        id: Date.now(),
+                        name: document.getElementById("revName").value.trim(),
+                        role: document.getElementById("revRole").value.trim(),
+                        rating: Number(document.getElementById("revRating").value) || 5,
+                        text: document.getElementById("revText").value.trim(),
+                        avatar: pendingAvatar || "assets/images/logo.jpg"
+                    });
+                    await window.MSK_STORAGE.setSetting("customTestimonials", list);
+                    pendingAvatar = null;
+                    revForm.reset();
+                    await renderAdminReviewsList();
+
+                    if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                        revStatus.textContent = "☁️ Publishing review...";
+                        revStatus.style.color = "var(--color-burgundy)";
+                        try {
+                            await window.MSK_STORAGE.syncAllToCloud("Add customer review");
+                            revStatus.textContent = "✓ Review live for all customers! ⭐";
+                            revStatus.style.color = "#16a34a";
+                        } catch (err) {
+                            revStatus.textContent = "Saved locally, sync error: " + err.message;
+                            revStatus.style.color = "#d97706";
+                        }
+                    } else {
+                        revStatus.textContent = "✓ Review added locally!";
+                        revStatus.style.color = "#16a34a";
+                    }
+                });
+            }
+        }
+
+        async function getEditableReviews(cloudSnap = null) {
+            const localRev = await window.MSK_STORAGE.getSetting("customTestimonials", null);
+            if (Array.isArray(localRev)) return localRev;
+            if (cloudSnap && Array.isArray(cloudSnap.testimonials)) return [...cloudSnap.testimonials];
+            return [];
+        }
+
+        async function renderAdminReviewsList(cloudSnap = null) {
+            const container = document.getElementById("adminReviewsList");
+            if (!container) return;
+            const list = await getEditableReviews(cloudSnap);
+            if (list.length === 0) {
+                container.innerHTML = "<p style='color: var(--text-muted); font-size: 0.88rem;'>No custom reviews added yet (built-in reviews are shown on site).</p>";
+                return;
+            }
+            container.innerHTML = list.map(r => `
+                <div class="manage-card" style="padding: 1.1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <strong style="color: var(--color-burgundy);">${r.name}</strong>
+                        <span style="color: var(--color-xanthous); font-weight: 800;">${"★".repeat(r.rating || 5)}</span>
+                    </div>
+                    <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.5rem;">${r.role || ''}</p>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.9rem;">"${r.text}"</p>
+                    <button type="button" class="btn btn-sm" style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; width: 100%;" onclick="deleteCustomReview(${r.id})">🗑️ Delete Review</button>
+                </div>
+            `).join("");
+        }
+
+        async function deleteCustomReview(id) {
+            if (!confirm("Delete this customer review?")) return;
+            const list = (await getEditableReviews()).filter(r => String(r.id) !== String(id));
+            await window.MSK_STORAGE.setSetting("customTestimonials", list);
+            await renderAdminReviewsList();
+            if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                try { await window.MSK_STORAGE.syncAllToCloud("Remove customer review"); } catch {}
+            }
         }
     </script>
 </body>

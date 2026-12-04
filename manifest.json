@@ -1,0 +1,25 @@
+{
+  "name": "MSK STUDIO | Creative Design & Video Studio",
+  "short_name": "MSK STUDIO",
+  "description": "Customized Photo Frames, Poster Design, Flex Banners, AI Videos, Digital Art & Cinematic Video Editing.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#770014",
+  "background_color": "#FFFDF9",
+  "icons": [
+    {
+      "src": "assets/images/logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/images/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

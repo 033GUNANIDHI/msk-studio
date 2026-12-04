@@ -18,11 +18,30 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
     
+    <!-- PWA & Mobile App Meta -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#770014">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="assets/images/logo.jpg">
+    <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+
     <!-- Stylesheets -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
+
+    <!-- Admin-Controlled Festival Offer & Countdown Banner -->
+    <div class="promo-offer-banner" id="promoOfferBanner" style="display: none;">
+        <div class="promo-offer-inner">
+            <span class="promo-offer-badge" id="promoOfferBadge">LIMITED OFFER</span>
+            <span class="promo-offer-text" id="promoOfferHeadline">Special Festive Discount on Custom Frames!</span>
+            <span class="promo-offer-countdown" id="promoOfferCountdown" style="display: none;"></span>
+            <a href="#frame-studio" class="promo-offer-cta" id="promoOfferCta">Try Live Mockup →</a>
+            <button type="button" class="promo-offer-close" id="promoOfferClose" aria-label="Dismiss offer">✕</button>
+        </div>
+    </div>
 
     <!-- Ambient Glow Orbs -->
     <div class="bg-glow-container">
@@ -48,16 +67,18 @@
             <nav>
                 <ul class="nav-links">
                     <li><a href="#services" class="nav-link">Services</a></li>
-                    <li><a href="#transformation" class="nav-link">Before / After</a></li>
+                    <li><a href="#frame-studio" class="nav-link">Frame Studio</a></li>
                     <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
                     <li><a href="#calculator" class="nav-link">Price Calculator</a></li>
                     <li><a href="#testimonials" class="nav-link">Reviews</a></li>
-                    <li><a href="#faq" class="nav-link">FAQ</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
             </nav>
 
             <div class="nav-actions">
+                <button type="button" id="pwaInstallBtn" class="btn btn-sm pwa-install-btn" style="display: none;" title="Install MSK Studio App">
+                    <span>📲 App</span>
+                </button>
                 <a href="admin.html" class="btn btn-secondary btn-sm" title="Studio Admin Panel (Upload without code)">
                     <span>Admin ⚙️</span>
                 </a>
@@ -184,20 +205,133 @@
                 <div class="comparison-container" id="comparisonContainer">
                     <!-- Before Layer (Original raw photo) -->
                     <div class="comparison-image-layer comparison-before">
-                        <img src="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM.jpeg" alt="Original Photo Before">
-                        <span class="comparison-badge badge-before">RAW CAMERA PHOTO</span>
+                        <img id="comparisonBeforeImg" src="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM.jpeg" alt="Original Photo Before">
+                        <span class="comparison-badge badge-before" id="comparisonBeforeBadge">RAW CAMERA PHOTO</span>
                     </div>
 
                     <!-- After Layer (Digital Art / Enhanced) -->
                     <div class="comparison-image-layer comparison-after" id="comparisonAfterLayer">
                         <img id="comparisonAfterImg" src="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg" alt="MSK Studio Digital Art After">
-                        <span class="comparison-badge badge-after">MSK STUDIO DIGITAL ART</span>
+                        <span class="comparison-badge badge-after" id="comparisonAfterBadge">MSK STUDIO DIGITAL ART</span>
                     </div>
 
                     <!-- Handle bar -->
                     <div class="comparison-handle" id="comparisonHandle">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" opacity="0.3"/></svg>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left: -10px;"><polyline points="9 18 15 12 9 6"/><polyline points="15 18 21 12 15 6" opacity="0.3"/></svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Live Photo Frame Mockup Studio -->
+        <section id="frame-studio">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Interactive Live Preview</span>
+                    <h2 class="section-title">Try Your Photo in a Luxury Frame</h2>
+                    <p class="section-desc">
+                        Select any photo from your phone or PC, preview how it looks in our Matte Wood, Royal Gold, Acrylic, LED Glow, or Spotify Music Frames, and order in 1 click!
+                    </p>
+                </div>
+
+                <div class="frame-studio-card">
+                    <div class="frame-studio-grid">
+                        <!-- Live 3D Wall Preview Canvas -->
+                        <div class="frame-stage-wall">
+                            <div class="frame-mockup-wrapper style-led-glow" id="frameMockupWrapper">
+                                <div class="frame-mat-board" id="frameMatBoard">
+                                    <div class="frame-photo-viewport">
+                                        <img id="framePreviewImg" src="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg" alt="Your Photo Preview">
+                                        <div class="frame-acrylic-sheen"></div>
+                                    </div>
+                                    <!-- Spotify Music Bar (Visible when Spotify Frame is selected) -->
+                                    <div class="spotify-frame-plate" id="spotifyFramePlate" style="display: none;">
+                                        <div class="spotify-wave-bars" aria-hidden="true">
+                                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                                        </div>
+                                        <div class="spotify-track-row">
+                                            <div class="spotify-track-meta">
+                                                <div class="spotify-song-title" id="spotifySongPreview">Vaseegara • Memory Mix</div>
+                                                <div class="spotify-artist-name" id="spotifyArtistPreview">MSK STUDIO Dedicated Edition</div>
+                                            </div>
+                                            <div class="spotify-play-circle">▶</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="frame-stage-hint">🔒 100% Private — Your photo stays in your browser preview only</p>
+                        </div>
+
+                        <!-- Frame Customizer Controls -->
+                        <div class="frame-studio-controls">
+                            <div class="frame-control-group">
+                                <label class="field-label">1. Upload Your Photo</label>
+                                <div class="frame-upload-trigger" onclick="document.getElementById('framePhotoInput').click()">
+                                    <span>📸 Choose Photo from Phone / PC</span>
+                                    <small id="frameUploadFileName">Currently showing sample portrait</small>
+                                </div>
+                                <input type="file" id="framePhotoInput" accept="image/*" style="display: none;">
+                            </div>
+
+                            <div class="frame-control-group">
+                                <label class="field-label">2. Pick Frame Style</label>
+                                <div class="frame-style-pills" id="frameStylePills">
+                                    <button type="button" class="frame-style-btn active" data-style="led-glow" data-label="LED Backlit Glow" data-price="699">💡 LED Glow</button>
+                                    <button type="button" class="frame-style-btn" data-style="matte-black" data-label="Matte Black Wood" data-price="299">🖤 Matte Wood</button>
+                                    <button type="button" class="frame-style-btn" data-style="xanthous-gold" data-label="Royal Gold Frame" data-price="499">✨ Royal Gold</button>
+                                    <button type="button" class="frame-style-btn" data-style="acrylic-glass" data-label="Crystal Acrylic Glass" data-price="549">💎 Acrylic Glass</button>
+                                    <button type="button" class="frame-style-btn" data-style="spotify-frame" data-label="Spotify Music Frame" data-price="599">🎵 Spotify Frame</button>
+                                </div>
+                            </div>
+
+                            <div id="spotifyControlsGroup" class="frame-control-group" style="display: none;">
+                                <div class="form-row" style="margin-bottom: 0;">
+                                    <div>
+                                        <label class="field-label" for="spotifySongInput">Song / Memory Title</label>
+                                        <input type="text" id="spotifySongInput" class="form-input" value="Vaseegara • Memory Mix" placeholder="e.g. Munbe Vaa">
+                                    </div>
+                                    <div>
+                                        <label class="field-label" for="spotifyArtistInput">Artist / Special Note</label>
+                                        <input type="text" id="spotifyArtistInput" class="form-input" value="MSK STUDIO Dedicated Edition" placeholder="e.g. Happy Anniversary ❤️">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div>
+                                    <label class="field-label" for="frameSizeSelect">3. Frame Size</label>
+                                    <select id="frameSizeSelect" class="form-select">
+                                        <option value="6x8 inches (Desk)" data-add="0">6x8 inches (Desk Size)</option>
+                                        <option value="8x12 inches (A4)" data-add="200" selected>8x12 inches (Standard A4)</option>
+                                        <option value="12x18 inches (Wall)" data-add="550">12x18 inches (Large Wall)</option>
+                                        <option value="16x24 inches (Grand)" data-add="950">16x24 inches (Grand Poster)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="field-label" for="frameFitSelect">4. Photo Fit</label>
+                                    <select id="frameFitSelect" class="form-select">
+                                        <option value="cover" selected>Fill Frame (Edge-to-Edge)</option>
+                                        <option value="contain">Natural Full Photo (No Crop)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="frame-price-action-box">
+                                <div class="frame-live-price">
+                                    <span>Estimated Price</span>
+                                    <strong>₹<span id="frameMockupPrice">899</span></strong>
+                                </div>
+                                <div class="frame-action-btns">
+                                    <button type="button" class="btn btn-secondary btn-sm" id="btnDownloadMockup">
+                                        <span>📥 Save Preview</span>
+                                    </button>
+                                    <a href="#" class="btn btn-whatsapp btn-sm" id="btnOrderFrameMockup" target="_blank" rel="noopener noreferrer">
+                                        <span>Order on WhatsApp 💬</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -488,19 +622,29 @@
         <span class="floating-whatsapp-tooltip">Chat with MSK Studio</span>
     </a>
 
-    <!-- Fullscreen Lightbox Modal -->
+    <!-- Scroll To Top Floating Button -->
+    <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top" title="Back to top">↑</button>
+
+    <!-- Fullscreen Lightbox Modal (Supports Photos + Videos / Reels) -->
     <div class="lightbox-modal" id="lightboxModal">
         <div class="lightbox-content-box">
             <button class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="Close Preview">✕</button>
-            <img src="" alt="Artwork Preview" class="lightbox-image" id="lightboxImg">
+            <div id="lightboxMediaSlot" class="lightbox-media-slot">
+                <img src="" alt="Artwork Preview" class="lightbox-image" id="lightboxImg">
+            </div>
             <div class="lightbox-details">
                 <div>
                     <h3 id="lightboxTitle" style="color: var(--text-primary); margin-bottom: 0.3rem;">Artwork Title</h3>
                     <p id="lightboxTag" style="color: var(--cherry-main); font-size: 0.85rem; font-weight: 700;">Category</p>
                 </div>
-                <a href="#" id="lightboxOrderBtn" class="btn btn-primary btn-sm dynamic-whatsapp-link">
-                    Order Similar Design
-                </a>
+                <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                    <a href="#" id="lightboxExternalVideoBtn" class="btn btn-secondary btn-sm" style="display: none;" target="_blank" rel="noopener noreferrer">
+                        Watch Full Reel ↗
+                    </a>
+                    <a href="#" id="lightboxOrderBtn" class="btn btn-primary btn-sm dynamic-whatsapp-link">
+                        Order Similar Design
+                    </a>
+                </div>
             </div>
         </div>
     </div>

@@ -146,6 +146,57 @@ class MSKStorage {
     }
 
     /* ======================================================================
+       Video URL Parser (YouTube / Shorts / Instagram Reels / MP4)
+       ====================================================================== */
+    parseVideoUrl(rawUrl) {
+        const url = String(rawUrl || "").trim();
+        if (!url) return null;
+
+        // YouTube watch, youtu.be, shorts, embed
+        const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,15})/);
+        if (ytMatch) {
+            const vidId = ytMatch[1];
+            return {
+                provider: "youtube",
+                isVertical: url.includes("/shorts/"),
+                embedUrl: `https://www.youtube.com/embed/${vidId}?autoplay=1&rel=0`,
+                thumbUrl: `https://img.youtube.com/vi/${vidId}/hqdefault.jpg`,
+                originalUrl: url
+            };
+        }
+
+        // Direct MP4 / WebM / MOV
+        if (/\.(mp4|webm|mov)(\?.*)?$/i.test(url)) {
+            return {
+                provider: "mp4",
+                isVertical: false,
+                embedUrl: url,
+                thumbUrl: null,
+                originalUrl: url
+            };
+        }
+
+        // Instagram Reel / Post
+        if (/instagram\.com\/(reel|p|tv)\//i.test(url)) {
+            return {
+                provider: "instagram",
+                isVertical: true,
+                embedUrl: url,
+                thumbUrl: null,
+                originalUrl: url
+            };
+        }
+
+        return {
+            provider: "link",
+            isVertical: false,
+            embedUrl: url,
+            thumbUrl: null,
+            originalUrl: url
+        };
+    }
+
+    /* ======================================================================
        Smart Image Optimizer (Preserves 100% True Aspect Ratio)
        ====================================================================== */
     async processImageFile(file, maxDimension = 1400, quality = 0.85) {
@@ -654,12 +705,76 @@ class MSKStorage {
             }
         }
 
-        // 5. Merge settings & security key hash
+        // 5. Merge settings, offerBanner, beforeAfter, testimonials & security key hash
         const localConfig = await this.getSetting("customConfig", null);
         const mergedConfig = {
             ...(freshCloudSnap.customConfig || {}),
             ...(localConfig || {})
         };
+
+        const localOffer = await this.getSetting("offerBanner", null);
+        const mergedOffer = localOffer || freshCloudSnap.offerBanner || {
+            enabled: false,
+            badgeText: "LIMITED OFFER",
+            headline: "Special Festive Discount on Custom LED Acrylic & Spotify Frames!",
+            ctaText: "Try Live Mockup →",
+            endDate: ""
+        };
+
+        // Handle Before/After slider uploads cleanly
+        const localBA = await this.getSetting("beforeAfter", null);
+        let mergedBA = localBA || freshCloudSnap.beforeAfter || null;
+        if (mergedBA) {
+            mergedBA = { ...mergedBA };
+            if (mergedBA.beforeImage && mergedBA.beforeImage.startsWith("data:image/")) {
+                const m = mergedBA.beforeImage.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
+                if (m) {
+                    const ext = m[1] === "png" ? "png" : "jpg";
+                    const p = `assets/uploads/slider_before_${Date.now()}.${ext}`;
+                    const sha = await createBlob(m[2]);
+                    treeEntries.push({ path: p, mode: "100644", type: "blob", sha });
+                    mergedBA.beforeImage = p;
+                    mergedBA.beforeCloudUrl = `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${p}`;
+                }
+            }
+            if (mergedBA.afterImage && mergedBA.afterImage.startsWith("data:image/")) {
+                const m = mergedBA.afterImage.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
+                if (m) {
+                    const ext = m[1] === "png" ? "png" : "jpg";
+                    const p = `assets/uploads/slider_after_${Date.now()}.${ext}`;
+                    const sha = await createBlob(m[2]);
+                    treeEntries.push({ path: p, mode: "100644", type: "blob", sha });
+                    mergedBA.afterImage = p;
+                    mergedBA.afterCloudUrl = `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${p}`;
+                }
+            }
+            await this.setSetting("beforeAfter", mergedBA);
+        }
+
+        // Handle custom Testimonials / Reviews
+        const localReviews = await this.getSetting("customTestimonials", null);
+        let mergedReviews = Array.isArray(localReviews)
+            ? localReviews
+            : (Array.isArray(freshCloudSnap.testimonials) ? freshCloudSnap.testimonials : []);
+        mergedReviews = await Promise.all(mergedReviews.map(async (rev) => {
+            const copy = { ...rev };
+            if (copy.avatar && copy.avatar.startsWith("data:image/")) {
+                const m = copy.avatar.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
+                if (m) {
+                    const ext = m[1] === "png" ? "png" : "jpg";
+                    const p = `assets/uploads/rev_${copy.id || Date.now()}.${ext}`;
+                    const sha = await createBlob(m[2]);
+                    treeEntries.push({ path: p, mode: "100644", type: "blob", sha });
+                    copy.avatar = p;
+                    copy.cloudUrl = `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${p}`;
+                }
+            }
+            return copy;
+        }));
+        if (Array.isArray(localReviews)) {
+            await this.setSetting("customTestimonials", mergedReviews);
+        }
+
         const securityKeyHash = await this.getEffectiveSecurityHash();
 
         const snapshotPayload = {
@@ -673,6 +788,9 @@ class MSKStorage {
             },
             customLogo: finalCustomLogo,
             customConfig: mergedConfig,
+            offerBanner: mergedOffer,
+            beforeAfter: mergedBA,
+            testimonials: mergedReviews,
             portfolioItems: cleanedItems
         };
 

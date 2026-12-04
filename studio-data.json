@@ -9,6 +9,15 @@
   },
   "customLogo": null,
   "customConfig": {},
+  "offerBanner": {
+    "enabled": false,
+    "badgeText": "LIMITED OFFER",
+    "headline": "Special Festive Discount on Custom LED Acrylic & Spotify Frames!",
+    "ctaText": "Try Live Mockup →",
+    "endDate": ""
+  },
+  "beforeAfter": null,
+  "testimonials": [],
   "portfolioItems": [
     {
       "title": "IMGINARY DESIGN FRAME",
