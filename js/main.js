@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     initBeforeAfterSlider();
     await initStudioConfigLinks();
     await initPortfolio();
+    initHeroSlideshow();
     initPriceEstimator();
     initTestimonials();
     initFaqAccordion();
@@ -528,6 +529,121 @@ async function initPortfolio() {
             });
         });
     }
+}
+
+/* ==========================================================================
+   7B. Hero Dynamic Artwork Slideshow (Ken Burns + Crossfade)
+   ========================================================================== */
+function initHeroSlideshow() {
+    const stage = document.getElementById("heroSlideshow");
+    const track = document.getElementById("heroSlidesTrack");
+    const dotsWrap = document.getElementById("heroSlideDots");
+    const tagEl = document.getElementById("heroSlideTag");
+    const titleEl = document.getElementById("heroSlideTitle");
+    const prevBtn = document.getElementById("heroSlidePrev");
+    const nextBtn = document.getElementById("heroSlideNext");
+
+    if (!stage || !track) return;
+
+    const slidesData = (CURRENT_ALL_PORTFOLIO && CURRENT_ALL_PORTFOLIO.length > 0)
+        ? CURRENT_ALL_PORTFOLIO.slice(0, 10)
+        : [{
+            id: "hero-default",
+            image: "assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg",
+            title: "MSK Royal Digital Art Portrait",
+            tag: "Digital Art"
+        }];
+
+    track.innerHTML = slidesData.map((item, idx) => `
+        <div class="hero-slide ${idx === 0 ? "active" : ""}" data-id="${item.id}" onclick="openLightbox('${item.id}')">
+            <img src="${item.image}" ${item.cloudUrl ? `onerror="if(this.src !== '${item.cloudUrl}') this.src='${item.cloudUrl}';"` : ""} alt="${item.title || "MSK Studio Artwork"}">
+        </div>
+    `).join("");
+
+    const slideEls = track.querySelectorAll(".hero-slide");
+    let currentIndex = 0;
+    let autoTimer = null;
+
+    if (dotsWrap) {
+        dotsWrap.innerHTML = slidesData.length > 1
+            ? slidesData.map((_, idx) => `<button type="button" class="hero-slide-dot ${idx === 0 ? "active" : ""}" aria-label="Go to slide ${idx + 1}" data-idx="${idx}"></button>`).join("")
+            : "";
+    }
+
+    const dotEls = dotsWrap ? dotsWrap.querySelectorAll(".hero-slide-dot") : [];
+
+    function showSlide(nextIdx) {
+        if (slideEls.length === 0) return;
+        currentIndex = (nextIdx + slideEls.length) % slideEls.length;
+
+        slideEls.forEach((el, i) => el.classList.toggle("active", i === currentIndex));
+        dotEls.forEach((dot, i) => dot.classList.toggle("active", i === currentIndex));
+
+        const activeItem = slidesData[currentIndex];
+        if (tagEl) tagEl.textContent = activeItem.tag || activeItem.category || "MSK Art";
+        if (titleEl) titleEl.textContent = activeItem.title || "MSK Studio Creation";
+    }
+
+    function startAutoPlay() {
+        stopAutoPlay();
+        if (slideEls.length > 1) {
+            autoTimer = setInterval(() => showSlide(currentIndex + 1), 3600);
+        }
+    }
+
+    function stopAutoPlay() {
+        if (autoTimer) {
+            clearInterval(autoTimer);
+            autoTimer = null;
+        }
+    }
+
+    showSlide(0);
+    startAutoPlay();
+
+    if (prevBtn) {
+        prevBtn.style.display = slideEls.length > 1 ? "flex" : "none";
+        prevBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            showSlide(currentIndex - 1);
+            startAutoPlay();
+        });
+    }
+
+    if (nextBtn) {
+        nextBtn.style.display = slideEls.length > 1 ? "flex" : "none";
+        nextBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            showSlide(currentIndex + 1);
+            startAutoPlay();
+        });
+    }
+
+    dotEls.forEach(dot => {
+        dot.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const idx = parseInt(dot.getAttribute("data-idx"), 10);
+            showSlide(idx);
+            startAutoPlay();
+        });
+    });
+
+    stage.addEventListener("mouseenter", stopAutoPlay);
+    stage.addEventListener("mouseleave", startAutoPlay);
+
+    // Touch swipe support on mobile
+    let touchStartX = 0;
+    stage.addEventListener("touchstart", (e) => {
+        touchStartX = e.touches[0].clientX;
+        stopAutoPlay();
+    }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+        const diff = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) {
+            showSlide(diff > 0 ? currentIndex + 1 : currentIndex - 1);
+        }
+        startAutoPlay();
+    }, { passive: true });
 }
 
 /* ==========================================================================
