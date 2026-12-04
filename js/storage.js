@@ -530,26 +530,66 @@ class MSKStorage {
 
         const mergedCustomItems = Array.from(itemMap.values()).sort((a, b) => (b.id || 0) - (a.id || 0));
 
-        // 2. Get current HEAD commit + base tree
-        const refRes = await fetch(`${baseApi}/git/ref/heads/${cfg.branch}`, { headers });
-        if (!refRes.ok) {
-            if (refRes.status === 409) {
-                throw new Error("GitHub repository is empty! Push your msk-studio files to GitHub first (git push -u origin main).");
+        // Helper to always fetch latest HEAD commit & base tree (no browser HTTP cache!)
+        const fetchLatestHead = async () => {
+            const refRes = await fetch(`${baseApi}/git/ref/heads/${cfg.branch}?t=${Date.now()}`, {
+                headers,
+                cache: "no-store"
+            });
+            if (!refRes.ok) {
+                if (refRes.status === 409) {
+                    throw new Error("GitHub repository is empty! Push your msk-studio files to GitHub first (git push -u origin main).");
+                }
+                if (refRes.status === 404) {
+                    throw new Error(`Branch "${cfg.branch}" not found (or repo is still empty). Push your code to "${cfg.branch}" first.`);
+                }
+                if (refRes.status === 401 || refRes.status === 403) {
+                    throw new Error("Token rejected or missing permission: enable Repository permissions -> Contents: Read and write.");
+                }
+                throw new Error(`Could not read GitHub branch (${refRes.status}). Check branch name and token permissions.`);
             }
-            if (refRes.status === 404) {
-                throw new Error(`Branch "${cfg.branch}" not found (or repo is still empty). Push your code to "${cfg.branch}" first.`);
-            }
-            if (refRes.status === 401 || refRes.status === 403) {
-                throw new Error("Token rejected or missing permission: enable Repository permissions -> Contents: Read and write.");
-            }
-            throw new Error(`Could not read GitHub branch (${refRes.status}). Check branch name and token permissions.`);
-        }
-        const refData = await refRes.json();
-        const latestCommitSha = refData.object.sha;
+            const refData = await refRes.json();
+            const commitSha = refData.object.sha;
 
-        const commitRes = await fetch(`${baseApi}/git/commits/${latestCommitSha}`, { headers });
-        const commitData = await commitRes.json();
-        const baseTreeSha = commitData.tree.sha;
+            const commitRes = await fetch(`${baseApi}/git/commits/${commitSha}?t=${Date.now()}`, {
+                headers,
+                cache: "no-store"
+            });
+            const commitData = await commitRes.json();
+            return { commitSha, treeSha: commitData.tree.sha };
+        };
+
+        // 2. Also read latest studio-data.json straight from GitHub Contents API (bypasses CDN cache)
+        let freshCloudSnap = cloudSnap;
+        try {
+            const snapApiRes = await fetch(`${baseApi}/contents/studio-data.json?ref=${cfg.branch}&t=${Date.now()}`, {
+                headers,
+                cache: "no-store"
+            });
+            if (snapApiRes.ok) {
+                const snapFile = await snapApiRes.json();
+                if (snapFile && snapFile.content) {
+                    const decoded = new TextDecoder().decode(Uint8Array.from(atob(snapFile.content.replace(/\n/g, "")), c => c.charCodeAt(0)));
+                    const parsed = JSON.parse(decoded);
+                    if (parsed && (!freshCloudSnap.updatedAt || (parsed.updatedAt || 0) >= (freshCloudSnap.updatedAt || 0))) {
+                        freshCloudSnap = parsed;
+                        // Re-merge any cloud items we hadn't seen yet
+                        (freshCloudSnap.portfolioItems || []).forEach(it => {
+                            if (!deletedIds.has(Number(it.id)) && !itemMap.has(Number(it.id))) {
+                                itemMap.set(Number(it.id), { ...it });
+                            }
+                        });
+                    }
+                }
+            }
+        } catch {
+            // Keep cloudSnap fallback
+        }
+
+        const finalMergedItems = Array.from(itemMap.values()).sort((a, b) => (b.id || 0) - (a.id || 0));
+
+        // Verify branch & token permissions before uploading blobs
+        await fetchLatestHead();
 
         // Helper to create a Git blob on GitHub
         const createBlob = async (base64Content) => {
@@ -573,7 +613,7 @@ class MSKStorage {
 
         // 3. Upload any base64 portfolio images into assets/uploads/ so JSON stays tiny & fast
         const cleanedItems = [];
-        for (const item of mergedCustomItems) {
+        for (const item of finalMergedItems) {
             const copy = { ...item };
             if (copy.image && copy.image.startsWith("data:image/")) {
                 const match = copy.image.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
@@ -597,7 +637,7 @@ class MSKStorage {
         }
 
         // 4. Upload custom logo if changed locally
-        let finalCustomLogo = cloudSnap.customLogo || null;
+        let finalCustomLogo = freshCloudSnap.customLogo || null;
         const localLogo = await this.getSetting("customLogo", null);
         if (localLogo && localLogo.startsWith("data:image/")) {
             const match = localLogo.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
@@ -617,7 +657,7 @@ class MSKStorage {
         // 5. Merge settings & security key hash
         const localConfig = await this.getSetting("customConfig", null);
         const mergedConfig = {
-            ...(cloudSnap.customConfig || {}),
+            ...(freshCloudSnap.customConfig || {}),
             ...(localConfig || {})
         };
         const securityKeyHash = await this.getEffectiveSecurityHash();
@@ -654,39 +694,52 @@ class MSKStorage {
             sha: dataJsSha
         });
 
-        // 7. Create Tree -> Commit -> Update Branch Ref
-        const treeRes = await fetch(`${baseApi}/git/trees`, {
-            method: "POST",
-            headers,
-            body: JSON.stringify({ base_tree: baseTreeSha, tree: treeEntries })
-        });
-        if (!treeRes.ok) {
-            const errJson = await treeRes.json().catch(() => ({}));
-            throw new Error(`Failed creating GitHub tree (${treeRes.status}): ${errJson.message || "Unknown error"}`);
-        }
-        const treeData = await treeRes.json();
+        // 7. Create Tree -> Commit -> Update Branch Ref (with automatic retry on 422 non-fast-forward)
+        let newCommitData = null;
+        for (let attempt = 0; attempt < 3; attempt++) {
+            const { commitSha, treeSha } = await fetchLatestHead();
 
-        const newCommitRes = await fetch(`${baseApi}/git/commits`, {
-            method: "POST",
-            headers,
-            body: JSON.stringify({
-                message: commitMessage,
-                tree: treeData.sha,
-                parents: [latestCommitSha]
-            })
-        });
-        if (!newCommitRes.ok) {
-            const errJson = await newCommitRes.json().catch(() => ({}));
-            throw new Error(`Failed creating GitHub commit (${newCommitRes.status}): ${errJson.message || "Unknown error"}`);
-        }
-        const newCommitData = await newCommitRes.json();
+            const treeRes = await fetch(`${baseApi}/git/trees`, {
+                method: "POST",
+                headers,
+                body: JSON.stringify({ base_tree: treeSha, tree: treeEntries })
+            });
+            if (!treeRes.ok) {
+                const errJson = await treeRes.json().catch(() => ({}));
+                throw new Error(`Failed creating GitHub tree (${treeRes.status}): ${errJson.message || "Unknown error"}`);
+            }
+            const treeData = await treeRes.json();
 
-        const updateRefRes = await fetch(`${baseApi}/git/refs/heads/${cfg.branch}`, {
-            method: "PATCH",
-            headers,
-            body: JSON.stringify({ sha: newCommitData.sha })
-        });
-        if (!updateRefRes.ok) {
+            const newCommitRes = await fetch(`${baseApi}/git/commits`, {
+                method: "POST",
+                headers,
+                body: JSON.stringify({
+                    message: commitMessage,
+                    tree: treeData.sha,
+                    parents: [commitSha]
+                })
+            });
+            if (!newCommitRes.ok) {
+                const errJson = await newCommitRes.json().catch(() => ({}));
+                throw new Error(`Failed creating GitHub commit (${newCommitRes.status}): ${errJson.message || "Unknown error"}`);
+            }
+            newCommitData = await newCommitRes.json();
+
+            const updateRefRes = await fetch(`${baseApi}/git/refs/heads/${cfg.branch}`, {
+                method: "PATCH",
+                headers,
+                body: JSON.stringify({ sha: newCommitData.sha })
+            });
+
+            if (updateRefRes.ok) {
+                break;
+            }
+
+            if (updateRefRes.status === 422 && attempt < 2) {
+                // Concurrent update landed mid-sync; loop fetches newest HEAD and retries cleanly
+                continue;
+            }
+
             const errJson = await updateRefRes.json().catch(() => ({}));
             throw new Error(`Failed updating GitHub branch (${updateRefRes.status}): ${errJson.message || "Unknown error"}`);
         }
