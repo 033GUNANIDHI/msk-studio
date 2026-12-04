@@ -1,9 +1,48 @@
 {
   "version": 1,
-  "updatedAt": null,
+  "updatedAt": 1796365278216,
   "securityKeyHash": null,
-  "cloudPublic": null,
+  "cloudPublic": {
+    "owner": "033GUNANIDHI",
+    "repo": "msk-studio",
+    "branch": "main"
+  },
   "customLogo": null,
   "customConfig": {},
-  "portfolioItems": []
+  "portfolioItems": [
+    {
+      "title": "flex",
+      "category": "flex",
+      "tag": "15 x 8",
+      "badge": "New Creation",
+      "subtitle": "Custom handcrafted design",
+      "image": "assets/uploads/art_1796364163981_1796364163981.jpg",
+      "ratio": "auto",
+      "dimensions": {
+        "width": 1400,
+        "height": 747
+      },
+      "id": 1796364163981,
+      "createdAt": 1796364163981,
+      "updatedAt": 1796364163981,
+      "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796364163981_1796364163981.jpg"
+    },
+    {
+      "title": "flex design",
+      "category": "flex",
+      "tag": "15 x 8",
+      "badge": "New Creation",
+      "subtitle": "Custom handcrafted design",
+      "image": "assets/uploads/art_1796197572258_1796197572258.jpg",
+      "ratio": "auto",
+      "dimensions": {
+        "width": 1400,
+        "height": 933
+      },
+      "id": 1796197572258,
+      "createdAt": 1796197572258,
+      "updatedAt": 1796197572258,
+      "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796197572258_1796197572258.jpg"
+    }
+  ]
 }
