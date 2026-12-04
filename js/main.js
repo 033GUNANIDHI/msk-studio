@@ -1032,8 +1032,6 @@ async function initPromoOfferBanner(cloudSnap = null) {
     const banner = document.getElementById("promoOfferBanner");
     if (!banner) return;
 
-    if (sessionStorage.getItem("msk_offer_dismissed") === "1") return;
-
     let offer = null;
     if (window.MSK_STORAGE) {
         try {
@@ -1052,12 +1050,83 @@ async function initPromoOfferBanner(cloudSnap = null) {
     const ctaEl = document.getElementById("promoOfferCta");
     const countdownEl = document.getElementById("promoOfferCountdown");
     const closeBtn = document.getElementById("promoOfferClose");
+    const thumbEl = document.getElementById("promoOfferThumb");
+    const viewPosterBtn = document.getElementById("promoOfferPosterBtn");
+
+    // Modal elements
+    const modal = document.getElementById("offerPosterModal");
+    const modalClose = document.getElementById("offerPosterCloseBtn");
+    const modalMedia = document.getElementById("offerPosterModalMedia");
+    const modalImg = document.getElementById("offerPosterModalImg");
+    const modalBadge = document.getElementById("offerModalBadge");
+    const modalTitle = document.getElementById("offerModalHeadline");
+    const modalCountdown = document.getElementById("offerModalCountdown");
+    const modalWaBtn = document.getElementById("offerPosterWaBtn");
 
     if (badgeEl) badgeEl.textContent = offer.badgeText || "LIMITED OFFER";
     if (textEl) textEl.textContent = offer.headline || "Special Offer on Custom Frames & Design!";
     if (ctaEl) ctaEl.textContent = offer.ctaText || "Claim Offer →";
 
-    banner.style.display = "block";
+    if (modalBadge) modalBadge.textContent = offer.badgeText || "LIMITED OFFER";
+    if (modalTitle) modalTitle.textContent = offer.headline || "Special Studio Offer";
+    if (modalWaBtn) {
+        const waNum = ACTIVE_STUDIO_CONFIG.whatsappNumber || STUDIO_CONFIG.whatsappNumber;
+        const msg = `Vanakkam MSK Studio! I saw your special offer (${offer.badgeText || "Offer"}: ${offer.headline || ""}) and would like to claim it!`;
+        modalWaBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+    }
+
+    const openOfferModal = () => {
+        if (!modal) return;
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+    };
+    const closeOfferModal = () => {
+        if (!modal) return;
+        modal.classList.remove("active");
+        document.body.style.overflow = "";
+    };
+
+    if (modalClose) modalClose.addEventListener("click", closeOfferModal);
+    if (modal) {
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeOfferModal();
+        });
+    }
+
+    const hasOfferImg = Boolean(offer.image);
+    if (hasOfferImg) {
+        const applyImg = (el) => {
+            if (!el) return;
+            if (offer.cloudUrl) {
+                el.onerror = () => { if (el.src !== offer.cloudUrl) el.src = offer.cloudUrl; };
+            }
+            el.src = offer.image;
+        };
+        applyImg(thumbEl);
+        applyImg(modalImg);
+
+        if (thumbEl) {
+            thumbEl.style.display = "block";
+            thumbEl.addEventListener("click", openOfferModal);
+        }
+        if (viewPosterBtn) {
+            viewPosterBtn.style.display = "inline-flex";
+            viewPosterBtn.addEventListener("click", openOfferModal);
+        }
+        if (modalMedia) modalMedia.style.display = "flex";
+    }
+
+    if (sessionStorage.getItem("msk_offer_dismissed") !== "1") {
+        banner.style.display = "block";
+    }
+
+    // Auto-show welcome Offer Poster popup once per session if enabled & image exists
+    if (hasOfferImg && offer.showPopup && sessionStorage.getItem("msk_offer_popup_shown") !== "1") {
+        setTimeout(() => {
+            openOfferModal();
+            sessionStorage.setItem("msk_offer_popup_shown", "1");
+        }, 700);
+    }
 
     if (closeBtn) {
         closeBtn.addEventListener("click", () => {
@@ -1070,10 +1139,12 @@ async function initPromoOfferBanner(cloudSnap = null) {
         const targetMs = new Date(offer.endDate).getTime();
         if (!Number.isNaN(targetMs) && targetMs > Date.now()) {
             countdownEl.style.display = "inline-flex";
+            if (modalCountdown) modalCountdown.style.display = "block";
             const tick = () => {
                 const diff = targetMs - Date.now();
                 if (diff <= 0) {
                     countdownEl.style.display = "none";
+                    if (modalCountdown) modalCountdown.style.display = "none";
                     return;
                 }
                 const d = Math.floor(diff / 86400000);
@@ -1081,7 +1152,9 @@ async function initPromoOfferBanner(cloudSnap = null) {
                 const m = Math.floor((diff % 3600000) / 60000);
                 const s = Math.floor((diff % 60000) / 1000);
                 const pad = (n) => String(n).padStart(2, "0");
-                countdownEl.textContent = d > 0 ? `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s` : `${pad(h)}:${pad(m)}:${pad(s)}`;
+                const formatted = d > 0 ? `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s` : `${pad(h)}:${pad(m)}:${pad(s)}`;
+                countdownEl.textContent = formatted;
+                if (modalCountdown) modalCountdown.textContent = `⏳ Offer Ends In: ${formatted}`;
             };
             tick();
             setInterval(tick, 1000);

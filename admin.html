@@ -692,11 +692,31 @@
                 </div>
 
                 <form id="offerBannerForm">
-                    <div style="margin-bottom: 1.25rem;">
+                    <div style="margin-bottom: 1.1rem; display: flex; flex-wrap: wrap; gap: 1.5rem;">
                         <label class="custom-checkbox">
                             <input type="checkbox" id="offerEnabledCheck">
                             <span style="font-weight: 800; color: var(--color-burgundy);">Show Live Offer Banner on Website</span>
                         </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="offerShowPopupCheck" checked>
+                            <span style="font-weight: 700; color: var(--text-secondary);">Auto-Show Offer Poster Popup on Site Open</span>
+                        </label>
+                    </div>
+
+                    <!-- Offer Poster / Banner Image Upload -->
+                    <div style="background: var(--color-xanthous-subtle); border: 1.5px dashed rgba(119,0,20,0.28); border-radius: var(--radius-md); padding: 1.15rem; margin-bottom: 1.35rem; text-align: center;">
+                        <label class="field-label" style="margin-bottom: 0.45rem;">Offer Poster / Banner Image (Optional)</label>
+                        <img id="offerImagePreview" src="" alt="Offer Poster Preview" style="display: none; max-width: 100%; max-height: 240px; margin: 0.5rem auto 0.85rem auto; border-radius: 10px; border: 2px solid var(--color-burgundy); object-fit: contain; background: #140003;">
+                        <input type="file" id="offerImageInput" accept="image/*" style="display: none;">
+                        <div style="display: flex; gap: 0.65rem; justify-content: center; flex-wrap: wrap;">
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('offerImageInput').click()">
+                                <span>🖼️ Upload Offer Poster Image</span>
+                            </button>
+                            <button type="button" id="btnRemoveOfferImage" class="btn btn-sm" style="display: none; background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5;">
+                                <span>✕ Remove Image</span>
+                            </button>
+                        </div>
+                        <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.45rem;">Shows as a thumbnail in the top bar &amp; opens full Offer Poster Popup for customers!</p>
                     </div>
 
                     <div class="settings-form-row">
@@ -1900,43 +1920,85 @@
         async function initExtrasManagers() {
             const cloudSnap = await window.MSK_STORAGE.loadCloudSnapshot();
 
-            // 1. Offer Banner Manager
+            // 1. Offer Banner Manager (with Offer Poster Image)
             const offerForm = document.getElementById("offerBannerForm");
             const offerStatus = document.getElementById("offerSaveStatus");
+            const offerImgInput = document.getElementById("offerImageInput");
+            const offerImgPrev = document.getElementById("offerImagePreview");
+            const btnRemoveOfferImg = document.getElementById("btnRemoveOfferImage");
+
             const localOffer = await window.MSK_STORAGE.getSetting("offerBanner", null);
             const activeOffer = localOffer || (cloudSnap && cloudSnap.offerBanner) || {};
+            let offerImageData = activeOffer.image || "";
+            let offerCloudUrl = activeOffer.cloudUrl || "";
 
             if (offerForm) {
                 document.getElementById("offerEnabledCheck").checked = Boolean(activeOffer.enabled);
+                document.getElementById("offerShowPopupCheck").checked = activeOffer.showPopup !== false;
                 document.getElementById("offerBadgeInput").value = activeOffer.badgeText || "LIMITED OFFER";
                 document.getElementById("offerHeadlineInput").value = activeOffer.headline || "Special Festive Discount on Custom LED Acrylic & Spotify Frames!";
                 document.getElementById("offerCtaInput").value = activeOffer.ctaText || "Try Live Mockup →";
                 document.getElementById("offerEndDateInput").value = activeOffer.endDate || "";
 
+                if (offerImageData && offerImgPrev) {
+                    if (offerCloudUrl) offerImgPrev.onerror = () => { offerImgPrev.src = offerCloudUrl; };
+                    offerImgPrev.src = offerImageData;
+                    offerImgPrev.style.display = "block";
+                    if (btnRemoveOfferImg) btnRemoveOfferImg.style.display = "inline-flex";
+                }
+
+                if (offerImgInput) {
+                    offerImgInput.addEventListener("change", async (e) => {
+                        const f = e.target.files && e.target.files[0];
+                        if (!f || !f.type.startsWith("image/")) return;
+                        const processed = await window.MSK_STORAGE.processImageFile(f, 1280, 0.86);
+                        offerImageData = processed.dataUrl;
+                        offerCloudUrl = "";
+                        offerImgPrev.onerror = null;
+                        offerImgPrev.src = offerImageData;
+                        offerImgPrev.style.display = "block";
+                        if (btnRemoveOfferImg) btnRemoveOfferImg.style.display = "inline-flex";
+                    });
+                }
+
+                if (btnRemoveOfferImg) {
+                    btnRemoveOfferImg.addEventListener("click", () => {
+                        offerImageData = "";
+                        offerCloudUrl = "";
+                        offerImgPrev.src = "";
+                        offerImgPrev.style.display = "none";
+                        btnRemoveOfferImg.style.display = "none";
+                        if (offerImgInput) offerImgInput.value = "";
+                    });
+                }
+
                 offerForm.addEventListener("submit", async (e) => {
                     e.preventDefault();
                     const payload = {
                         enabled: document.getElementById("offerEnabledCheck").checked,
+                        showPopup: document.getElementById("offerShowPopupCheck").checked,
                         badgeText: document.getElementById("offerBadgeInput").value.trim() || "LIMITED OFFER",
                         headline: document.getElementById("offerHeadlineInput").value.trim(),
                         ctaText: document.getElementById("offerCtaInput").value.trim() || "Claim Offer →",
-                        endDate: document.getElementById("offerEndDateInput").value
+                        endDate: document.getElementById("offerEndDateInput").value,
+                        image: offerImageData || "",
+                        cloudUrl: offerCloudUrl || undefined
                     };
                     await window.MSK_STORAGE.setSetting("offerBanner", payload);
 
                     if (window.MSK_STORAGE.isCloudSyncConnected()) {
-                        offerStatus.textContent = "☁️ Syncing Offer Banner...";
+                        offerStatus.textContent = "☁️ Syncing Offer Banner & Poster...";
                         offerStatus.style.color = "var(--color-burgundy)";
                         try {
-                            await window.MSK_STORAGE.syncAllToCloud("Update Live Offer Banner");
-                            offerStatus.textContent = "✓ Offer Banner published live for all customers! 🔥";
+                            await window.MSK_STORAGE.syncAllToCloud("Update Live Offer Banner & Poster");
+                            offerStatus.textContent = "✓ Offer Banner & Poster published live for all customers! 🔥";
                             offerStatus.style.color = "#16a34a";
                         } catch (err) {
                             offerStatus.textContent = "Saved locally, sync error: " + err.message;
                             offerStatus.style.color = "#d97706";
                         }
                     } else {
-                        offerStatus.textContent = "✓ Offer Banner saved locally!";
+                        offerStatus.textContent = "✓ Offer Banner & Poster saved locally!";
                         offerStatus.style.color = "#16a34a";
                     }
                 });

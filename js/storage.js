@@ -713,13 +713,30 @@ class MSKStorage {
         };
 
         const localOffer = await this.getSetting("offerBanner", null);
-        const mergedOffer = localOffer || freshCloudSnap.offerBanner || {
+        let mergedOffer = localOffer || freshCloudSnap.offerBanner || {
             enabled: false,
             badgeText: "LIMITED OFFER",
             headline: "Special Festive Discount on Custom LED Acrylic & Spotify Frames!",
             ctaText: "Try Live Mockup →",
-            endDate: ""
+            endDate: "",
+            image: "",
+            showPopup: true
         };
+        if (mergedOffer) {
+            mergedOffer = { ...mergedOffer };
+            if (mergedOffer.image && mergedOffer.image.startsWith("data:image/")) {
+                const m = mergedOffer.image.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
+                if (m) {
+                    const ext = m[1] === "png" ? "png" : m[1] === "gif" ? "gif" : "jpg";
+                    const p = `assets/uploads/offer_banner_${Date.now()}.${ext}`;
+                    const sha = await createBlob(m[2]);
+                    treeEntries.push({ path: p, mode: "100644", type: "blob", sha });
+                    mergedOffer.image = p;
+                    mergedOffer.cloudUrl = `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${p}`;
+                    await this.setSetting("offerBanner", mergedOffer);
+                }
+            }
+        }
 
         // Handle Before/After slider uploads cleanly
         const localBA = await this.getSetting("beforeAfter", null);

@@ -35,11 +35,33 @@
     <!-- Admin-Controlled Festival Offer & Countdown Banner -->
     <div class="promo-offer-banner" id="promoOfferBanner" style="display: none;">
         <div class="promo-offer-inner">
+            <img id="promoOfferThumb" class="promo-offer-thumb" src="" alt="Offer Poster" style="display: none;" title="Tap to view full offer poster">
             <span class="promo-offer-badge" id="promoOfferBadge">LIMITED OFFER</span>
             <span class="promo-offer-text" id="promoOfferHeadline">Special Festive Discount on Custom Frames!</span>
             <span class="promo-offer-countdown" id="promoOfferCountdown" style="display: none;"></span>
+            <button type="button" id="promoOfferPosterBtn" class="promo-offer-poster-btn" style="display: none;">View Poster 🖼️</button>
             <a href="#frame-studio" class="promo-offer-cta" id="promoOfferCta">Try Live Mockup →</a>
             <button type="button" class="promo-offer-close" id="promoOfferClose" aria-label="Dismiss offer">✕</button>
+        </div>
+    </div>
+
+    <!-- Festival Offer Poster Popup Modal -->
+    <div class="lightbox-modal" id="offerPosterModal">
+        <div class="lightbox-content-box" style="max-width: 560px;">
+            <button class="lightbox-close-btn" id="offerPosterCloseBtn" aria-label="Close Offer">✕</button>
+            <div class="offer-poster-modal-media" id="offerPosterModalMedia" style="display: none;">
+                <img id="offerPosterModalImg" src="" alt="Festival Offer Poster" class="offer-poster-modal-img">
+            </div>
+            <div class="lightbox-details" style="flex-direction: column; align-items: stretch; gap: 1rem; text-align: center;">
+                <div>
+                    <span class="promo-offer-badge" id="offerModalBadge" style="margin-bottom: 0.45rem; display: inline-block;">LIMITED OFFER</span>
+                    <h3 id="offerModalHeadline" style="color: var(--color-burgundy); font-size: 1.25rem; margin-bottom: 0.25rem;">Special Studio Offer</h3>
+                    <p id="offerModalCountdown" style="color: #940A23; font-size: 0.85rem; font-weight: 800; display: none;"></p>
+                </div>
+                <a href="#" id="offerPosterWaBtn" class="btn btn-whatsapp" style="width: 100%;" target="_blank" rel="noopener noreferrer">
+                    <span>Claim This Offer on WhatsApp 💬</span>
+                </a>
+            </div>
         </div>
     </div>
 
