@@ -558,7 +558,13 @@ class MSKStorage {
                 headers,
                 body: JSON.stringify({ content: base64Content, encoding: "base64" })
             });
-            if (!bRes.ok) throw new Error("Failed uploading asset blob to GitHub");
+            if (!bRes.ok) {
+                const errJson = await bRes.json().catch(() => ({}));
+                if (bRes.status === 403 || bRes.status === 401) {
+                    throw new Error(`Write Permission Denied (${bRes.status}): Your GitHub Token needs "Contents: Read and write" (or "repo" scope on Classic Token). GitHub says: ${errJson.message || "Forbidden"}`);
+                }
+                throw new Error(`Failed uploading asset to GitHub (${bRes.status}): ${errJson.message || "Unknown error"}`);
+            }
             const bData = await bRes.json();
             return bData.sha;
         };
@@ -654,7 +660,10 @@ class MSKStorage {
             headers,
             body: JSON.stringify({ base_tree: baseTreeSha, tree: treeEntries })
         });
-        if (!treeRes.ok) throw new Error("Failed creating GitHub tree");
+        if (!treeRes.ok) {
+            const errJson = await treeRes.json().catch(() => ({}));
+            throw new Error(`Failed creating GitHub tree (${treeRes.status}): ${errJson.message || "Unknown error"}`);
+        }
         const treeData = await treeRes.json();
 
         const newCommitRes = await fetch(`${baseApi}/git/commits`, {
@@ -666,7 +675,10 @@ class MSKStorage {
                 parents: [latestCommitSha]
             })
         });
-        if (!newCommitRes.ok) throw new Error("Failed creating GitHub commit");
+        if (!newCommitRes.ok) {
+            const errJson = await newCommitRes.json().catch(() => ({}));
+            throw new Error(`Failed creating GitHub commit (${newCommitRes.status}): ${errJson.message || "Unknown error"}`);
+        }
         const newCommitData = await newCommitRes.json();
 
         const updateRefRes = await fetch(`${baseApi}/git/refs/heads/${cfg.branch}`, {
@@ -674,7 +686,10 @@ class MSKStorage {
             headers,
             body: JSON.stringify({ sha: newCommitData.sha })
         });
-        if (!updateRefRes.ok) throw new Error("Failed updating GitHub branch");
+        if (!updateRefRes.ok) {
+            const errJson = await updateRefRes.json().catch(() => ({}));
+            throw new Error(`Failed updating GitHub branch (${updateRefRes.status}): ${errJson.message || "Unknown error"}`);
+        }
 
         await this.setSetting("deletedCloudIds", []);
         this._cloudCache = snapshotPayload;
