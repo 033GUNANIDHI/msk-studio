@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796620551247,
+  "updatedAt": 1796620590137,
   "securityKeyHash": "aa8f3de13b47464515cd066498f4ca63f706ea1f5a8953e5b08c33a1eb88e351",
   "cloudPublic": {
     "owner": "033GUNANIDHI",
@@ -10,7 +10,7 @@
   "customLogo": null,
   "customConfig": {},
   "offerBanner": {
-    "enabled": false,
+    "enabled": true,
     "showPopup": true,
     "badgeText": "LIMITED OFFER",
     "headline": "Special Festive Discount on Custom LED Acrylic & Spotify Frames!",
@@ -35,7 +35,7 @@
       },
       "id": 1796368587495,
       "createdAt": 1796368587495,
-      "updatedAt": 1796368591281,
+      "updatedAt": 1796620525255,
       "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796368587495_1796368587495.jpg"
     },
     {
@@ -52,7 +52,7 @@
       },
       "id": 1796368229994,
       "createdAt": 1796368229994,
-      "updatedAt": 1796368232662,
+      "updatedAt": 1796620525256,
       "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796368229994_1796368229994.jpg"
     },
     {
@@ -69,7 +69,7 @@
       },
       "id": 1796365366543,
       "createdAt": 1796365366543,
-      "updatedAt": 1796365369541,
+      "updatedAt": 1796620525257,
       "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796365366543_1796365366543.jpg"
     },
     {
@@ -86,7 +86,7 @@
       },
       "id": 1796364163981,
       "createdAt": 1796364163981,
-      "updatedAt": 1796365276902,
+      "updatedAt": 1796620525258,
       "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796364163981_1796364163981.jpg"
     },
     {
@@ -103,7 +103,7 @@
       },
       "id": 1796197572258,
       "createdAt": 1796197572258,
-      "updatedAt": 1796365278191,
+      "updatedAt": 1796620525259,
       "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796197572258_1796197572258.jpg"
     }
   ]

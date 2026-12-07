@@ -1,6 +1,6 @@
 /**
  * MSK STUDIO - Configuration & Content Data
- * Updated via MSK Studio Admin Panel on 07/12/2026, 10:45:21
+ * Updated via MSK Studio Admin Panel on 07/12/2026, 10:46:00
  */
 
 const STUDIO_CONFIG = {
@@ -140,7 +140,7 @@ const PORTFOLIO_ITEMS = [
         },
         "id": 1796368587495,
         "createdAt": 1796368587495,
-        "updatedAt": 1796368591281,
+        "updatedAt": 1796620525255,
         "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796368587495_1796368587495.jpg"
     },
     {
@@ -157,7 +157,7 @@ const PORTFOLIO_ITEMS = [
         },
         "id": 1796368229994,
         "createdAt": 1796368229994,
-        "updatedAt": 1796368232662,
+        "updatedAt": 1796620525256,
         "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796368229994_1796368229994.jpg"
     },
     {
@@ -174,7 +174,7 @@ const PORTFOLIO_ITEMS = [
         },
         "id": 1796365366543,
         "createdAt": 1796365366543,
-        "updatedAt": 1796365369541,
+        "updatedAt": 1796620525257,
         "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796365366543_1796365366543.jpg"
     },
     {
@@ -191,7 +191,7 @@ const PORTFOLIO_ITEMS = [
         },
         "id": 1796364163981,
         "createdAt": 1796364163981,
-        "updatedAt": 1796365276902,
+        "updatedAt": 1796620525258,
         "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796364163981_1796364163981.jpg"
     },
     {
@@ -208,7 +208,7 @@ const PORTFOLIO_ITEMS = [
         },
         "id": 1796197572258,
         "createdAt": 1796197572258,
-        "updatedAt": 1796365278191,
+        "updatedAt": 1796620525259,
         "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796197572258_1796197572258.jpg"
     },
     {
