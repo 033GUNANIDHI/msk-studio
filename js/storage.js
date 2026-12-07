@@ -391,6 +391,9 @@ class MSKStorage {
     async setSetting(key, value) {
         try {
             localStorage.setItem("msk_setting_" + key, JSON.stringify(value));
+            if (key !== "deletedCloudIds") {
+                localStorage.setItem("msk_setting_ts_" + key, String(Date.now()));
+            }
         } catch {
             // Ignore quota errors on large logo strings in localStorage
         }
@@ -429,6 +432,20 @@ class MSKStorage {
             localStorage.removeItem(LOCAL_SEC_HASH_KEY);
         }
         await this.setSetting("securityKeyHash", hashValue || null);
+    }
+
+    async pickLatestSetting(settingKey, cloudSnap = null, cloudField = null, defaultValue = null) {
+        const localVal = await this.getSetting(settingKey, null);
+        const cloudVal = (cloudSnap && cloudField) ? cloudSnap[cloudField] : null;
+        const localTs = Number(localStorage.getItem("msk_setting_ts_" + settingKey) || "0");
+        const cloudTs = (cloudSnap && cloudSnap.updatedAt) ? Number(cloudSnap.updatedAt) : 0;
+
+        if (cloudVal !== undefined && cloudVal !== null) {
+            if (localVal === null || localVal === undefined || cloudTs >= localTs) {
+                return cloudVal;
+            }
+        }
+        return (localVal !== null && localVal !== undefined) ? localVal : defaultValue;
     }
 
     /* ======================================================================
@@ -516,7 +533,32 @@ class MSKStorage {
         return cleanCfg;
     }
 
+    async checkServerSync(force = false) {
+        if (window.location.protocol === "file:") {
+            this._serverSyncMeta = { available: false };
+            return this._serverSyncMeta;
+        }
+        if (this._serverSyncMeta && !force) return this._serverSyncMeta;
+
+        try {
+            const res = await fetch(`/api/cloud-sync?t=${Date.now()}`, { cache: "no-store" });
+            if (res.ok) {
+                const data = await res.json();
+                this._serverSyncMeta = {
+                    available: Boolean(data && data.available),
+                    repo: data.repo || "",
+                    branch: data.branch || "main"
+                };
+                return this._serverSyncMeta;
+            }
+        } catch {}
+
+        this._serverSyncMeta = { available: false };
+        return this._serverSyncMeta;
+    }
+
     isCloudSyncConnected() {
+        if (this._serverSyncMeta && this._serverSyncMeta.available) return true;
         const cfg = this.getGitHubConfig();
         return Boolean(cfg && cfg.owner && cfg.repo && cfg.token);
     }
@@ -549,9 +591,74 @@ class MSKStorage {
     }
 
     async syncAllToCloud(commitMessage = "Update studio gallery and settings via Admin Panel") {
+        const serverMeta = await this.checkServerSync();
         const cfg = this.getGitHubConfig();
-        if (!cfg || !cfg.owner || !cfg.repo || !cfg.token) {
+        const hasClientToken = Boolean(cfg && cfg.owner && cfg.repo && cfg.token);
+
+        if ((!serverMeta || !serverMeta.available) && !hasClientToken) {
             return { synced: false, reason: "not_configured" };
+        }
+
+        // Route via Vercel Server API (/api/cloud-sync) whenever GITHUB_TOKEN is in .env -> works on ALL phones!
+        if (serverMeta && serverMeta.available) {
+            const localItems = await this.getAllPortfolio();
+            const deletedIds = (await this.getSetting("deletedCloudIds", [])) || [];
+            const localLogo = await this.getSetting("customLogo", null);
+            const localConfig = await this.getSetting("customConfig", null);
+            const localOffer = await this.getSetting("offerBanner", null);
+            const localBA = await this.getSetting("beforeAfter", null);
+            const localReviews = await this.getSetting("customTestimonials", null);
+            const securityKeyHash = await this.getEffectiveSecurityHash();
+
+            const cloudSnap = (await this.loadCloudSnapshot(true)) || {};
+            const mergedItemsMap = new Map();
+            (cloudSnap.portfolioItems || []).forEach(it => {
+                if (!deletedIds.includes(Number(it.id))) mergedItemsMap.set(Number(it.id), { ...it });
+            });
+            localItems.forEach(it => {
+                if (!deletedIds.includes(Number(it.id))) mergedItemsMap.set(Number(it.id), { ...it });
+            });
+            const previewItems = Array.from(mergedItemsMap.values()).sort((a, b) => (b.id || 0) - (a.id || 0));
+            const mergedConfig = { ...(cloudSnap.customConfig || {}), ...(localConfig || {}) };
+            const dataJsContent = await this.generateDataJsContent(mergedConfig, previewItems);
+
+            const apiRes = await fetch("/api/cloud-sync", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "same-origin",
+                body: JSON.stringify({
+                    commitMessage,
+                    portfolioItems: localItems,
+                    deletedIds,
+                    customLogo: localLogo,
+                    customConfig: localConfig,
+                    offerBanner: localOffer,
+                    beforeAfter: localBA,
+                    testimonials: Array.isArray(localReviews) ? localReviews : undefined,
+                    securityKeyHash,
+                    dataJsContent
+                })
+            });
+
+            const apiData = await apiRes.json().catch(() => ({}));
+            if (!apiRes.ok || !apiData.synced) {
+                throw new Error(apiData.error || `Server Cloud Sync failed (${apiRes.status})`);
+            }
+
+            if (apiData.snapshot) {
+                this._cloudCache = apiData.snapshot;
+                // Update local IndexedDB URLs so assets aren't stored twice as huge base64
+                for (const it of (apiData.snapshot.portfolioItems || [])) {
+                    const existing = await this.getPortfolioItem(it.id);
+                    if (existing) await this.updatePortfolioItem(it);
+                }
+                if (apiData.snapshot.offerBanner) await this.setSetting("offerBanner", apiData.snapshot.offerBanner);
+                if (apiData.snapshot.beforeAfter) await this.setSetting("beforeAfter", apiData.snapshot.beforeAfter);
+                if (Array.isArray(apiData.snapshot.testimonials)) await this.setSetting("customTestimonials", apiData.snapshot.testimonials);
+                if (apiData.snapshot.customLogo) await this.setSetting("customLogo", apiData.snapshot.customLogo);
+            }
+            await this.setSetting("deletedCloudIds", []);
+            return { synced: true, commitSha: apiData.commitSha, mode: "server" };
         }
 
         const headers = {

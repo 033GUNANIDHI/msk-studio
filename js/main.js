@@ -42,14 +42,13 @@ async function initStudioConfigLinks() {
             console.warn("Cloud snapshot skipped:", e);
         }
 
-        const localConfig = (await window.MSK_STORAGE.getSetting("customConfig", {})) || {};
+        const latestConfig = (await window.MSK_STORAGE.pickLatestSetting("customConfig", cloudSnap, "customConfig", {})) || {};
         customConfig = {
             ...((cloudSnap && cloudSnap.customConfig) || {}),
-            ...localConfig
+            ...latestConfig
         };
 
-        const localLogo = await window.MSK_STORAGE.getSetting("customLogo", null);
-        customLogo = localLogo || (cloudSnap && cloudSnap.customLogo) || null;
+        customLogo = await window.MSK_STORAGE.pickLatestSetting("customLogo", cloudSnap, "customLogo", null);
         if (customLogo) {
             const logoImgs = document.querySelectorAll("#siteHeaderLogo, #siteFooterLogo");
             logoImgs.forEach(img => { img.src = customLogo; });
@@ -780,12 +779,8 @@ async function initTestimonials(cloudSnap = null) {
     let customReviews = [];
     if (window.MSK_STORAGE) {
         try {
-            const localRev = await window.MSK_STORAGE.getSetting("customTestimonials", null);
-            if (Array.isArray(localRev) && localRev.length > 0) {
-                customReviews = localRev;
-            } else if (cloudSnap && Array.isArray(cloudSnap.testimonials) && cloudSnap.testimonials.length > 0) {
-                customReviews = cloudSnap.testimonials;
-            }
+            const latestRev = await window.MSK_STORAGE.pickLatestSetting("customTestimonials", cloudSnap, "testimonials", []);
+            if (Array.isArray(latestRev)) customReviews = latestRev;
         } catch {}
     }
 
@@ -1035,8 +1030,7 @@ async function initPromoOfferBanner(cloudSnap = null) {
     let offer = null;
     if (window.MSK_STORAGE) {
         try {
-            const localOffer = await window.MSK_STORAGE.getSetting("offerBanner", null);
-            offer = localOffer || (cloudSnap && cloudSnap.offerBanner) || null;
+            offer = await window.MSK_STORAGE.pickLatestSetting("offerBanner", cloudSnap, "offerBanner", null);
         } catch {}
     }
 
@@ -1169,8 +1163,7 @@ async function applyDynamicBeforeAfter(cloudSnap = null) {
     let ba = null;
     if (window.MSK_STORAGE) {
         try {
-            const localBA = await window.MSK_STORAGE.getSetting("beforeAfter", null);
-            ba = localBA || (cloudSnap && cloudSnap.beforeAfter) || null;
+            ba = await window.MSK_STORAGE.pickLatestSetting("beforeAfter", cloudSnap, "beforeAfter", null);
         } catch {}
     }
     if (!ba) return;

@@ -855,11 +855,11 @@
                 </div>
 
                 <div style="background: var(--color-xanthous-subtle, #FFF9EE); border: 1px solid rgba(119, 0, 20, 0.12); border-radius: var(--radius-md); padding: 1rem 1.2rem; margin-bottom: 1.4rem; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
-                    <strong>1-Minute Setup Guide:</strong><br>
-                    1. Push your <code>msk-studio</code> project to GitHub and connect it to <strong>Vercel / Render / Netlify</strong>.<br>
-                    2. On GitHub, open <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</strong>.<br>
-                    3. Select only your <code>msk-studio</code> repository, set <strong>Repository permissions → Contents: Read &amp; write</strong>, and paste the token below.<br>
-                    <em>(Token stays strictly private inside your Admin browser — customers never see it!)</em>
+                    <strong>⭐ Best Setup for ALL Phones &amp; PCs (Vercel .env):</strong><br>
+                    In <strong>Vercel Dashboard → Settings → Environment Variables</strong>, add <code>GITHUB_TOKEN</code> (your Classic <code>ghp_...</code> token with <code>repo</code> scope) and redeploy — then <strong>every phone/device you sign into works automatically</strong> without entering tokens again!<br>
+                    <hr style="border: none; border-top: 1px dashed rgba(119,0,20,0.18); margin: 0.7rem 0;">
+                    <strong>OR Per-Browser Token Setup:</strong><br>
+                    Paste your repo (<code>033GUNANIDHI/msk-studio</code>), branch (<code>main</code>), and GitHub Classic Token (<code>ghp_...</code>) below to sync from this browser.
                 </div>
 
                 <form id="cloudSyncForm">
@@ -1036,6 +1036,7 @@
 
         document.addEventListener("DOMContentLoaded", async () => {
             await initSecurityGate();
+            await window.MSK_STORAGE.checkServerSync();
             initDropzone();
             initSettingsForm();
             initLogoUpload();
@@ -1332,20 +1333,29 @@
             const desc = document.getElementById("cloudStatusDesc");
             const btn = document.getElementById("btnCloudAction");
 
+            const srv = window.MSK_STORAGE._serverSyncMeta;
             const cfg = window.MSK_STORAGE.getGitHubConfig();
-            if (cfg && cfg.owner && cfg.repo && cfg.token) {
+
+            if (srv && srv.available) {
+                bar.classList.remove("local-only");
+                bar.classList.add("connected");
+                icon.textContent = "🟢";
+                title.textContent = `Server Cloud Sync Active (${srv.repo || "Vercel .env"})`;
+                desc.textContent = "Automatic across ALL phones & PCs! Every upload/offer publishes live for all customers.";
+                btn.innerHTML = "<span>Sync Now ☁️</span>";
+            } else if (cfg && cfg.owner && cfg.repo && cfg.token) {
                 bar.classList.remove("local-only");
                 bar.classList.add("connected");
                 icon.textContent = "🟢";
                 title.textContent = `Cloud Sync Active (${cfg.owner}/${cfg.repo})`;
-                desc.textContent = "All uploads, edits, and logo changes automatically publish to live customer devices!";
+                desc.textContent = "This browser syncs to live site! Add GITHUB_TOKEN in Vercel .env to sync from ANY mobile automatically.";
                 btn.innerHTML = "<span>Sync Now ☁️</span>";
             } else {
                 bar.classList.remove("connected");
                 bar.classList.add("local-only");
                 icon.textContent = "🟡";
-                title.textContent = "Local Preview Only (Same Device)";
-                desc.textContent = "Connect GitHub Cloud Sync once so customers on any device see your uploads live!";
+                title.textContent = "Local Preview Only (Same Device Only)";
+                desc.textContent = "Add GITHUB_TOKEN in Vercel .env (or setup below) so uploads from ANY mobile show to all customers!";
                 btn.innerHTML = "<span>Setup Cloud Sync ☁️</span>";
             }
         }
@@ -1927,8 +1937,7 @@
             const offerImgPrev = document.getElementById("offerImagePreview");
             const btnRemoveOfferImg = document.getElementById("btnRemoveOfferImage");
 
-            const localOffer = await window.MSK_STORAGE.getSetting("offerBanner", null);
-            const activeOffer = localOffer || (cloudSnap && cloudSnap.offerBanner) || {};
+            const activeOffer = (await window.MSK_STORAGE.pickLatestSetting("offerBanner", cloudSnap, "offerBanner", {})) || {};
             let offerImageData = activeOffer.image || "";
             let offerCloudUrl = activeOffer.cloudUrl || "";
 
@@ -1958,6 +1967,9 @@
                         offerImgPrev.src = offerImageData;
                         offerImgPrev.style.display = "block";
                         if (btnRemoveOfferImg) btnRemoveOfferImg.style.display = "inline-flex";
+                        // Auto-enable banner & popup when owner picks an offer poster image
+                        document.getElementById("offerEnabledCheck").checked = true;
+                        document.getElementById("offerShowPopupCheck").checked = true;
                     });
                 }
 
@@ -2015,8 +2027,7 @@
             let baBeforeData = null;
             let baAfterData = null;
 
-            const localBA = await window.MSK_STORAGE.getSetting("beforeAfter", null);
-            const activeBA = localBA || (cloudSnap && cloudSnap.beforeAfter) || null;
+            const activeBA = await window.MSK_STORAGE.pickLatestSetting("beforeAfter", cloudSnap, "beforeAfter", null);
             if (activeBA) {
                 if (activeBA.beforeImage && baBeforePrev) {
                     if (activeBA.beforeCloudUrl) baBeforePrev.onerror = () => { baBeforePrev.src = activeBA.beforeCloudUrl; };
@@ -2136,10 +2147,8 @@
         }
 
         async function getEditableReviews(cloudSnap = null) {
-            const localRev = await window.MSK_STORAGE.getSetting("customTestimonials", null);
-            if (Array.isArray(localRev)) return localRev;
-            if (cloudSnap && Array.isArray(cloudSnap.testimonials)) return [...cloudSnap.testimonials];
-            return [];
+            const latest = await window.MSK_STORAGE.pickLatestSetting("customTestimonials", cloudSnap, "testimonials", []);
+            return Array.isArray(latest) ? [...latest] : [];
         }
 
         async function renderAdminReviewsList(cloudSnap = null) {
