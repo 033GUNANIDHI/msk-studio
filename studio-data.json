@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796620324907,
+  "updatedAt": 1796620551247,
   "securityKeyHash": "aa8f3de13b47464515cd066498f4ca63f706ea1f5a8953e5b08c33a1eb88e351",
   "cloudPublic": {
     "owner": "033GUNANIDHI",
@@ -11,10 +11,12 @@
   "customConfig": {},
   "offerBanner": {
     "enabled": false,
+    "showPopup": true,
     "badgeText": "LIMITED OFFER",
     "headline": "Special Festive Discount on Custom LED Acrylic & Spotify Frames!",
     "ctaText": "Try Live Mockup →",
-    "endDate": ""
+    "endDate": "2026-12-08T10:00",
+    "image": ""
   },
   "beforeAfter": null,
   "testimonials": [],
