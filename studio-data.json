@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796368596785,
+  "updatedAt": 1796620324907,
   "securityKeyHash": "aa8f3de13b47464515cd066498f4ca63f706ea1f5a8953e5b08c33a1eb88e351",
   "cloudPublic": {
     "owner": "033GUNANIDHI",
@@ -33,7 +33,7 @@
       },
       "id": 1796368587495,
       "createdAt": 1796368587495,
-      "updatedAt": 1796368587495,
+      "updatedAt": 1796368591281,
       "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796368587495_1796368587495.jpg"
     },
     {
