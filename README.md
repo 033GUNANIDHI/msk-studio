@@ -80,13 +80,20 @@ Neenga code edit பண்ணாமலே unga browser-la irundhu direct-ah phot
 
 ---
 
-## 🌐 How to Host Online with Custom Domain (`www.mskstudio.com`)
+## 🌐 How to Deploy on Vercel with Instant Multi-Device Supabase Sync
 
-1. **Netlify Drop (100% Free)**:
-   - Go to [app.netlify.com/drop](https://app.netlify.com/drop)
-   - Drag & drop the `msk-studio` folder.
-   - Get your free instant URL.
-2. **Connect Custom Domain**:
-   - Go to Site Configuration -> Domain Management -> Add `www.mskstudio.com`.
-   - Point your DNS records from GoDaddy/Hostinger (CNAME `www` to your Netlify link, A record `@` to `75.2.60.5`).
-   - Free SSL (HTTPS) will activate automatically!
+1. **Create a Free Supabase Project**:
+   - Sign in at [supabase.com](https://supabase.com) and create a new project.
+   - Open **SQL Editor → New Query**, paste the contents of `supabase-setup.sql`, and click **Run**.
+   - Go to **Project Settings → API** and copy your **Project URL** (`SUPABASE_URL`) and **`service_role` secret key** (`SUPABASE_SERVICE_ROLE_KEY`).
+2. **Deploy to Vercel**:
+   - Push this folder to GitHub and import it in [vercel.com](https://vercel.com).
+   - In **Vercel Dashboard → Project Settings → Environment Variables**, add:
+     - `SUPABASE_URL`
+     - `SUPABASE_SERVICE_ROLE_KEY`
+     - `ADMIN_ID` (your Admin username)
+     - `ADMIN_PASSWORD` (your strong Admin password)
+     - `ADMIN_SESSION_SECRET` (any long random string)
+   - Click **Redeploy**.
+3. **Instant Multi-Device Admin**:
+   - Open `https://your-site.vercel.app/admin.html` on any phone or PC, log in with `ADMIN_ID` & `ADMIN_PASSWORD`, and every upload/edit/delete/offer/review goes live for all customers in under 1 second (no GitHub token required!).

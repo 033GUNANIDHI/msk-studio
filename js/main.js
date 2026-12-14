@@ -5,13 +5,23 @@
 let ACTIVE_STUDIO_CONFIG = typeof STUDIO_CONFIG !== "undefined" ? { ...STUDIO_CONFIG } : {};
 let CLOUD_SNAPSHOT_REF = null;
 
+function escapeHtml(str) {
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
     initHeader();
     initParticleCanvas();
+    initWinterFestiveEffects();
     initTypewriter();
     initServices();
     await initStudioConfigLinks();
-    initPromoOfferBanner(CLOUD_SNAPSHOT_REF);
+    await initPromoOfferBanner(CLOUD_SNAPSHOT_REF);
     await applyDynamicBeforeAfter(CLOUD_SNAPSHOT_REF);
     initBeforeAfterSlider();
     initFrameMockupStudio();
@@ -393,20 +403,31 @@ async function initPortfolio() {
     const paginationContainer = document.getElementById("portfolioPagination");
     if (!grid) return;
 
-    // Load custom uploads from Cloud Snapshot + local storage
+    // Load custom uploads from Supabase Cloud Snapshot (authoritative) or local IndexedDB fallback
+    let cloudSnap = CLOUD_SNAPSHOT_REF;
     let cloudItems = [];
     let localItems = [];
     let deletedIds = new Set();
+    let isSupabaseBackend = false;
 
     if (window.MSK_STORAGE) {
         try {
-            const cloudSnap = await window.MSK_STORAGE.loadCloudSnapshot();
-            if (cloudSnap && Array.isArray(cloudSnap.portfolioItems)) {
-                cloudItems = cloudSnap.portfolioItems;
+            if (!cloudSnap) {
+                cloudSnap = await window.MSK_STORAGE.loadCloudSnapshot();
+                CLOUD_SNAPSHOT_REF = cloudSnap;
             }
-            localItems = await window.MSK_STORAGE.getAllPortfolio();
-            const delList = (await window.MSK_STORAGE.getSetting("deletedCloudIds", [])) || [];
-            deletedIds = new Set(delList.map(Number));
+            if (cloudSnap && cloudSnap.backend === "supabase") {
+                isSupabaseBackend = true;
+                cloudItems = Array.isArray(cloudSnap.portfolioItems) ? cloudSnap.portfolioItems : [];
+                deletedIds = new Set((cloudSnap.deletedIds || []).map(Number));
+            } else {
+                if (cloudSnap && Array.isArray(cloudSnap.portfolioItems)) {
+                    cloudItems = cloudSnap.portfolioItems;
+                }
+                localItems = await window.MSK_STORAGE.getAllPortfolio();
+                const delList = (await window.MSK_STORAGE.getSetting("deletedCloudIds", [])) || [];
+                deletedIds = new Set(delList.map(Number));
+            }
         } catch (e) {
             console.warn("Storage load:", e);
         }
@@ -414,13 +435,15 @@ async function initPortfolio() {
 
     const defaultItems = typeof PORTFOLIO_ITEMS !== "undefined" ? PORTFOLIO_ITEMS : [];
 
-    // Deduplicate: Local edits > Cloud items > Built-in presets
+    // Deduplicate: When Supabase is active, Cloud is single source of truth; otherwise Local > Cloud > Presets
     const mergedMap = new Map();
-    localItems.forEach(item => {
-        if (!deletedIds.has(Number(item.id))) {
-            mergedMap.set(String(item.id), { ...item, isCustom: true });
-        }
-    });
+    if (!isSupabaseBackend) {
+        localItems.forEach(item => {
+            if (!deletedIds.has(Number(item.id))) {
+                mergedMap.set(String(item.id), { ...item, isCustom: true });
+            }
+        });
+    }
     cloudItems.forEach(item => {
         const key = String(item.id);
         if (!deletedIds.has(Number(item.id)) && !mergedMap.has(key)) {
@@ -429,7 +452,7 @@ async function initPortfolio() {
     });
     defaultItems.forEach(item => {
         const key = String(item.id);
-        if (!mergedMap.has(key)) {
+        if (!deletedIds.has(Number(item.id)) && !mergedMap.has(key)) {
             mergedMap.set(key, { ...item, isCustom: false });
         }
     });
@@ -464,16 +487,20 @@ async function initPortfolio() {
         grid.innerHTML = pageItems.map(item => {
             const isVideo = Boolean(item.videoUrl || item.mediaType === "video");
             const thumbSrc = item.image || (isVideo && window.MSK_STORAGE ? (window.MSK_STORAGE.parseVideoUrl(item.videoUrl)?.thumbUrl || "assets/images/logo.jpg") : "assets/images/logo.jpg");
+            const safeTitle = escapeHtml(item.title);
+            const safeSub = escapeHtml(item.subtitle || "");
+            const safeTag = escapeHtml(item.tag || "MSK Art");
+            const safeBadge = escapeHtml(isVideo ? "▶ VIDEO" : (item.badge || "Featured"));
             return `
-            <div class="portfolio-item ${item.ratio ? 'ratio-' + item.ratio : 'ratio-auto'}" onclick="openLightbox('${item.id}')">
+            <div class="portfolio-item ${item.ratio ? 'ratio-' + item.ratio : 'ratio-auto'}" onclick="openLightbox('${escapeHtml(item.id)}')">
                 <div class="portfolio-img-wrap ${item.ratio ? 'ratio-' + item.ratio : 'ratio-auto'}">
-                    <img src="${thumbSrc}" ${item.cloudUrl ? `onerror="if(this.src !== '${item.cloudUrl}') this.src='${item.cloudUrl}';"` : ''} alt="${item.title}" loading="lazy">
-                    <span class="portfolio-tag-pill">${item.tag || 'MSK Art'}</span>
-                    <span class="portfolio-badge-pill">${isVideo ? '▶ VIDEO' : (item.badge || 'Featured')}</span>
+                    <img src="${escapeHtml(thumbSrc)}" ${item.cloudUrl ? `onerror="if(this.src !== '${escapeHtml(item.cloudUrl)}') this.src='${escapeHtml(item.cloudUrl)}';"` : ''} alt="${safeTitle}" loading="lazy">
+                    <span class="portfolio-tag-pill">${safeTag}</span>
+                    <span class="portfolio-badge-pill">${safeBadge}</span>
                     ${isVideo ? `<div class="portfolio-play-center" aria-hidden="true"><span>▶</span></div>` : ''}
                     <div class="portfolio-overlay">
-                        <h4 class="portfolio-title">${item.title}</h4>
-                        <p class="portfolio-subtitle">${item.subtitle || ''}</p>
+                        <h4 class="portfolio-title">${safeTitle}</h4>
+                        <p class="portfolio-subtitle">${safeSub}</p>
                         <div class="portfolio-actions">
                             <span class="btn btn-secondary btn-sm" style="font-size: 0.8rem; padding: 0.45rem 1rem;">${isVideo ? 'Play Video ▶' : 'Full View 🔍'}</span>
                         </div>
@@ -481,8 +508,8 @@ async function initPortfolio() {
                 </div>
                 <div class="portfolio-card-meta">
                     <div class="portfolio-card-meta-text">
-                        <h4 class="portfolio-card-meta-title">${item.title}</h4>
-                        <p class="portfolio-card-meta-sub">${item.subtitle || item.tag || 'MSK Studio Creation'}</p>
+                        <h4 class="portfolio-card-meta-title">${safeTitle}</h4>
+                        <p class="portfolio-card-meta-sub">${escapeHtml(item.subtitle || item.tag || "MSK Studio Creation")}</p>
                     </div>
                     <span class="portfolio-card-zoom-pill" aria-hidden="true">${isVideo ? '▶' : '🔍'}</span>
                 </div>
@@ -561,14 +588,22 @@ function initHeroSlideshow() {
             id: "hero-default",
             image: "assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg",
             title: "MSK Royal Digital Art Portrait",
-            tag: "Digital Art"
+            tag: "Digital Art",
+            badge: "Featured"
         }];
 
-    track.innerHTML = slidesData.map((item, idx) => `
-        <div class="hero-slide ${idx === 0 ? "active" : ""}" data-id="${item.id}" onclick="openLightbox('${item.id}')">
-            <img src="${item.image}" ${item.cloudUrl ? `onerror="if(this.src !== '${item.cloudUrl}') this.src='${item.cloudUrl}';"` : ""} alt="${item.title || "MSK Studio Artwork"}">
+    track.innerHTML = slidesData.map((item, idx) => {
+        const isVideo = Boolean(item.videoUrl || item.mediaType === "video");
+        const thumbSrc = item.image || (isVideo && window.MSK_STORAGE ? (window.MSK_STORAGE.parseVideoUrl(item.videoUrl)?.thumbUrl || "assets/images/logo.jpg") : "assets/images/logo.jpg");
+        const safeId = escapeHtml(item.id);
+        const safeTitle = escapeHtml(item.title || "MSK Studio Artwork");
+        const safeCloud = escapeHtml(item.cloudUrl || "");
+        return `
+        <div class="hero-slide ${idx === 0 ? "active" : ""}" data-id="${safeId}" onclick="openLightbox('${safeId}')">
+            <img src="${escapeHtml(thumbSrc)}" ${safeCloud ? `onerror="if(this.src !== '${safeCloud}') this.src='${safeCloud}';"` : ""} alt="${safeTitle}">
         </div>
-    `).join("");
+        `;
+    }).join("");
 
     const slideEls = track.querySelectorAll(".hero-slide");
     let currentIndex = 0;
@@ -789,16 +824,18 @@ async function initTestimonials(cloudSnap = null) {
 
     container.innerHTML = merged.map(t => {
         const stars = "★".repeat(Math.min(5, Math.max(1, Number(t.rating) || 5)));
-        const avatarSrc = t.avatar || "assets/images/logo.jpg";
+        const avatarSrc = escapeHtml(t.avatar || "assets/images/logo.jpg");
+        const safeCloud = escapeHtml(t.cloudUrl || "");
+        const safeName = escapeHtml(t.name);
         return `
         <div class="testimonial-card">
             <div class="rating-stars">${stars}</div>
-            <p class="testimonial-quote">"${t.text}"</p>
+            <p class="testimonial-quote">"${escapeHtml(t.text)}"</p>
             <div class="testimonial-author">
-                <img src="${avatarSrc}" ${t.cloudUrl ? `onerror="if(this.src !== '${t.cloudUrl}') this.src='${t.cloudUrl}';"` : ''} alt="${t.name}" class="author-avatar" loading="lazy">
+                <img src="${avatarSrc}" ${safeCloud ? `onerror="if(this.src !== '${safeCloud}') this.src='${safeCloud}';"` : ''} alt="${safeName}" class="author-avatar" loading="lazy">
                 <div class="author-info">
-                    <h4>${t.name}</h4>
-                    <p>${t.role || 'Verified Customer'}</p>
+                    <h4>${safeName}</h4>
+                    <p>${escapeHtml(t.role || 'Verified Customer')}</p>
                 </div>
             </div>
         </div>
@@ -884,18 +921,27 @@ window.openLightbox = function(itemId) {
     const extVideoBtn = document.getElementById("lightboxExternalVideoBtn");
     
     const item = CURRENT_ALL_PORTFOLIO.find(p => String(p.id) === String(itemId)) || 
-                 (typeof PORTFOLIO_ITEMS !== "undefined" ? PORTFOLIO_ITEMS.find(p => String(p.id) === String(itemId)) : null);
+                 (typeof PORTFOLIO_ITEMS !== "undefined" ? PORTFOLIO_ITEMS.find(p => String(p.id) === String(itemId)) : null) ||
+                 (String(itemId) === "hero-default" ? {
+                     id: "hero-default",
+                     image: "assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg",
+                     title: "MSK Royal Digital Art Portrait",
+                     tag: "Digital Art",
+                     badge: "Featured",
+                     category: "digital-art"
+                 } : null);
 
     if (modal && item) {
         if (mediaSlot) {
             const parsedVideo = item.videoUrl && window.MSK_STORAGE ? window.MSK_STORAGE.parseVideoUrl(item.videoUrl) : null;
             if (parsedVideo && parsedVideo.provider === "youtube") {
-                mediaSlot.innerHTML = `<div class="lightbox-video-frame ${parsedVideo.isVertical ? 'vertical' : ''}"><iframe src="${parsedVideo.embedUrl}" title="${item.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+                mediaSlot.innerHTML = `<div class="lightbox-video-frame ${parsedVideo.isVertical ? 'vertical' : ''}"><iframe src="${escapeHtml(parsedVideo.embedUrl)}" title="${escapeHtml(item.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
             } else if (parsedVideo && parsedVideo.provider === "mp4") {
-                mediaSlot.innerHTML = `<video class="lightbox-video-player" src="${parsedVideo.embedUrl}" controls autoplay playsinline></video>`;
+                mediaSlot.innerHTML = `<video class="lightbox-video-player" src="${escapeHtml(parsedVideo.embedUrl)}" controls autoplay playsinline></video>`;
             } else {
-                const imgSrc = item.image || (parsedVideo && parsedVideo.thumbUrl) || "assets/images/logo.jpg";
-                mediaSlot.innerHTML = `<img src="${imgSrc}" ${item.cloudUrl ? `onerror="if(this.src !== '${item.cloudUrl}') this.src='${item.cloudUrl}';"` : ''} alt="${item.title}" class="lightbox-image" id="lightboxImg">`;
+                const imgSrc = escapeHtml(item.image || (parsedVideo && parsedVideo.thumbUrl) || "assets/images/logo.jpg");
+                const safeCloud = escapeHtml(item.cloudUrl || "");
+                mediaSlot.innerHTML = `<img src="${imgSrc}" ${safeCloud ? `onerror="if(this.src !== '${safeCloud}') this.src='${safeCloud}';"` : ''} alt="${escapeHtml(item.title)}" class="lightbox-image" id="lightboxImg">`;
             }
 
             if (extVideoBtn) {
@@ -1134,11 +1180,13 @@ async function initPromoOfferBanner(cloudSnap = null) {
         if (!Number.isNaN(targetMs) && targetMs > Date.now()) {
             countdownEl.style.display = "inline-flex";
             if (modalCountdown) modalCountdown.style.display = "block";
+            let countdownTimer = null;
             const tick = () => {
                 const diff = targetMs - Date.now();
                 if (diff <= 0) {
                     countdownEl.style.display = "none";
                     if (modalCountdown) modalCountdown.style.display = "none";
+                    if (countdownTimer) clearInterval(countdownTimer);
                     return;
                 }
                 const d = Math.floor(diff / 86400000);
@@ -1151,7 +1199,7 @@ async function initPromoOfferBanner(cloudSnap = null) {
                 if (modalCountdown) modalCountdown.textContent = `⏳ Offer Ends In: ${formatted}`;
             };
             tick();
-            setInterval(tick, 1000);
+            countdownTimer = setInterval(tick, 1000);
         }
     }
 }
@@ -1436,4 +1484,153 @@ function initPwaAndUxPolish() {
             window.scrollTo({ top: 0, behavior: "smooth" });
         });
     }
+}
+
+/* ==========================================================================
+   18. Winter Snowfall & Christmas Festive Lights (Theme-Matched)
+   ========================================================================== */
+function initWinterFestiveEffects() {
+    const lightsStrip = document.getElementById("festiveLightsStrip");
+    const canvas = document.getElementById("snowCanvas");
+    const toggleBtn = document.getElementById("snowToggleBtn");
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (lightsStrip) {
+        const colors = ["gold", "burgundy", "emerald", "pearl"];
+        const bulbCount = window.innerWidth < 768 ? 16 : 30;
+        lightsStrip.innerHTML = Array.from({ length: bulbCount }, (_, i) => {
+            const cls = colors[i % colors.length];
+            return `<span class="festive-bulb ${cls}"></span>`;
+        }).join("");
+    }
+
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let snowEnabled = !reducedMotion;
+    try {
+        const saved = localStorage.getItem("msk_snow_enabled");
+        if (saved === "0") snowEnabled = false;
+        if (saved === "1" && !reducedMotion) snowEnabled = true;
+    } catch {}
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    let rafId = null;
+
+    window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+    });
+
+    const flakeCount = width > 768 ? 42 : 22;
+    const flakes = Array.from({ length: flakeCount }, (_, idx) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.6 + 1.4,
+        speedY: Math.random() * 0.85 + 0.45,
+        swayAmp: Math.random() * 0.45 + 0.15,
+        swayPhase: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.02,
+        alpha: Math.random() * 0.45 + 0.4,
+        isGoldStar: idx % 6 === 0
+    }));
+
+    function drawCrystalFlake(f) {
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.rot);
+        ctx.globalAlpha = f.alpha;
+
+        if (f.isGoldStar) {
+            // Warm Xanthous Gold Christmas sparkle
+            const s = f.r * 1.45;
+            ctx.fillStyle = "#F8B739";
+            ctx.shadowColor = "rgba(248, 183, 57, 0.7)";
+            ctx.shadowBlur = 6;
+            ctx.beginPath();
+            ctx.moveTo(0, -s);
+            ctx.quadraticCurveTo(0, 0, s, 0);
+            ctx.quadraticCurveTo(0, 0, 0, s);
+            ctx.quadraticCurveTo(0, 0, -s, 0);
+            ctx.quadraticCurveTo(0, 0, 0, -s);
+            ctx.fill();
+        } else {
+            // Frosted winter snow crystal visible on both light alabaster & dark burgundy
+            ctx.beginPath();
+            ctx.arc(0, 0, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = "#FFFFFF";
+            ctx.shadowColor = "rgba(96, 165, 250, 0.65)";
+            ctx.shadowBlur = 5;
+            ctx.fill();
+            ctx.lineWidth = 0.7;
+            ctx.strokeStyle = "rgba(147, 197, 253, 0.75)";
+            ctx.stroke();
+        }
+        ctx.restore();
+    }
+
+    function tickSnow() {
+        if (!snowEnabled || document.hidden) {
+            rafId = null;
+            return;
+        }
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            f.swayPhase += 0.015;
+            f.y += f.speedY;
+            f.x += Math.sin(f.swayPhase) * f.swayAmp;
+            f.rot += f.rotSpeed;
+
+            if (f.y > height + 10) {
+                f.y = -10;
+                f.x = Math.random() * width;
+            }
+            if (f.x > width + 10) f.x = -10;
+            if (f.x < -10) f.x = width + 10;
+
+            drawCrystalFlake(f);
+        }
+
+        rafId = requestAnimationFrame(tickSnow);
+    }
+
+    function syncSnowState() {
+        if (toggleBtn) {
+            toggleBtn.classList.toggle("off", !snowEnabled);
+            toggleBtn.title = snowEnabled ? "Pause Winter Snow" : "Enable Winter Snow";
+        }
+        if (lightsStrip) {
+            lightsStrip.style.display = snowEnabled ? "flex" : "none";
+        }
+        if (snowEnabled) {
+            if (!rafId) rafId = requestAnimationFrame(tickSnow);
+        } else {
+            if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+            ctx.clearRect(0, 0, width, height);
+        }
+    }
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+            snowEnabled = !snowEnabled;
+            try { localStorage.setItem("msk_snow_enabled", snowEnabled ? "1" : "0"); } catch {}
+            syncSnowState();
+        });
+    }
+
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && snowEnabled && !rafId) {
+            rafId = requestAnimationFrame(tickSnow);
+        }
+    });
+
+    syncSnowState();
 }

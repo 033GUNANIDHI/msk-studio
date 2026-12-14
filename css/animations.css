@@ -86,3 +86,33 @@
 .animate-xanthous {
     animation: xanthousPulse 3s ease-in-out infinite;
 }
+
+/* ==========================================================================
+   Winter & Christmas Festive Animations (Xanthous Gold + Burgundy Theme)
+   ========================================================================== */
+@keyframes festiveTwinkle {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.88);
+        filter: brightness(0.9);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.18);
+        filter: brightness(1.3);
+    }
+}
+
+@keyframes santaHatBob {
+    0%, 100% { transform: rotate(-10deg) translateY(0); }
+    50% { transform: rotate(-4deg) translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .festive-bulb,
+    .animate-float,
+    .animate-pulse-glow,
+    .animate-xanthous {
+        animation: none !important;
+    }
+}

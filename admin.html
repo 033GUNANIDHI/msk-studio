@@ -845,53 +845,30 @@
              ========================================== -->
         <section id="tab-settings" class="admin-tab-content" style="display: none;">
             
-            <!-- 1. Cross-Device Cloud Sync (So all customers see uploads!) -->
+            <!-- 1. Cross-Device Supabase Cloud Sync (Instant Live Visibility) -->
             <div class="admin-panel-card" id="cloudSyncCard" style="border-color: var(--color-xanthous);">
                 <div class="admin-title-row">
                     <div>
-                        <h2 style="font-size: 1.45rem; margin-bottom: 0.2rem; color: var(--color-burgundy);">☁️ Cross-Device Cloud Sync (Live Client Visibility)</h2>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Connect your GitHub repo once so anything you upload or edit from <strong>your phone or PC</strong> automatically goes live for <strong>every customer on all devices</strong>!</p>
+                        <h2 style="font-size: 1.45rem; margin-bottom: 0.2rem; color: var(--color-burgundy);">⚡ Instant Supabase Cloud Sync (All Devices)</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Uploads, edits, offers, reviews &amp; logo sync in <strong>&lt; 1 second</strong> across every phone &amp; PC — no GitHub token or rebuild wait needed!</p>
                     </div>
+                    <span id="supabaseStatusPill" class="admin-badge" style="background: #FFF9EE; color: var(--color-burgundy); border: 1px solid var(--color-xanthous);">Checking...</span>
                 </div>
 
-                <div style="background: var(--color-xanthous-subtle, #FFF9EE); border: 1px solid rgba(119, 0, 20, 0.12); border-radius: var(--radius-md); padding: 1rem 1.2rem; margin-bottom: 1.4rem; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
-                    <strong>⭐ Best Setup for ALL Phones &amp; PCs (Vercel .env):</strong><br>
-                    In <strong>Vercel Dashboard → Settings → Environment Variables</strong>, add <code>GITHUB_TOKEN</code> (your Classic <code>ghp_...</code> token with <code>repo</code> scope) and redeploy — then <strong>every phone/device you sign into works automatically</strong> without entering tokens again!<br>
-                    <hr style="border: none; border-top: 1px dashed rgba(119,0,20,0.18); margin: 0.7rem 0;">
-                    <strong>OR Per-Browser Token Setup:</strong><br>
-                    Paste your repo (<code>033GUNANIDHI/msk-studio</code>), branch (<code>main</code>), and GitHub Classic Token (<code>ghp_...</code>) below to sync from this browser.
+                <div id="supabaseSetupGuide" style="background: var(--color-xanthous-subtle, #FFF9EE); border: 1px solid rgba(119, 0, 20, 0.12); border-radius: var(--radius-md); padding: 1.05rem 1.25rem; margin-bottom: 1.35rem; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65;">
+                    <strong>🚀 One-Time Vercel + Supabase Setup:</strong><br>
+                    1. In <strong>Supabase Dashboard → SQL Editor</strong>, paste &amp; run <code>supabase-setup.sql</code>.<br>
+                    2. In <strong>Vercel Dashboard → Project Settings → Environment Variables</strong>, add:<br>
+                    <code>SUPABASE_URL</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>, <code>ADMIN_ID</code>, <code>ADMIN_PASSWORD</code>, and <code>ADMIN_SESSION_SECRET</code>.<br>
+                    3. Redeploy Vercel once — then every phone/PC you log into works automatically!
                 </div>
 
-                <form id="cloudSyncForm">
-                    <div class="settings-form-row">
-                        <div>
-                            <label class="field-label" for="ghRepoSlug">GitHub Repository (username/repo) *</label>
-                            <input type="text" id="ghRepoSlug" class="form-input" placeholder="e.g. 033GUNANIDHI/msk-studio" required>
-                        </div>
-                        <div>
-                            <label class="field-label" for="ghBranch">Branch Name</label>
-                            <input type="text" id="ghBranch" class="form-input" value="main" placeholder="main" required>
-                        </div>
-                    </div>
-
-                    <div style="margin-bottom: 1.35rem;">
-                        <label class="field-label" for="ghToken">GitHub Personal Access Token *</label>
-                        <input type="password" id="ghToken" class="form-input" placeholder="github_pat_... or ghp_..." autocomplete="new-password" required>
-                    </div>
-
-                    <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center;">
-                        <button type="submit" class="btn btn-primary btn-sm" style="padding: 0.72rem 1.5rem;">
-                            <span>Test &amp; Save Cloud Sync ☁️</span>
-                        </button>
-                        <button type="button" class="btn btn-secondary btn-sm" style="padding: 0.72rem 1.4rem;" onclick="manualPushAllToCloud()">
-                            <span>Sync All Existing Items Now 🚀</span>
-                        </button>
-                        <button type="button" class="btn btn-sm" style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5;" onclick="disconnectCloudSync()">
-                            <span>Disconnect</span>
-                        </button>
-                    </div>
-                    <p id="cloudSyncMsg" style="margin-top: 0.85rem; font-weight: 700; font-size: 0.88rem;"></p>
-                </form>
+                <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center;">
+                    <button type="button" class="btn btn-primary btn-sm" style="padding: 0.72rem 1.5rem;" onclick="manualPushAllToCloud()">
+                        <span>Verify &amp; Refresh Live Sync 🔄</span>
+                    </button>
+                    <span id="cloudSyncMsg" style="font-weight: 700; font-size: 0.88rem;"></span>
+                </div>
             </div>
 
             <!-- 2. Admin Authentication (.env Admin ID + Password OR Fallback Security Key) -->
@@ -1033,19 +1010,38 @@
 
         const SESSION_UNLOCK_KEY = "msk_admin_session_unlocked";
         const DEVICE_UNLOCK_KEY = "msk_admin_device_unlocked_hash";
+        let extrasInitialized = false;
 
-        document.addEventListener("DOMContentLoaded", async () => {
-            await initSecurityGate();
-            await window.MSK_STORAGE.checkServerSync();
-            initDropzone();
-            initSettingsForm();
-            initLogoUpload();
-            initCloudSyncForm();
-            initSecurityKeyForm();
-            await initExtrasManagers();
+        function escapeAdminHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        async function refreshAdminWorkspaceData() {
+            await window.MSK_STORAGE.checkServerSync(true);
+            await window.MSK_STORAGE.loadCloudSnapshot(true);
+            if (!extrasInitialized) {
+                await initExtrasManagers();
+                extrasInitialized = true;
+            } else {
+                await renderAdminReviewsList();
+            }
             await loadSettingsValues();
             await loadManageItems();
             refreshCloudStatusBar();
+        }
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            await initSecurityGate();
+            initDropzone();
+            initSettingsForm();
+            initLogoUpload();
+            initSecurityKeyForm();
+            await refreshAdminWorkspaceData();
         });
 
         /* ======================================================================
@@ -1100,6 +1096,7 @@
                                         envGate.classList.remove("active");
                                         updateEnvAuthUI(loginData.adminId);
                                         envForm.reset();
+                                        await refreshAdminWorkspaceData();
                                     } else {
                                         envErr.textContent = loginData.error || "Invalid Admin ID or Password!";
                                         envErr.style.display = "block";
@@ -1272,10 +1269,10 @@
                 form.reset();
 
                 if (window.MSK_STORAGE.isCloudSyncConnected()) {
-                    msgEl.textContent = "Saving Security Key & syncing to cloud...";
+                    msgEl.textContent = "Saving Security Key to Supabase...";
                     msgEl.style.color = "var(--color-burgundy)";
                     try {
-                        await window.MSK_STORAGE.syncAllToCloud("Update Admin Security Key");
+                        await window.MSK_STORAGE.saveSettingToCloud("securityKeyHash", newHash);
                         msgEl.textContent = "✓ Security Key active & synced across all devices! 🔐";
                         msgEl.style.color = "#16a34a";
                     } catch (err) {
@@ -1316,7 +1313,7 @@
 
             if (window.MSK_STORAGE.isCloudSyncConnected()) {
                 try {
-                    await window.MSK_STORAGE.syncAllToCloud("Disable Admin Security Key");
+                    await window.MSK_STORAGE.saveSettingToCloud("securityKeyHash", null);
                 } catch {}
             }
             msgEl.textContent = "✓ Security Key lock removed.";
@@ -1324,7 +1321,7 @@
         }
 
         /* ======================================================================
-           Cloud Sync UI & Actions
+           Supabase Cloud Sync UI & Actions
            ====================================================================== */
         function refreshCloudStatusBar() {
             const bar = document.getElementById("cloudStatusBar");
@@ -1332,31 +1329,34 @@
             const title = document.getElementById("cloudStatusTitle");
             const desc = document.getElementById("cloudStatusDesc");
             const btn = document.getElementById("btnCloudAction");
+            const pill = document.getElementById("supabaseStatusPill");
 
             const srv = window.MSK_STORAGE._serverSyncMeta;
-            const cfg = window.MSK_STORAGE.getGitHubConfig();
 
             if (srv && srv.available) {
                 bar.classList.remove("local-only");
                 bar.classList.add("connected");
                 icon.textContent = "🟢";
-                title.textContent = `Server Cloud Sync Active (${srv.repo || "Vercel .env"})`;
-                desc.textContent = "Automatic across ALL phones & PCs! Every upload/offer publishes live for all customers.";
-                btn.innerHTML = "<span>Sync Now ☁️</span>";
-            } else if (cfg && cfg.owner && cfg.repo && cfg.token) {
-                bar.classList.remove("local-only");
-                bar.classList.add("connected");
-                icon.textContent = "🟢";
-                title.textContent = `Cloud Sync Active (${cfg.owner}/${cfg.repo})`;
-                desc.textContent = "This browser syncs to live site! Add GITHUB_TOKEN in Vercel .env to sync from ANY mobile automatically.";
-                btn.innerHTML = "<span>Sync Now ☁️</span>";
+                title.textContent = `Supabase Instant Sync Active (Bucket: ${srv.bucket || "msk-media"})`;
+                desc.textContent = "Live across ALL phones & PCs! Every upload, edit, offer & review publishes in < 1 second.";
+                btn.innerHTML = "<span>Refresh Live Sync 🔄</span>";
+                if (pill) {
+                    pill.textContent = "Connected ⚡";
+                    pill.style.background = "#16a34a";
+                    pill.style.color = "#fff";
+                }
             } else {
                 bar.classList.remove("connected");
                 bar.classList.add("local-only");
                 icon.textContent = "🟡";
-                title.textContent = "Local Preview Only (Same Device Only)";
-                desc.textContent = "Add GITHUB_TOKEN in Vercel .env (or setup below) so uploads from ANY mobile show to all customers!";
-                btn.innerHTML = "<span>Setup Cloud Sync ☁️</span>";
+                title.textContent = "Local Preview Only (Supabase Not Configured)";
+                desc.textContent = "Add SUPABASE_URL & SUPABASE_SERVICE_ROLE_KEY in Vercel Environment Variables for instant cross-device sync!";
+                btn.innerHTML = "<span>View Setup Guide ⚡</span>";
+                if (pill) {
+                    pill.textContent = "Setup Needed";
+                    pill.style.background = "#FFF9EE";
+                    pill.style.color = "var(--color-burgundy)";
+                }
             }
         }
 
@@ -1369,70 +1369,39 @@
             }
         }
 
-        function initCloudSyncForm() {
-            const form = document.getElementById("cloudSyncForm");
-            const msgEl = document.getElementById("cloudSyncMsg");
-            const saved = window.MSK_STORAGE.getGitHubConfig();
-
-            if (saved) {
-                document.getElementById("ghRepoSlug").value = saved.repoSlug || "";
-                document.getElementById("ghBranch").value = saved.branch || "main";
-                document.getElementById("ghToken").value = saved.token || "";
-            }
-
-            form.addEventListener("submit", async (e) => {
-                e.preventDefault();
-                const repoSlug = document.getElementById("ghRepoSlug").value.trim();
-                const branch = document.getElementById("ghBranch").value.trim() || "main";
-                const token = document.getElementById("ghToken").value.trim();
-
-                msgEl.textContent = "Testing GitHub connection...";
-                msgEl.style.color = "var(--color-burgundy)";
-
-                try {
-                    await window.MSK_STORAGE.testGitHubConnection({ repoSlug, branch, token });
-                    refreshCloudStatusBar();
-                    msgEl.textContent = "Connected! Syncing studio data to live repository...";
-                    await window.MSK_STORAGE.syncAllToCloud("Connect MSK Studio Cloud Sync");
-                    msgEl.textContent = "✓ Cloud Sync Connected & Live! Customers on all devices will see updates automatically. 🎉";
-                    msgEl.style.color = "#16a34a";
-                } catch (err) {
-                    msgEl.textContent = "❌ " + err.message;
-                    msgEl.style.color = "#dc2626";
-                }
-            });
-        }
-
         async function manualPushAllToCloud() {
             const barTitle = document.getElementById("cloudStatusTitle");
             const msgEl = document.getElementById("cloudSyncMsg");
+            await window.MSK_STORAGE.checkServerSync(true);
             if (!window.MSK_STORAGE.isCloudSyncConnected()) {
+                refreshCloudStatusBar();
+                if (msgEl) {
+                    msgEl.textContent = "❌ Supabase env vars not detected yet. Add SUPABASE_URL & SUPABASE_SERVICE_ROLE_KEY in Vercel and redeploy.";
+                    msgEl.style.color = "#dc2626";
+                }
                 switchAdminTab("tab-settings");
                 return;
             }
 
-            if (barTitle) barTitle.textContent = "Syncing all changes to live site...";
+            if (barTitle) barTitle.textContent = "Refreshing live data from Supabase...";
             try {
-                await window.MSK_STORAGE.syncAllToCloud("Manual Sync: MSK Studio Portfolio & Settings");
+                await window.MSK_STORAGE.syncAllToCloud();
+                await loadManageItems();
+                await loadSettingsValues();
                 refreshCloudStatusBar();
                 if (msgEl) {
-                    msgEl.textContent = "✓ Synced cleanly to live website!";
+                    msgEl.textContent = "✓ Connected & synced with Supabase! All devices are live. ⚡";
                     msgEl.style.color = "#16a34a";
                 }
                 refreshMobileSim();
             } catch (err) {
                 refreshCloudStatusBar();
-                alert("Cloud Sync Error: " + err.message);
-            }
-        }
-
-        function disconnectCloudSync() {
-            if (confirm("Disconnect Cloud Sync from this browser?")) {
-                window.MSK_STORAGE.saveGitHubConfig(null);
-                document.getElementById("cloudSyncForm").reset();
-                document.getElementById("ghBranch").value = "main";
-                refreshCloudStatusBar();
-                document.getElementById("cloudSyncMsg").textContent = "Disconnected from this browser.";
+                if (msgEl) {
+                    msgEl.textContent = "❌ " + err.message;
+                    msgEl.style.color = "#dc2626";
+                } else {
+                    alert("Cloud Sync Error: " + err.message);
+                }
             }
         }
 
@@ -1575,11 +1544,14 @@
                 const subtitle = document.getElementById("artSubtitle").value.trim() || "Custom handcrafted design";
                 const ratio = document.getElementById("artRatio").value;
 
-                statusNotice.textContent = editId ? "Updating artwork..." : "Publishing artwork...";
+                const btnSubmit = document.getElementById("btnPublishArt");
+                if (btnSubmit) btnSubmit.disabled = true;
+                statusNotice.textContent = editId ? "⏳ Updating artwork..." : "⏳ Publishing artwork...";
                 statusNotice.style.color = "var(--color-burgundy)";
 
                 try {
                     const payload = {
+                        ...(editId ? { id: Number(editId) } : {}),
                         title,
                         category,
                         tag,
@@ -1592,20 +1564,19 @@
                         dimensions: detectedDimensions
                     };
 
-                    if (editId) {
-                        await window.MSK_STORAGE.updatePortfolioItem({ ...payload, id: Number(editId) });
-                    } else {
-                        await window.MSK_STORAGE.addPortfolioItem(payload);
-                    }
-
                     if (window.MSK_STORAGE.isCloudSyncConnected()) {
-                        statusNotice.textContent = "☁️ Uploading & publishing to ALL customer devices...";
-                        const res = await window.MSK_STORAGE.syncAllToCloud(`${editId ? 'Update' : 'Add'} artwork: ${title}`);
+                        statusNotice.textContent = "⚡ Publishing instantly to Supabase for ALL devices...";
+                        const res = await window.MSK_STORAGE.savePortfolioItemToCloud(payload);
                         statusNotice.textContent = res.synced
-                            ? "✓ Live for ALL customers across all devices! 🎉"
+                            ? "✓ Live in < 1 second for ALL customers across all devices! 🎉"
                             : "✓ Saved locally!";
                     } else {
-                        statusNotice.textContent = "✓ Saved locally! (Connect Cloud Sync in Settings to show on all client phones)";
+                        if (editId) {
+                            await window.MSK_STORAGE.updatePortfolioItem(payload);
+                        } else {
+                            await window.MSK_STORAGE.addPortfolioItem(payload);
+                        }
+                        statusNotice.textContent = "✓ Saved locally! (Configure Supabase in Vercel to show on all client phones)";
                     }
 
                     statusNotice.style.color = "#16a34a";
@@ -1617,8 +1588,10 @@
                     }, 5500);
                 } catch (err) {
                     console.error(err);
-                    statusNotice.textContent = "⚠️ Saved locally, but Cloud Sync failed: " + err.message;
-                    statusNotice.style.color = "#d97706";
+                    statusNotice.textContent = "❌ Upload failed: " + err.message;
+                    statusNotice.style.color = "#dc2626";
+                } finally {
+                    if (btnSubmit) btnSubmit.disabled = false;
                 }
             });
         }
@@ -1626,11 +1599,15 @@
         /* ======================================================================
            Edit & Manage Operations (Local + Cloud + Preset)
            ====================================================================== */
-        async function getAllMergedItemsForAdmin() {
-            const cloudSnap = await window.MSK_STORAGE.loadCloudSnapshot();
+        async function getAllMergedItemsForAdmin(forceRefresh = false) {
+            const cloudSnap = await window.MSK_STORAGE.loadCloudSnapshot(forceRefresh);
             const cloudItems = (cloudSnap && cloudSnap.portfolioItems) ? cloudSnap.portfolioItems : [];
-            const localItems = await window.MSK_STORAGE.getAllPortfolio();
-            const delIds = new Set(((await window.MSK_STORAGE.getSetting("deletedCloudIds", [])) || []).map(Number));
+            const isSupabase = Boolean(cloudSnap && cloudSnap.backend === "supabase");
+            const localItems = isSupabase ? [] : await window.MSK_STORAGE.getAllPortfolio();
+            const delList = isSupabase
+                ? (cloudSnap.deletedIds || [])
+                : ((await window.MSK_STORAGE.getSetting("deletedCloudIds", [])) || []);
+            const delIds = new Set(delList.map(Number));
             const defaultItems = typeof PORTFOLIO_ITEMS !== "undefined" ? PORTFOLIO_ITEMS : [];
 
             const map = new Map();
@@ -1643,7 +1620,9 @@
                 }
             });
             defaultItems.forEach(item => {
-                if (!map.has(String(item.id))) map.set(String(item.id), { ...item, isCustom: false });
+                if (!delIds.has(Number(item.id)) && !map.has(String(item.id))) {
+                    map.set(String(item.id), { ...item, isCustom: false });
+                }
             });
 
             return Array.from(map.values());
@@ -1742,22 +1721,29 @@
             }
         }
 
-        async function loadManageItems() {
+        async function loadManageItems(forceRefresh = false) {
             const container = document.getElementById("manageItemsGrid");
             if (!container) return;
 
             container.innerHTML = "<p style='color: var(--text-secondary);'>Loading portfolio items...</p>";
-            const all = await getAllMergedItemsForAdmin();
+            const all = await getAllMergedItemsForAdmin(forceRefresh);
 
             if (all.length === 0) {
                 container.innerHTML = "<p>No items found. Upload your first artwork above!</p>";
                 return;
             }
 
-            container.innerHTML = all.map(item => `
+            container.innerHTML = all.map(item => {
+                const safeTitle = escapeAdminHtml(item.title);
+                const safeSub = escapeAdminHtml(item.subtitle || "");
+                const safeCat = escapeAdminHtml(item.category);
+                const safeImg = escapeAdminHtml(item.image);
+                const safeCloud = escapeAdminHtml(item.cloudUrl || "");
+                const safeId = escapeAdminHtml(item.id);
+                return `
                 <div class="manage-card">
                     <div class="manage-card-img-box">
-                        <img src="${item.image}" ${item.cloudUrl ? `onerror="this.src='${item.cloudUrl}'"` : ''} alt="${item.title}" loading="lazy">
+                        <img src="${safeImg}" ${safeCloud ? `onerror="if(this.src !== '${safeCloud}') this.src='${safeCloud}';"` : ''} alt="${safeTitle}" loading="lazy">
                     </div>
                     <div class="manage-card-body">
                         <div>
@@ -1765,48 +1751,46 @@
                                 <span class="admin-badge" style="background: ${item.isCustom ? '#16a34a' : 'var(--color-burgundy)'}; color: ${item.isCustom ? '#fff' : 'var(--color-xanthous)'};">
                                     ${item.isCustom ? 'Custom Upload' : 'Preset'}
                                 </span>
-                                <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">${item.category}</span>
+                                <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">${safeCat}</span>
                             </div>
-                            <h4 style="font-size: 1.02rem; margin-bottom: 0.3rem; color: var(--text-primary);">${item.title}</h4>
-                            <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.8rem;">${item.subtitle || ''}</p>
+                            <h4 style="font-size: 1.02rem; margin-bottom: 0.3rem; color: var(--text-primary);">${safeTitle}</h4>
+                            <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.8rem;">${safeSub}</p>
                         </div>
                         <div>
                             ${item.isCustom ? `
                                 <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
-                                    <button class="btn btn-sm" style="flex: 1; background: var(--color-xanthous); color: var(--color-burgundy); border: 1px solid rgba(119,0,20,0.2); font-weight: 700;" onclick="startEditItem('${item.id}')">
+                                    <button class="btn btn-sm" style="flex: 1; background: var(--color-xanthous); color: var(--color-burgundy); border: 1px solid rgba(119,0,20,0.2); font-weight: 700;" onclick="startEditItem('${safeId}')">
                                         ✏️ Edit & Update
                                     </button>
-                                    <button class="btn btn-sm" style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; padding: 0.4rem 0.8rem;" onclick="deleteItem('${item.id}')" title="Delete artwork">
+                                    <button class="btn btn-sm" style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; padding: 0.4rem 0.8rem;" onclick="deleteItem('${safeId}')" title="Delete artwork">
                                         🗑️
                                     </button>
                                 </div>
                             ` : `
                                 <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem; align-items: center; justify-content: space-between;">
-                                    <span style="font-size: 0.78rem; color: var(--text-muted); font-style: italic;">Built-in preset</span>
-                                    <button class="btn btn-sm" style="background: var(--color-xanthous-subtle, #FFF9EE); color: var(--color-burgundy); border: 1px solid rgba(119,0,20,0.2); font-size: 0.78rem; font-weight: 700;" onclick="startEditItem('${item.id}', true)">
+                                    <button class="btn btn-sm" style="flex: 1; background: var(--color-xanthous-subtle, #FFF9EE); color: var(--color-burgundy); border: 1px solid rgba(119,0,20,0.2); font-size: 0.78rem; font-weight: 700;" onclick="startEditItem('${safeId}', true)">
                                         ✏️ Edit as Custom
+                                    </button>
+                                    <button class="btn btn-sm" style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; padding: 0.4rem 0.75rem;" onclick="deleteItem('${safeId}')" title="Remove preset from website">
+                                        🗑️
                                     </button>
                                 </div>
                             `}
                         </div>
                     </div>
                 </div>
-            `).join("");
+            `;
+            }).join("");
         }
 
         async function deleteItem(id) {
             if (confirm("Are you sure you want to delete this artwork from your website?")) {
-                await window.MSK_STORAGE.deletePortfolioItem(id);
-                await window.MSK_STORAGE.markCloudItemDeleted(id);
-
-                if (window.MSK_STORAGE.isCloudSyncConnected()) {
-                    try {
-                        await window.MSK_STORAGE.syncAllToCloud(`Delete artwork #${id}`);
-                    } catch (err) {
-                        alert("Deleted locally, Cloud Sync error: " + err.message);
-                    }
+                try {
+                    await window.MSK_STORAGE.deletePortfolioItemFromCloud(id);
+                    await loadManageItems(true);
+                } catch (err) {
+                    alert("Could not delete from cloud: " + err.message);
                 }
-                await loadManageItems();
             }
         }
 
@@ -1825,21 +1809,26 @@
                     try {
                         const processed = await window.MSK_STORAGE.processImageFile(file, 500, 0.9);
                         const base64 = processed.dataUrl;
-                        const setPreview = document.getElementById("settingsLogoPreview");
-                        const navLogo = document.getElementById("navLogo");
-                        const gateLogo = document.getElementById("gateLogo");
-                        const envGateLogo = document.getElementById("envGateLogo");
+                        const navLogoEl = document.getElementById("navLogo");
+                        const gateLogoEl = document.getElementById("gateLogo");
+                        const envGateLogoEl = document.getElementById("envGateLogo");
                         preview.src = base64;
-                        if (navLogo) navLogo.src = base64;
-                        if (gateLogo) gateLogo.src = base64;
-                        if (envGateLogo) envGateLogo.src = base64;
-                        await window.MSK_STORAGE.setSetting("customLogo", base64);
+                        if (navLogoEl) navLogoEl.src = base64;
+                        if (gateLogoEl) gateLogoEl.src = base64;
+                        if (envGateLogoEl) envGateLogoEl.src = base64;
 
                         if (window.MSK_STORAGE.isCloudSyncConnected()) {
-                            await window.MSK_STORAGE.syncAllToCloud("Update MSK Studio Logo");
-                            alert("✓ Logo updated & published live across all customer devices!");
+                            const res = await window.MSK_STORAGE.saveSettingToCloud("customLogo", base64);
+                            if (res && res.value) {
+                                preview.src = res.value;
+                                if (navLogoEl) navLogoEl.src = res.value;
+                                if (gateLogoEl) gateLogoEl.src = res.value;
+                                if (envGateLogoEl) envGateLogoEl.src = res.value;
+                            }
+                            alert("✓ Logo updated & published live in < 1 second across all customer devices!");
                         } else {
-                            alert("✓ Logo updated on this device! Connect Cloud Sync so all customers see the new logo.");
+                            await window.MSK_STORAGE.setSetting("customLogo", base64);
+                            alert("✓ Logo updated on this device! Configure Supabase in Vercel so all customers see the new logo.");
                         }
                     } catch (err) {
                         alert("Could not update logo: " + err.message);
@@ -1850,14 +1839,13 @@
 
         async function loadSettingsValues() {
             const cloudSnap = await window.MSK_STORAGE.loadCloudSnapshot();
-            const localConfig = await window.MSK_STORAGE.getSetting("customConfig", {});
+            const latestConfig = (await window.MSK_STORAGE.pickLatestSetting("customConfig", cloudSnap, "customConfig", {})) || {};
             const customConfig = {
                 ...((cloudSnap && cloudSnap.customConfig) || {}),
-                ...(localConfig || {})
+                ...latestConfig
             };
 
-            const localLogo = await window.MSK_STORAGE.getSetting("customLogo", null);
-            const savedLogo = localLogo || (cloudSnap && cloudSnap.customLogo) || null;
+            const savedLogo = await window.MSK_STORAGE.pickLatestSetting("customLogo", cloudSnap, "customLogo", null);
 
             if (savedLogo) {
                 const setPreview = document.getElementById("settingsLogoPreview");
@@ -1892,16 +1880,15 @@
                     location: document.getElementById("cfgLocation").value.trim()
                 };
 
-                await window.MSK_STORAGE.setSetting("customConfig", customConfig);
-
                 if (window.MSK_STORAGE.isCloudSyncConnected()) {
                     try {
-                        await window.MSK_STORAGE.syncAllToCloud("Update Studio Contact Info");
-                        alert("✓ Studio details saved & published live for all customers!");
+                        await window.MSK_STORAGE.saveSettingToCloud("customConfig", customConfig);
+                        alert("✓ Studio details saved & live instantly for all customers!");
                     } catch (err) {
-                        alert("Saved locally, Cloud Sync error: " + err.message);
+                        alert("Could not save to Supabase: " + err.message);
                     }
                 } else {
+                    await window.MSK_STORAGE.setSetting("customConfig", customConfig);
                     alert("✓ Studio details saved on this device!");
                 }
             });
@@ -1996,20 +1983,23 @@
                         image: offerImageData || "",
                         cloudUrl: offerCloudUrl || undefined
                     };
-                    await window.MSK_STORAGE.setSetting("offerBanner", payload);
-
                     if (window.MSK_STORAGE.isCloudSyncConnected()) {
-                        offerStatus.textContent = "☁️ Syncing Offer Banner & Poster...";
+                        offerStatus.textContent = "⚡ Publishing Offer Banner & Poster to Supabase...";
                         offerStatus.style.color = "var(--color-burgundy)";
                         try {
-                            await window.MSK_STORAGE.syncAllToCloud("Update Live Offer Banner & Poster");
-                            offerStatus.textContent = "✓ Offer Banner & Poster published live for all customers! 🔥";
+                            const res = await window.MSK_STORAGE.saveSettingToCloud("offerBanner", payload);
+                            if (res && res.value) {
+                                offerImageData = res.value.image || "";
+                                offerCloudUrl = res.value.cloudUrl || "";
+                            }
+                            offerStatus.textContent = "✓ Offer Banner & Poster live instantly for all customers! 🔥";
                             offerStatus.style.color = "#16a34a";
                         } catch (err) {
-                            offerStatus.textContent = "Saved locally, sync error: " + err.message;
-                            offerStatus.style.color = "#d97706";
+                            offerStatus.textContent = "❌ Sync error: " + err.message;
+                            offerStatus.style.color = "#dc2626";
                         }
                     } else {
+                        await window.MSK_STORAGE.setSetting("offerBanner", payload);
                         offerStatus.textContent = "✓ Offer Banner & Poster saved locally!";
                         offerStatus.style.color = "#16a34a";
                     }
@@ -2073,20 +2063,23 @@
                         beforeCloudUrl: activeBA && !String(baBeforeData || "").startsWith("data:") ? activeBA.beforeCloudUrl : undefined,
                         afterCloudUrl: activeBA && !String(baAfterData || "").startsWith("data:") ? activeBA.afterCloudUrl : undefined
                     };
-                    await window.MSK_STORAGE.setSetting("beforeAfter", payload);
-
                     if (window.MSK_STORAGE.isCloudSyncConnected()) {
-                        baStatus.textContent = "☁️ Uploading Before/After photos...";
+                        baStatus.textContent = "⚡ Uploading Before/After photos to Supabase...";
                         baStatus.style.color = "var(--color-burgundy)";
                         try {
-                            await window.MSK_STORAGE.syncAllToCloud("Update Before & After Slider Photos");
+                            const res = await window.MSK_STORAGE.saveSettingToCloud("beforeAfter", payload);
+                            if (res && res.value) {
+                                baBeforeData = res.value.beforeImage || baBeforeData;
+                                baAfterData = res.value.afterImage || baAfterData;
+                            }
                             baStatus.textContent = "✓ Before & After photos live across all devices! 🪄";
                             baStatus.style.color = "#16a34a";
                         } catch (err) {
-                            baStatus.textContent = "Saved locally, sync error: " + err.message;
-                            baStatus.style.color = "#d97706";
+                            baStatus.textContent = "❌ Sync error: " + err.message;
+                            baStatus.style.color = "#dc2626";
                         }
                     } else {
+                        await window.MSK_STORAGE.setSetting("beforeAfter", payload);
                         baStatus.textContent = "✓ Slider photos saved locally!";
                         baStatus.style.color = "#16a34a";
                     }
@@ -2113,7 +2106,7 @@
             if (revForm) {
                 revForm.addEventListener("submit", async (e) => {
                     e.preventDefault();
-                    const list = await getEditableReviews(cloudSnap);
+                    const list = await getEditableReviews();
                     list.unshift({
                         id: Date.now(),
                         name: document.getElementById("revName").value.trim(),
@@ -2122,23 +2115,24 @@
                         text: document.getElementById("revText").value.trim(),
                         avatar: pendingAvatar || "assets/images/logo.jpg"
                     });
-                    await window.MSK_STORAGE.setSetting("customTestimonials", list);
                     pendingAvatar = null;
                     revForm.reset();
-                    await renderAdminReviewsList();
 
                     if (window.MSK_STORAGE.isCloudSyncConnected()) {
-                        revStatus.textContent = "☁️ Publishing review...";
+                        revStatus.textContent = "⚡ Publishing review to Supabase...";
                         revStatus.style.color = "var(--color-burgundy)";
                         try {
-                            await window.MSK_STORAGE.syncAllToCloud("Add customer review");
-                            revStatus.textContent = "✓ Review live for all customers! ⭐";
+                            await window.MSK_STORAGE.saveSettingToCloud("testimonials", list);
+                            await renderAdminReviewsList();
+                            revStatus.textContent = "✓ Review live instantly for all customers! ⭐";
                             revStatus.style.color = "#16a34a";
                         } catch (err) {
-                            revStatus.textContent = "Saved locally, sync error: " + err.message;
-                            revStatus.style.color = "#d97706";
+                            revStatus.textContent = "❌ Sync error: " + err.message;
+                            revStatus.style.color = "#dc2626";
                         }
                     } else {
+                        await window.MSK_STORAGE.setSetting("customTestimonials", list);
+                        await renderAdminReviewsList();
                         revStatus.textContent = "✓ Review added locally!";
                         revStatus.style.color = "#16a34a";
                     }
@@ -2147,7 +2141,8 @@
         }
 
         async function getEditableReviews(cloudSnap = null) {
-            const latest = await window.MSK_STORAGE.pickLatestSetting("customTestimonials", cloudSnap, "testimonials", []);
+            const snap = cloudSnap || await window.MSK_STORAGE.loadCloudSnapshot();
+            const latest = await window.MSK_STORAGE.pickLatestSetting("customTestimonials", snap, "testimonials", []);
             return Array.isArray(latest) ? [...latest] : [];
         }
 
@@ -2162,12 +2157,12 @@
             container.innerHTML = list.map(r => `
                 <div class="manage-card" style="padding: 1.1rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                        <strong style="color: var(--color-burgundy);">${r.name}</strong>
-                        <span style="color: var(--color-xanthous); font-weight: 800;">${"★".repeat(r.rating || 5)}</span>
+                        <strong style="color: var(--color-burgundy);">${escapeAdminHtml(r.name)}</strong>
+                        <span style="color: var(--color-xanthous); font-weight: 800;">${"★".repeat(Math.min(5, Math.max(1, Number(r.rating) || 5)))}</span>
                     </div>
-                    <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.5rem;">${r.role || ''}</p>
-                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.9rem;">"${r.text}"</p>
-                    <button type="button" class="btn btn-sm" style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; width: 100%;" onclick="deleteCustomReview(${r.id})">🗑️ Delete Review</button>
+                    <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.5rem;">${escapeAdminHtml(r.role || '')}</p>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.9rem;">"${escapeAdminHtml(r.text)}"</p>
+                    <button type="button" class="btn btn-sm" style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; width: 100%;" onclick="deleteCustomReview(${Number(r.id)})">🗑️ Delete Review</button>
                 </div>
             `).join("");
         }
@@ -2175,11 +2170,16 @@
         async function deleteCustomReview(id) {
             if (!confirm("Delete this customer review?")) return;
             const list = (await getEditableReviews()).filter(r => String(r.id) !== String(id));
-            await window.MSK_STORAGE.setSetting("customTestimonials", list);
-            await renderAdminReviewsList();
             if (window.MSK_STORAGE.isCloudSyncConnected()) {
-                try { await window.MSK_STORAGE.syncAllToCloud("Remove customer review"); } catch {}
+                try {
+                    await window.MSK_STORAGE.saveSettingToCloud("testimonials", list);
+                } catch (err) {
+                    alert("Could not delete review: " + err.message);
+                }
+            } else {
+                await window.MSK_STORAGE.setSetting("customTestimonials", list);
             }
+            await renderAdminReviewsList();
         }
     </script>
 </body>

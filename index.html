@@ -72,8 +72,9 @@
         <div class="glow-orb glow-orb-3"></div>
     </div>
 
-    <!-- Particle Canvas -->
+    <!-- Particle & Winter Snow Canvases -->
     <canvas id="particlesCanvas"></canvas>
+    <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
     <!-- Navigation Header -->
     <header class="site-header">
@@ -117,6 +118,7 @@
                 </button>
             </div>
         </div>
+        <div class="festive-lights-strip" id="festiveLightsStrip" aria-hidden="true"></div>
     </header>
 
     <main>
@@ -127,7 +129,7 @@
                     <div class="hero-content">
                         <div class="hero-badge-wrap">
                             <span class="live-dot"></span>
-                            <span>Orders Open • All-India Safe Delivery</span>
+                            <span>❄️ Festive Season • Orders Open • All-India Safe Delivery</span>
                         </div>
                         <h1 class="hero-title">
                             Turn Your Memories & Ideas Into <br>
@@ -644,7 +646,8 @@
         <span class="floating-whatsapp-tooltip">Chat with MSK Studio</span>
     </a>
 
-    <!-- Scroll To Top Floating Button -->
+    <!-- Winter Snow Toggle & Scroll To Top Floating Buttons -->
+    <button type="button" id="snowToggleBtn" class="snow-toggle-btn" aria-label="Toggle winter snow effect" title="Toggle Winter Snow">❄️</button>
     <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top" title="Back to top">↑</button>
 
     <!-- Fullscreen Lightbox Modal (Supports Photos + Videos / Reels) -->

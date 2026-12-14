@@ -1,8 +1,8 @@
 /**
  * MSK STUDIO - Lightweight Network-First Service Worker (PWA)
- * Ensures live Cloud Sync updates and /api/* calls are never stuck on stale cache.
+ * Ensures live Supabase /api/* calls and deployments are never stuck on stale cache.
  */
-const MSK_CACHE_NAME = "msk-studio-shell-v2";
+const MSK_CACHE_NAME = "msk-studio-shell-v4";
 const SHELL_ASSETS = [
     "./",
     "./index.html",
@@ -38,7 +38,7 @@ self.addEventListener("fetch", (event) => {
 
     const url = new URL(req.url);
 
-    // Never intercept API routes, GitHub API, or dynamic studio-data.json
+    // Never intercept API routes, Supabase traffic, or dynamic studio-data.json
     if (
         url.pathname.startsWith("/api/") ||
         url.pathname.endsWith("studio-data.json") ||

@@ -1,24 +1,100 @@
 /**
- * MSK STUDIO - Server-Side GitHub Cloud Sync API (/api/cloud-sync)
- * Uses GITHUB_TOKEN from Vercel .env so Admin uploads from ANY phone/device publish live automatically!
+ * MSK STUDIO - Server-Side Supabase Cloud Sync API (/api/cloud-sync)
+ * Instant cross-device Admin sync across all phones & PCs without GitHub tokens or rebuild delays.
  */
 const { isRequestAuthenticated, readJsonBody } = require("./_auth");
+const {
+    getSupabaseConfig,
+    isSupabaseConfigured,
+    sbFetch,
+    uploadDataUrlToStorage,
+    deleteStorageObjectByUrl,
+    mapRowToItem,
+    mapItemToRow,
+    upsertSetting,
+    seedFromLocalJsonIfNeeded,
+    fetchFullSnapshot
+} = require("./_supabase");
+
+const ALLOWED_SETTING_KEYS = new Set([
+    "customConfig",
+    "customLogo",
+    "offerBanner",
+    "beforeAfter",
+    "testimonials",
+    "securityKeyHash"
+]);
+
+async function getCurrentDeletedIds() {
+    const rows = await sbFetch("/rest/v1/studio_settings?key=eq.deletedIds&select=value");
+    if (Array.isArray(rows) && rows[0] && Array.isArray(rows[0].value)) {
+        return rows[0].value.map(Number);
+    }
+    return [];
+}
+
+async function processSettingValue(key, rawValue) {
+    if (key === "customLogo") {
+        if (typeof rawValue === "string" && rawValue.startsWith("data:image/")) {
+            return await uploadDataUrlToStorage(rawValue, `branding/logo_${Date.now()}`);
+        }
+        return rawValue || null;
+    }
+
+    if (key === "offerBanner" && rawValue && typeof rawValue === "object") {
+        const copy = { ...rawValue };
+        if (copy.image && copy.image.startsWith("data:image/")) {
+            const url = await uploadDataUrlToStorage(copy.image, `offers/offer_${Date.now()}`);
+            copy.image = url;
+            copy.cloudUrl = url;
+        }
+        return copy;
+    }
+
+    if (key === "beforeAfter" && rawValue && typeof rawValue === "object") {
+        const copy = { ...rawValue };
+        if (copy.beforeImage && copy.beforeImage.startsWith("data:image/")) {
+            const url = await uploadDataUrlToStorage(copy.beforeImage, `slider/before_${Date.now()}`);
+            copy.beforeImage = url;
+            copy.beforeCloudUrl = url;
+        }
+        if (copy.afterImage && copy.afterImage.startsWith("data:image/")) {
+            const url = await uploadDataUrlToStorage(copy.afterImage, `slider/after_${Date.now()}`);
+            copy.afterImage = url;
+            copy.afterCloudUrl = url;
+        }
+        return copy;
+    }
+
+    if (key === "testimonials" && Array.isArray(rawValue)) {
+        return await Promise.all(
+            rawValue.map(async (rev) => {
+                const copy = { ...rev };
+                if (copy.avatar && copy.avatar.startsWith("data:image/")) {
+                    const url = await uploadDataUrlToStorage(copy.avatar, `reviews/rev_${copy.id || Date.now()}`);
+                    copy.avatar = url;
+                    copy.cloudUrl = url;
+                }
+                return copy;
+            })
+        );
+    }
+
+    return rawValue;
+}
 
 module.exports = async (req, res) => {
-    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
 
-    const token = (process.env.GITHUB_TOKEN || "").trim();
-    const repoSlug = (process.env.GITHUB_REPO || "033GUNANIDHI/msk-studio").trim();
-    const branch = (process.env.GITHUB_BRANCH || "main").trim();
-    const [owner, repo] = repoSlug.split("/");
-    const available = Boolean(token && owner && repo);
+    const { bucket } = getSupabaseConfig();
+    const available = isSupabaseConfigured();
 
     if (req.method === "GET") {
         return res.status(200).json({
             ok: true,
             available,
-            repo: repoSlug,
-            branch
+            mode: available ? "supabase" : "not_configured",
+            bucket
         });
     }
 
@@ -29,270 +105,129 @@ module.exports = async (req, res) => {
     if (!available) {
         return res.status(400).json({
             ok: false,
-            error: "GITHUB_TOKEN is not configured in Vercel Environment Variables."
+            error: "Supabase is not configured yet. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel Environment Variables."
         });
     }
 
-    // Require Admin .env session when ADMIN_ID/ADMIN_PASSWORD are configured
+    // Require server .env session when ADMIN_ID & ADMIN_PASSWORD are configured
     const authStatus = isRequestAuthenticated(req);
     if (authStatus.envAuthEnabled && !authStatus.authenticated) {
         return res.status(401).json({
             ok: false,
-            error: "Admin login required before publishing to cloud."
+            error: "Admin login required before publishing changes."
         });
     }
 
     try {
+        await seedFromLocalJsonIfNeeded();
         const body = await readJsonBody(req);
-        const headers = {
-            Authorization: `Bearer ${token}`,
-            Accept: "application/vnd.github+json",
-            "Content-Type": "application/json",
-            "User-Agent": "MSK-Studio-Cloud-Sync"
-        };
-        const baseApi = `https://api.github.com/repos/${owner}/${repo}`;
+        const action = body.action || "sync_all";
 
-        const fetchLatestHead = async () => {
-            const refRes = await fetch(`${baseApi}/git/ref/heads/${branch}?t=${Date.now()}`, {
-                headers,
-                cache: "no-store"
-            });
-            if (!refRes.ok) {
-                const err = await refRes.json().catch(() => ({}));
-                throw new Error(`Could not read GitHub branch (${refRes.status}): ${err.message || "Error"}`);
+        if (action === "upsert_item") {
+            const rawItem = body.item;
+            if (!rawItem || typeof rawItem !== "object") {
+                return res.status(400).json({ ok: false, error: "Missing portfolio item payload." });
             }
-            const refData = await refRes.json();
-            const commitSha = refData.object.sha;
 
-            const commitRes = await fetch(`${baseApi}/git/commits/${commitSha}?t=${Date.now()}`, {
-                headers,
-                cache: "no-store"
-            });
-            const commitData = await commitRes.json();
-            return { commitSha, treeSha: commitData.tree.sha };
-        };
+            const itemCopy = { ...rawItem };
+            const itemId = Number(itemCopy.id) || Date.now();
+            itemCopy.id = itemId;
 
-        // Read existing studio-data.json straight from GitHub Contents API
-        let cloudSnap = {};
-        try {
-            const snapRes = await fetch(`${baseApi}/contents/studio-data.json?ref=${branch}&t=${Date.now()}`, {
-                headers,
-                cache: "no-store"
-            });
-            if (snapRes.ok) {
-                const snapFile = await snapRes.json();
-                if (snapFile && snapFile.content) {
-                    cloudSnap = JSON.parse(Buffer.from(snapFile.content, "base64").toString("utf8")) || {};
-                }
+            if (itemCopy.image && itemCopy.image.startsWith("data:image/")) {
+                const publicUrl = await uploadDataUrlToStorage(itemCopy.image, `portfolio/art_${itemId}_${Date.now()}`);
+                itemCopy.image = publicUrl;
+                itemCopy.cloudUrl = publicUrl;
             }
-        } catch {}
 
-        const createBlob = async (base64Content) => {
-            const bRes = await fetch(`${baseApi}/git/blobs`, {
+            const row = mapItemToRow(itemCopy);
+            const savedRows = await sbFetch("/rest/v1/portfolio_items?on_conflict=id", {
                 method: "POST",
-                headers,
-                body: JSON.stringify({ content: base64Content, encoding: "base64" })
+                headers: {
+                    "Content-Type": "application/json",
+                    Prefer: "resolution=merge-duplicates,return=representation"
+                },
+                body: JSON.stringify([row])
             });
-            if (!bRes.ok) {
-                const err = await bRes.json().catch(() => ({}));
-                throw new Error(`Failed uploading asset (${bRes.status}): ${err.message || "Error"}`);
+
+            // If this ID was previously in deletedIds (e.g. re-created preset), clear it
+            const deletedIds = await getCurrentDeletedIds();
+            if (deletedIds.includes(itemId)) {
+                await upsertSetting("deletedIds", deletedIds.filter(d => d !== itemId));
             }
-            const bData = await bRes.json();
-            return bData.sha;
-        };
 
-        const treeEntries = [];
-        const deletedIds = new Set((body.deletedIds || []).map(Number));
-        const itemMap = new Map();
-
-        (cloudSnap.portfolioItems || []).forEach(it => {
-            if (!deletedIds.has(Number(it.id))) itemMap.set(Number(it.id), { ...it });
-        });
-        (body.portfolioItems || []).forEach(it => {
-            if (!deletedIds.has(Number(it.id))) itemMap.set(Number(it.id), { ...it });
-        });
-
-        const mergedItems = Array.from(itemMap.values()).sort((a, b) => (b.id || 0) - (a.id || 0));
-        const cleanedItems = [];
-
-        for (const item of mergedItems) {
-            const copy = { ...item };
-            if (copy.image && copy.image.startsWith("data:image/")) {
-                const m = copy.image.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
-                if (m) {
-                    const ext = m[1] === "png" ? "png" : m[1] === "gif" ? "gif" : "jpg";
-                    const filePath = `assets/uploads/art_${copy.id}_${copy.updatedAt || copy.id}.${ext}`;
-                    const sha = await createBlob(m[2]);
-                    treeEntries.push({ path: filePath, mode: "100644", type: "blob", sha });
-                    copy.image = filePath;
-                    copy.cloudUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${filePath}`;
-                }
-            }
-            cleanedItems.push(copy);
-        }
-
-        // Handle logo update if provided as base64
-        let finalCustomLogo = cloudSnap.customLogo || null;
-        if (body.customLogo && body.customLogo.startsWith("data:image/")) {
-            const m = body.customLogo.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
-            if (m) {
-                const sha = await createBlob(m[2]);
-                treeEntries.push({ path: "assets/images/logo.jpg", mode: "100644", type: "blob", sha });
-                finalCustomLogo = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/assets/images/logo.jpg?v=${Date.now()}`;
-            }
-        }
-
-        // Handle Offer Banner & Poster Image
-        let mergedOffer = body.offerBanner || cloudSnap.offerBanner || {
-            enabled: false,
-            badgeText: "LIMITED OFFER",
-            headline: "Special Festive Discount on Custom LED Acrylic & Spotify Frames!",
-            ctaText: "Try Live Mockup →",
-            endDate: "",
-            image: "",
-            showPopup: true
-        };
-        if (mergedOffer) {
-            mergedOffer = { ...mergedOffer };
-            if (mergedOffer.image && mergedOffer.image.startsWith("data:image/")) {
-                const m = mergedOffer.image.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
-                if (m) {
-                    const ext = m[1] === "png" ? "png" : m[1] === "gif" ? "gif" : "jpg";
-                    const filePath = `assets/uploads/offer_banner_${Date.now()}.${ext}`;
-                    const sha = await createBlob(m[2]);
-                    treeEntries.push({ path: filePath, mode: "100644", type: "blob", sha });
-                    mergedOffer.image = filePath;
-                    mergedOffer.cloudUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${filePath}`;
-                }
-            }
-        }
-
-        // Handle Before/After slider
-        let mergedBA = body.beforeAfter !== undefined ? body.beforeAfter : (cloudSnap.beforeAfter || null);
-        if (mergedBA) {
-            mergedBA = { ...mergedBA };
-            if (mergedBA.beforeImage && mergedBA.beforeImage.startsWith("data:image/")) {
-                const m = mergedBA.beforeImage.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
-                if (m) {
-                    const ext = m[1] === "png" ? "png" : "jpg";
-                    const filePath = `assets/uploads/slider_before_${Date.now()}.${ext}`;
-                    const sha = await createBlob(m[2]);
-                    treeEntries.push({ path: filePath, mode: "100644", type: "blob", sha });
-                    mergedBA.beforeImage = filePath;
-                    mergedBA.beforeCloudUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${filePath}`;
-                }
-            }
-            if (mergedBA.afterImage && mergedBA.afterImage.startsWith("data:image/")) {
-                const m = mergedBA.afterImage.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
-                if (m) {
-                    const ext = m[1] === "png" ? "png" : "jpg";
-                    const filePath = `assets/uploads/slider_after_${Date.now()}.${ext}`;
-                    const sha = await createBlob(m[2]);
-                    treeEntries.push({ path: filePath, mode: "100644", type: "blob", sha });
-                    mergedBA.afterImage = filePath;
-                    mergedBA.afterCloudUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${filePath}`;
-                }
-            }
-        }
-
-        // Handle Testimonials
-        let mergedReviews = Array.isArray(body.testimonials)
-            ? body.testimonials
-            : (Array.isArray(cloudSnap.testimonials) ? cloudSnap.testimonials : []);
-        mergedReviews = await Promise.all(mergedReviews.map(async (rev) => {
-            const copy = { ...rev };
-            if (copy.avatar && copy.avatar.startsWith("data:image/")) {
-                const m = copy.avatar.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
-                if (m) {
-                    const ext = m[1] === "png" ? "png" : "jpg";
-                    const filePath = `assets/uploads/rev_${copy.id || Date.now()}.${ext}`;
-                    const sha = await createBlob(m[2]);
-                    treeEntries.push({ path: filePath, mode: "100644", type: "blob", sha });
-                    copy.avatar = filePath;
-                    copy.cloudUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${filePath}`;
-                }
-            }
-            return copy;
-        }));
-
-        const mergedConfig = {
-            ...(cloudSnap.customConfig || {}),
-            ...(body.customConfig || {})
-        };
-
-        const snapshotPayload = {
-            version: 1,
-            updatedAt: Date.now(),
-            securityKeyHash: body.securityKeyHash !== undefined ? body.securityKeyHash : (cloudSnap.securityKeyHash || null),
-            cloudPublic: { owner, repo, branch },
-            customLogo: finalCustomLogo,
-            customConfig: mergedConfig,
-            offerBanner: mergedOffer,
-            beforeAfter: mergedBA,
-            testimonials: mergedReviews,
-            portfolioItems: cleanedItems
-        };
-
-        const jsonBlobSha = await createBlob(Buffer.from(JSON.stringify(snapshotPayload, null, 2), "utf8").toString("base64"));
-        treeEntries.push({ path: "studio-data.json", mode: "100644", type: "blob", sha: jsonBlobSha });
-
-        if (body.dataJsContent) {
-            const dataJsSha = await createBlob(Buffer.from(String(body.dataJsContent), "utf8").toString("base64"));
-            treeEntries.push({ path: "js/data.js", mode: "100644", type: "blob", sha: dataJsSha });
-        }
-
-        // Atomic Commit with 422 Non-Fast-Forward Retry
-        let newCommitData = null;
-        for (let attempt = 0; attempt < 3; attempt++) {
-            const { commitSha, treeSha } = await fetchLatestHead();
-            const treeRes = await fetch(`${baseApi}/git/trees`, {
-                method: "POST",
-                headers,
-                body: JSON.stringify({ base_tree: treeSha, tree: treeEntries })
+            const snapshot = await fetchFullSnapshot({ includeSecurityHash: true });
+            return res.status(200).json({
+                ok: true,
+                synced: true,
+                mode: "supabase",
+                item: Array.isArray(savedRows) && savedRows[0] ? mapRowToItem(savedRows[0]) : mapRowToItem(row),
+                snapshot
             });
-            if (!treeRes.ok) {
-                const err = await treeRes.json().catch(() => ({}));
-                throw new Error(`Tree failed (${treeRes.status}): ${err.message || "Error"}`);
-            }
-            const treeData = await treeRes.json();
-
-            const commitRes = await fetch(`${baseApi}/git/commits`, {
-                method: "POST",
-                headers,
-                body: JSON.stringify({
-                    message: body.commitMessage || "Update via MSK Studio Mobile/Web Admin",
-                    tree: treeData.sha,
-                    parents: [commitSha]
-                })
-            });
-            if (!commitRes.ok) {
-                const err = await commitRes.json().catch(() => ({}));
-                throw new Error(`Commit failed (${commitRes.status}): ${err.message || "Error"}`);
-            }
-            newCommitData = await commitRes.json();
-
-            const patchRes = await fetch(`${baseApi}/git/refs/heads/${branch}`, {
-                method: "PATCH",
-                headers,
-                body: JSON.stringify({ sha: newCommitData.sha })
-            });
-            if (patchRes.ok) break;
-            if (patchRes.status === 422 && attempt < 2) continue;
-
-            const err = await patchRes.json().catch(() => ({}));
-            throw new Error(`Branch update failed (${patchRes.status}): ${err.message || "Error"}`);
         }
 
+        if (action === "delete_item") {
+            const id = Number(body.id);
+            if (!id || Number.isNaN(id)) {
+                return res.status(400).json({ ok: false, error: "Valid numeric item id required." });
+            }
+
+            const existingRows = await sbFetch(`/rest/v1/portfolio_items?id=eq.${id}&select=id,image,cloud_url`).catch(() => []);
+            await sbFetch(`/rest/v1/portfolio_items?id=eq.${id}`, {
+                method: "DELETE"
+            });
+
+            if (Array.isArray(existingRows) && existingRows[0]) {
+                await deleteStorageObjectByUrl(existingRows[0].image || existingRows[0].cloud_url);
+            }
+
+            const deletedIds = await getCurrentDeletedIds();
+            if (!deletedIds.includes(id)) {
+                deletedIds.push(id);
+                await upsertSetting("deletedIds", deletedIds);
+            }
+
+            const snapshot = await fetchFullSnapshot({ includeSecurityHash: true });
+            return res.status(200).json({
+                ok: true,
+                synced: true,
+                mode: "supabase",
+                deletedId: id,
+                snapshot
+            });
+        }
+
+        if (action === "save_setting") {
+            const key = String(body.key || "").trim();
+            if (!ALLOWED_SETTING_KEYS.has(key)) {
+                return res.status(400).json({ ok: false, error: `Unsupported setting key: ${key}` });
+            }
+
+            const processedValue = await processSettingValue(key, body.value);
+            await upsertSetting(key, processedValue);
+
+            const snapshot = await fetchFullSnapshot({ includeSecurityHash: true });
+            return res.status(200).json({
+                ok: true,
+                synced: true,
+                mode: "supabase",
+                key,
+                value: processedValue,
+                snapshot
+            });
+        }
+
+        // Default: sync_all (refresh / verify connection & return authoritative snapshot)
+        const snapshot = await fetchFullSnapshot({ includeSecurityHash: true });
         return res.status(200).json({
             ok: true,
             synced: true,
-            commitSha: newCommitData.sha,
-            snapshot: snapshotPayload
+            mode: "supabase",
+            snapshot
         });
     } catch (err) {
         return res.status(500).json({
             ok: false,
-            error: err.message || "Server cloud sync failed"
+            error: err.message || "Supabase cloud sync failed"
         });
     }
 };
