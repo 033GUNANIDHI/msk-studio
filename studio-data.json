@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796620628571,
+  "updatedAt": 1797225972410,
   "securityKeyHash": "aa8f3de13b47464515cd066498f4ca63f706ea1f5a8953e5b08c33a1eb88e351",
   "cloudPublic": {
     "owner": "033GUNANIDHI",
@@ -21,6 +21,25 @@
   "beforeAfter": null,
   "testimonials": [],
   "portfolioItems": [
+    {
+      "title": "flex",
+      "category": "flex",
+      "tag": "15 x 8",
+      "badge": "New Creation",
+      "subtitle": "Custom handcrafted design",
+      "mediaType": "image",
+      "videoUrl": "",
+      "image": "assets/uploads/art_1797225969952_1797225969952.jpg",
+      "ratio": "auto",
+      "dimensions": {
+        "width": 1400,
+        "height": 1120
+      },
+      "id": 1797225969952,
+      "createdAt": 1797225969952,
+      "updatedAt": 1797225969952,
+      "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1797225969952_1797225969952.jpg"
+    },
     {
       "title": "IMGINARY DESIGN FRAME",
       "category": "frames",
