@@ -8,7 +8,14 @@ const path = require("path");
 const DEFAULT_BUCKET = "msk-media";
 
 function getSupabaseConfig() {
-    const url = (process.env.SUPABASE_URL || "").trim().replace(/\/+$/, "");
+    let url = (process.env.SUPABASE_URL || "").trim().replace(/\/+$/, "");
+    // Strip trailing /rest/v1 or /storage/v1 if copied from Supabase Data API page
+    url = url.replace(/\/(?:rest|storage)\/v1$/i, "");
+    // Support accidental dashboard URL paste by converting to *.supabase.co
+    const dashMatch = url.match(/^https?:\/\/(?:app\.)?supabase\.com\/dashboard\/project\/([a-z0-9]+)/i);
+    if (dashMatch) {
+        url = `https://${dashMatch[1]}.supabase.co`;
+    }
     const serviceKey = (
         process.env.SUPABASE_SERVICE_ROLE_KEY ||
         process.env.SUPABASE_SECRET_KEY ||
@@ -57,7 +64,7 @@ async function sbFetch(apiPath, options = {}) {
         let parsed = null;
         try { parsed = JSON.parse(text); } catch {}
         const msg = (parsed && (parsed.message || parsed.error || parsed.hint)) || text || `HTTP ${res.status}`;
-        if (res.status === 404 || String(msg).includes("does not exist") || String(msg).includes("Could not find the table")) {
+        if (String(msg).includes("does not exist") || String(msg).includes("Could not find the table")) {
             throw new Error(`Supabase table/bucket missing (${msg}). Run supabase-setup.sql in Supabase SQL Editor first.`);
         }
         throw new Error(`Supabase error (${res.status}): ${msg}`);
