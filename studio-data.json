@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1797225972410,
+  "updatedAt": 1797227134617,
   "securityKeyHash": "aa8f3de13b47464515cd066498f4ca63f706ea1f5a8953e5b08c33a1eb88e351",
   "cloudPublic": {
     "owner": "033GUNANIDHI",
@@ -16,7 +16,8 @@
     "headline": "Special Festive Discount on Custom LED Acrylic & Spotify Frames!",
     "ctaText": "Try Live Mockup →",
     "endDate": "2026-12-08T10:00",
-    "image": ""
+    "image": "assets/uploads/offer_banner_1797227133532.png",
+    "cloudUrl": "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/offer_banner_1797227133532.png"
   },
   "beforeAfter": null,
   "testimonials": [],
