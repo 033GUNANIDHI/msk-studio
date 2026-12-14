@@ -4,6 +4,15 @@
 
 let ACTIVE_STUDIO_CONFIG = typeof STUDIO_CONFIG !== "undefined" ? { ...STUDIO_CONFIG } : {};
 let CLOUD_SNAPSHOT_REF = null;
+let ACTIVE_SERVICES_DATA = typeof SERVICES_DATA !== "undefined" ? SERVICES_DATA.map(s => ({ ...s })) : [];
+let ACTIVE_ESTIMATOR_PRESETS = typeof ESTIMATOR_PRESETS !== "undefined" ? JSON.parse(JSON.stringify(ESTIMATOR_PRESETS)) : {};
+let ACTIVE_PROMO_COUPONS = [];
+let WISHLIST_IDS = new Set();
+
+try {
+    const savedWish = JSON.parse(localStorage.getItem("msk_wishlist_ids") || "[]");
+    if (Array.isArray(savedWish)) savedWish.forEach(id => WISHLIST_IDS.add(String(id)));
+} catch {}
 
 function escapeHtml(str) {
     return String(str || "")
@@ -17,24 +26,84 @@ function escapeHtml(str) {
 document.addEventListener("DOMContentLoaded", async () => {
     initHeader();
     initParticleCanvas();
-    initWinterFestiveEffects();
     initTypewriter();
-    initServices();
     await initStudioConfigLinks();
+    await applyCustomServicesAndPricing(CLOUD_SNAPSHOT_REF);
+    initServices();
+    await initWinterFestiveEffects(CLOUD_SNAPSHOT_REF);
     await initPromoOfferBanner(CLOUD_SNAPSHOT_REF);
     await applyDynamicBeforeAfter(CLOUD_SNAPSHOT_REF);
     initBeforeAfterSlider();
     initFrameMockupStudio();
     await initPortfolio();
+    initWishlistModal();
     initHeroSlideshow();
     initPriceEstimator();
     await initTestimonials(CLOUD_SNAPSHOT_REF);
     initFaqAccordion();
+    initOrderTracker();
     initLightbox();
     initInquiryForm();
     initTiltEffect();
     initPwaAndUxPolish();
 });
+
+async function applyCustomServicesAndPricing(cloudSnap = null) {
+    let customSvc = null;
+    let coupons = [];
+    if (window.MSK_STORAGE) {
+        try {
+            customSvc = await window.MSK_STORAGE.pickLatestSetting("customServices", cloudSnap, "customServices", null);
+            coupons = await window.MSK_STORAGE.pickLatestSetting("promoCoupons", cloudSnap, "promoCoupons", []);
+        } catch {}
+    }
+
+    if (customSvc && typeof customSvc === "object") {
+        if (Array.isArray(customSvc.services)) {
+            const overrideMap = new Map(customSvc.services.map(s => [s.id, s]));
+            ACTIVE_SERVICES_DATA = ACTIVE_SERVICES_DATA.map(svc => {
+                const ov = overrideMap.get(svc.id);
+                return ov ? { ...svc, ...ov } : svc;
+            });
+        }
+        if (customSvc.estimatorPresets && typeof customSvc.estimatorPresets === "object") {
+            Object.keys(customSvc.estimatorPresets).forEach(k => {
+                if (ACTIVE_ESTIMATOR_PRESETS[k]) {
+                    ACTIVE_ESTIMATOR_PRESETS[k] = {
+                        ...ACTIVE_ESTIMATOR_PRESETS[k],
+                        ...customSvc.estimatorPresets[k]
+                    };
+                }
+            });
+        }
+    }
+
+    ACTIVE_PROMO_COUPONS = Array.isArray(coupons) ? coupons : [];
+}
+
+function evaluateCoupon(rawCode, subtotal) {
+    const code = String(rawCode || "").trim().toUpperCase();
+    if (!code) return { valid: false, message: "Enter a coupon code first." };
+    const coupon = ACTIVE_PROMO_COUPONS.find(c => String(c.code || "").trim().toUpperCase() === code && c.active !== false);
+    if (!coupon) {
+        return { valid: false, message: "Invalid or expired coupon code." };
+    }
+    const minOrder = Number(coupon.minOrder) || 0;
+    if (subtotal < minOrder) {
+        return { valid: false, message: `Minimum order ₹${minOrder.toLocaleString("en-IN")} required for ${code}.` };
+    }
+    const val = Number(coupon.value) || 0;
+    let discount = coupon.discountType === "flat" ? val : Math.round((subtotal * val) / 100);
+    discount = Math.max(0, Math.min(subtotal, discount));
+    const desc = coupon.discountType === "flat" ? `₹${val} OFF` : `${val}% OFF`;
+    return {
+        valid: true,
+        code,
+        discount,
+        finalTotal: Math.max(0, subtotal - discount),
+        message: `✓ ${code} applied (${desc} • Saved ₹${discount.toLocaleString("en-IN")})`
+    };
+}
 
 /* ==========================================================================
    1. Setup Links & Info from Cloud + Local + STUDIO_CONFIG
@@ -281,7 +350,7 @@ function initTypewriter() {
    ========================================================================== */
 function initServices() {
     const container = document.getElementById("servicesGrid");
-    if (!container || !SERVICES_DATA) return;
+    if (!container || !ACTIVE_SERVICES_DATA.length) return;
 
     const iconMap = {
         frame: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
@@ -294,25 +363,25 @@ function initServices() {
 
     const checkIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
 
-    container.innerHTML = SERVICES_DATA.map(s => `
-        <div class="service-card" data-service-id="${s.id}">
+    container.innerHTML = ACTIVE_SERVICES_DATA.map(s => `
+        <div class="service-card" data-service-id="${escapeHtml(s.id)}">
             <div class="service-card-top">
                 <div class="service-header-row">
                     <div class="service-icon-wrap">${iconMap[s.icon] || iconMap.frame}</div>
-                    <span class="service-badge">${s.badge}</span>
+                    <span class="service-badge">${escapeHtml(s.badge)}</span>
                 </div>
-                <h3 class="service-title">${s.title}</h3>
-                <p class="service-desc">${s.desc}</p>
+                <h3 class="service-title">${escapeHtml(s.title)}</h3>
+                <p class="service-desc">${escapeHtml(s.desc)}</p>
                 <ul class="service-highlights">
-                    ${s.highlights.map(h => `<li>${checkIcon} ${h}</li>`).join("")}
+                    ${(s.highlights || []).map(h => `<li>${checkIcon} ${escapeHtml(h)}</li>`).join("")}
                 </ul>
             </div>
             <div class="service-footer">
                 <div class="price-tag">
                     <span class="price-label">Starts From</span>
-                    <span class="price-val">${s.startingPrice}</span>
+                    <span class="price-val">${escapeHtml(s.startingPrice)}</span>
                 </div>
-                <button class="btn btn-secondary btn-sm" onclick="selectServiceForCalculator('${s.id}')">
+                <button class="btn btn-secondary btn-sm" onclick="selectServiceForCalculator('${escapeHtml(s.id)}')">
                     Calculate & Order →
                 </button>
             </div>
@@ -459,19 +528,28 @@ async function initPortfolio() {
 
     CURRENT_ALL_PORTFOLIO = Array.from(mergedMap.values());
 
+    let currentSearchQuery = "";
+    const searchInput = document.getElementById("portfolioSearchInput");
+    const searchClear = document.getElementById("portfolioSearchClear");
+
     function renderItems(filter = "all", page = 1) {
         currentFilterCategory = filter;
         currentPortfolioPage = page;
 
-        const filtered = filter === "all" 
-            ? CURRENT_ALL_PORTFOLIO 
-            : CURRENT_ALL_PORTFOLIO.filter(item => item.category === filter);
+        const q = currentSearchQuery.trim().toLowerCase();
+        const filtered = CURRENT_ALL_PORTFOLIO.filter(item => {
+            const catMatch = filter === "all" || item.category === filter;
+            if (!catMatch) return false;
+            if (!q) return true;
+            const hay = `${item.title || ""} ${item.tag || ""} ${item.badge || ""} ${item.subtitle || ""} ${item.category || ""}`.toLowerCase();
+            return hay.includes(q);
+        });
 
         if (filtered.length === 0) {
             grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 3.5rem 1.5rem; background: #FFFFFF; border: 2px dashed rgba(119,0,20,0.18); border-radius: 18px;">
-                <h4 style="color: var(--color-burgundy); font-size: 1.25rem; margin-bottom: 0.5rem;">No artworks in this category yet</h4>
-                <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.2rem;">Upload your customized frames, posters, or flex designs via the Admin Panel!</p>
-                <a href="admin.html" class="btn btn-secondary btn-sm">Open Admin Panel ⚙️</a>
+                <h4 style="color: var(--color-burgundy); font-size: 1.25rem; margin-bottom: 0.5rem;">${q ? "No matching artworks found" : "No artworks in this category yet"}</h4>
+                <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.2rem;">${q ? "Try searching another keyword like A3, Flex, Frame, or clear search." : "Upload your customized frames, posters, or flex designs via the Admin Panel!"}</p>
+                ${q ? `<button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('portfolioSearchClear').click()">Clear Search</button>` : `<a href="admin.html" class="btn btn-secondary btn-sm">Open Admin Panel ⚙️</a>`}
             </div>`;
             if (paginationContainer) paginationContainer.innerHTML = "";
             return;
@@ -491,12 +569,16 @@ async function initPortfolio() {
             const safeSub = escapeHtml(item.subtitle || "");
             const safeTag = escapeHtml(item.tag || "MSK Art");
             const safeBadge = escapeHtml(isVideo ? "▶ VIDEO" : (item.badge || "Featured"));
+            const isSaved = WISHLIST_IDS.has(String(item.id));
             return `
             <div class="portfolio-item ${item.ratio ? 'ratio-' + item.ratio : 'ratio-auto'}" onclick="openLightbox('${escapeHtml(item.id)}')">
                 <div class="portfolio-img-wrap ${item.ratio ? 'ratio-' + item.ratio : 'ratio-auto'}">
                     <img src="${escapeHtml(thumbSrc)}" ${item.cloudUrl ? `onerror="if(this.src !== '${escapeHtml(item.cloudUrl)}') this.src='${escapeHtml(item.cloudUrl)}';"` : ''} alt="${safeTitle}" loading="lazy">
                     <span class="portfolio-tag-pill">${safeTag}</span>
                     <span class="portfolio-badge-pill">${safeBadge}</span>
+                    <button type="button" class="wishlist-card-btn ${isSaved ? 'saved' : ''}" onclick="toggleWishlistItem('${escapeHtml(item.id)}', event)" aria-label="Save to shortlist" title="${isSaved ? 'Remove from shortlist' : 'Save to shortlist'}">
+                        ${isSaved ? '♥' : '♡'}
+                    </button>
                     ${isVideo ? `<div class="portfolio-play-center" aria-hidden="true"><span>▶</span></div>` : ''}
                     <div class="portfolio-overlay">
                         <h4 class="portfolio-title">${safeTitle}</h4>
@@ -554,6 +636,24 @@ async function initPortfolio() {
     };
 
     renderItems("all", 1);
+    window.rerenderCurrentPortfolio = () => renderItems(currentFilterCategory, currentPortfolioPage);
+
+    if (searchInput) {
+        searchInput.addEventListener("input", () => {
+            currentSearchQuery = searchInput.value;
+            if (searchClear) searchClear.style.display = currentSearchQuery ? "flex" : "none";
+            renderItems(currentFilterCategory, 1);
+        });
+    }
+
+    if (searchClear && searchInput) {
+        searchClear.addEventListener("click", () => {
+            searchInput.value = "";
+            currentSearchQuery = "";
+            searchClear.style.display = "none";
+            renderItems(currentFilterCategory, 1);
+        });
+    }
 
     if (filterNav) {
         const buttons = filterNav.querySelectorAll(".filter-btn");
@@ -702,6 +802,10 @@ function initPriceEstimator() {
     const expressDeliveryCheck = document.getElementById("checkExpressDelivery");
     
     const priceDisplay = document.getElementById("summaryTotalPrice");
+    const origPriceDisplay = document.getElementById("summaryOriginalPrice");
+    const couponInput = document.getElementById("estimatorCouponInput");
+    const couponBtn = document.getElementById("btnApplyEstimatorCoupon");
+    const couponFeedback = document.getElementById("estimatorCouponFeedback");
     const itemSummaryService = document.getElementById("summaryServiceName");
     const itemSummaryOption = document.getElementById("summaryOptionName");
     const itemSummaryFinish = document.getElementById("summaryFinishName");
@@ -709,23 +813,25 @@ function initPriceEstimator() {
 
     if (!serviceSelect || !optionSelect || !finishSelect) return;
 
+    let appliedCouponCode = "";
+
     // Populate service select options
-    serviceSelect.innerHTML = Object.keys(ESTIMATOR_PRESETS).map(key => `
-        <option value="${key}">${ESTIMATOR_PRESETS[key].name}</option>
+    serviceSelect.innerHTML = Object.keys(ACTIVE_ESTIMATOR_PRESETS).map(key => `
+        <option value="${escapeHtml(key)}">${escapeHtml(ACTIVE_ESTIMATOR_PRESETS[key].name)}</option>
     `).join("");
 
     function updateOptions() {
         const currentServiceKey = serviceSelect.value;
-        const preset = ESTIMATOR_PRESETS[currentServiceKey];
+        const preset = ACTIVE_ESTIMATOR_PRESETS[currentServiceKey];
 
         // Options
         optionSelect.innerHTML = preset.options.map((opt, idx) => `
-            <option value="${idx}" data-price="${opt.addPrice}">${opt.label}</option>
+            <option value="${idx}" data-price="${opt.addPrice}">${escapeHtml(opt.label)}</option>
         `).join("");
 
         // Finishes
         finishSelect.innerHTML = preset.finishes.map((f, idx) => `
-            <option value="${idx}" data-price="${f.addPrice}">${f.label}</option>
+            <option value="${idx}" data-price="${f.addPrice}">${escapeHtml(f.label)}</option>
         `).join("");
 
         calculateTotal();
@@ -733,12 +839,12 @@ function initPriceEstimator() {
 
     function calculateTotal() {
         const currentServiceKey = serviceSelect.value;
-        const preset = ESTIMATOR_PRESETS[currentServiceKey];
+        const preset = ACTIVE_ESTIMATOR_PRESETS[currentServiceKey];
 
         const optSelected = optionSelect.options[optionSelect.selectedIndex];
         const finishSelected = finishSelect.options[finishSelect.selectedIndex];
 
-        const base = preset.basePrice;
+        const base = Number(preset.basePrice) || 0;
         const optAdd = optSelected ? parseInt(optSelected.getAttribute("data-price") || 0) : 0;
         const finishAdd = finishSelected ? parseInt(finishSelected.getAttribute("data-price") || 0) : 0;
 
@@ -754,11 +860,40 @@ function initPriceEstimator() {
             addOnsList.push("Priority Rush Processing (+₹199)");
         }
 
-        const total = base + optAdd + finishAdd + addOns;
+        const subtotal = base + optAdd + finishAdd + addOns;
+        let finalTotal = subtotal;
+        let couponNote = "";
+
+        if (appliedCouponCode) {
+            const evalRes = evaluateCoupon(appliedCouponCode, subtotal);
+            if (evalRes.valid) {
+                finalTotal = evalRes.finalTotal;
+                couponNote = `\n🏷️ Coupon Applied: ${evalRes.code} (-₹${evalRes.discount.toLocaleString("en-IN")})`;
+                if (origPriceDisplay) {
+                    origPriceDisplay.textContent = `₹${subtotal.toLocaleString("en-IN")}`;
+                    origPriceDisplay.style.display = "inline";
+                }
+                if (couponFeedback) {
+                    couponFeedback.textContent = evalRes.message;
+                    couponFeedback.style.color = "#16a34a";
+                    couponFeedback.style.display = "block";
+                }
+            } else {
+                appliedCouponCode = "";
+                if (origPriceDisplay) origPriceDisplay.style.display = "none";
+                if (couponFeedback) {
+                    couponFeedback.textContent = evalRes.message;
+                    couponFeedback.style.color = "#dc2626";
+                    couponFeedback.style.display = "block";
+                }
+            }
+        } else {
+            if (origPriceDisplay) origPriceDisplay.style.display = "none";
+        }
 
         // Animate counter
         if (priceDisplay) {
-            priceDisplay.textContent = total.toLocaleString("en-IN");
+            priceDisplay.textContent = finalTotal.toLocaleString("en-IN");
         }
 
         // Update summary text
@@ -774,14 +909,24 @@ function initPriceEstimator() {
 🎨 Service: ${preset.name}
 📐 Specification: ${optSelected ? optSelected.text : ''}
 ✨ Finish/Speed: ${finishSelected ? finishSelected.text : ''}
-🎁 Extras: ${addOnsList.length > 0 ? addOnsList.join(", ") : "Standard"}
-💰 Estimated Total: ₹${total.toLocaleString("en-IN")}
+🎁 Extras: ${addOnsList.length > 0 ? addOnsList.join(", ") : "Standard"}${couponNote}
+💰 Estimated Total: ₹${finalTotal.toLocaleString("en-IN")}
 ━━━━━━━━━━━━━━━━━
 Please guide me on sending photos/files and payment details!`;
 
             const waLink = `https://wa.me/${ACTIVE_STUDIO_CONFIG.whatsappNumber || STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
             waOrderBtn.href = waLink;
         }
+    }
+
+    if (couponBtn && couponInput) {
+        couponBtn.addEventListener("click", () => {
+            appliedCouponCode = couponInput.value.trim().toUpperCase();
+            if (!appliedCouponCode && couponFeedback) {
+                couponFeedback.style.display = "none";
+            }
+            calculateTotal();
+        });
     }
 
     serviceSelect.addEventListener("change", updateOptions);
@@ -1255,7 +1400,12 @@ function initFrameMockupStudio() {
     const sizeSelect = document.getElementById("frameSizeSelect");
     const fitSelect = document.getElementById("frameFitSelect");
     const priceEl = document.getElementById("frameMockupPrice");
+    const origFramePriceEl = document.getElementById("frameMockupOriginalPrice");
+    const frameCouponInput = document.getElementById("frameCouponInput");
+    const frameCouponBtn = document.getElementById("btnApplyFrameCoupon");
+    const frameCouponFeedback = document.getElementById("frameCouponFeedback");
     const downloadBtn = document.getElementById("btnDownloadMockup");
+    const shareBtn = document.getElementById("btnShareMockup");
     const orderBtn = document.getElementById("btnOrderFrameMockup");
 
     if (!wrapper || !previewImg) return;
@@ -1263,6 +1413,7 @@ function initFrameMockupStudio() {
     let selectedStyle = "led-glow";
     let selectedStyleLabel = "LED Backlit Glow";
     let baseStylePrice = 699;
+    let appliedFrameCoupon = "";
 
     function updateMockupUI() {
         wrapper.className = `frame-mockup-wrapper style-${selectedStyle}`;
@@ -1276,16 +1427,54 @@ function initFrameMockupStudio() {
 
         const sizeOpt = sizeSelect ? sizeSelect.options[sizeSelect.selectedIndex] : null;
         const addPrice = sizeOpt ? parseInt(sizeOpt.getAttribute("data-add") || "0", 10) : 0;
-        const total = baseStylePrice + addPrice;
-        if (priceEl) priceEl.textContent = total.toLocaleString("en-IN");
+        const subtotal = baseStylePrice + addPrice;
+        let finalTotal = subtotal;
+        let couponLine = "";
+
+        if (appliedFrameCoupon) {
+            const evalRes = evaluateCoupon(appliedFrameCoupon, subtotal);
+            if (evalRes.valid) {
+                finalTotal = evalRes.finalTotal;
+                couponLine = `\n🏷️ Coupon: ${evalRes.code} (-₹${evalRes.discount.toLocaleString("en-IN")})`;
+                if (origFramePriceEl) {
+                    origFramePriceEl.textContent = `₹${subtotal.toLocaleString("en-IN")} `;
+                    origFramePriceEl.style.display = "inline";
+                }
+                if (frameCouponFeedback) {
+                    frameCouponFeedback.textContent = evalRes.message;
+                    frameCouponFeedback.style.color = "#16a34a";
+                    frameCouponFeedback.style.display = "block";
+                }
+            } else {
+                appliedFrameCoupon = "";
+                if (origFramePriceEl) origFramePriceEl.style.display = "none";
+                if (frameCouponFeedback) {
+                    frameCouponFeedback.textContent = evalRes.message;
+                    frameCouponFeedback.style.color = "#dc2626";
+                    frameCouponFeedback.style.display = "block";
+                }
+            }
+        } else {
+            if (origFramePriceEl) origFramePriceEl.style.display = "none";
+        }
+
+        if (priceEl) priceEl.textContent = finalTotal.toLocaleString("en-IN");
 
         if (orderBtn) {
             const waNum = ACTIVE_STUDIO_CONFIG.whatsappNumber || STUDIO_CONFIG.whatsappNumber;
             const sizeText = sizeOpt ? sizeOpt.value : "8x12 inches";
             const songLine = isSpotify && songInput ? `\n🎵 Spotify Track: ${songInput.value} - ${artistInput ? artistInput.value : ""}` : "";
-            const msg = `Vanakkam MSK Studio! I created a frame mockup on your website and want to order:\n━━━━━━━━━━━━━━━━━\n🖼️ Frame Style: ${selectedStyleLabel}\n📐 Frame Size: ${sizeText}${songLine}\n💰 Estimated Price: ₹${total.toLocaleString("en-IN")}\n━━━━━━━━━━━━━━━━━\nI will send my photo right now!`;
+            const msg = `Vanakkam MSK Studio! I created a frame mockup on your website and want to order:\n━━━━━━━━━━━━━━━━━\n🖼️ Frame Style: ${selectedStyleLabel}\n📐 Frame Size: ${sizeText}${songLine}${couponLine}\n💰 Estimated Price: ₹${finalTotal.toLocaleString("en-IN")}\n━━━━━━━━━━━━━━━━━\nI will send my photo right now!`;
             orderBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
         }
+    }
+
+    if (frameCouponBtn && frameCouponInput) {
+        frameCouponBtn.addEventListener("click", () => {
+            appliedFrameCoupon = frameCouponInput.value.trim().toUpperCase();
+            if (!appliedFrameCoupon && frameCouponFeedback) frameCouponFeedback.style.display = "none";
+            updateMockupUI();
+        });
     }
 
     if (fileInput) {
@@ -1328,102 +1517,133 @@ function initFrameMockupStudio() {
     if (sizeSelect) sizeSelect.addEventListener("change", updateMockupUI);
     if (fitSelect) fitSelect.addEventListener("change", updateMockupUI);
 
+    function renderFrameMockupCanvas() {
+        const canvas = document.createElement("canvas");
+        const isSpotify = selectedStyle === "spotify-frame";
+        canvas.width = 900;
+        canvas.height = isSpotify ? 1240 : 1080;
+        const ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = "#FDF5E6";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const fx = 90, fy = 80, fw = 720, fh = isSpotify ? 1060 : 900;
+        if (selectedStyle === "led-glow") {
+            ctx.shadowColor = "rgba(248, 183, 57, 0.85)";
+            ctx.shadowBlur = 45;
+        } else {
+            ctx.shadowColor = "rgba(59, 0, 11, 0.35)";
+            ctx.shadowBlur = 32;
+            ctx.shadowOffsetY = 18;
+        }
+
+        const borderColors = {
+            "led-glow": "#4E000D",
+            "matte-black": "#1c1c1e",
+            "xanthous-gold": "#D49317",
+            "acrylic-glass": "#FFFFFF",
+            "spotify-frame": "#121212"
+        };
+        ctx.fillStyle = borderColors[selectedStyle] || "#1c1c1e";
+        ctx.fillRect(fx, fy, fw, fh);
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+
+        const pad = selectedStyle === "acrylic-glass" ? 14 : 36;
+        const matPad = selectedStyle === "matte-black" || selectedStyle === "xanthous-gold" ? 28 : 0;
+        if (matPad > 0) {
+            ctx.fillStyle = "#FFFDF9";
+            ctx.fillRect(fx + pad, fy + pad, fw - pad * 2, fh - pad * 2);
+        }
+
+        const ix = fx + pad + matPad;
+        const iy = fy + pad + matPad;
+        const iw = fw - (pad + matPad) * 2;
+        const ih = (isSpotify ? fh - 210 : fh) - (pad + matPad) * 2;
+
+        ctx.fillStyle = "#140003";
+        ctx.fillRect(ix, iy, iw, ih);
+
+        const img = previewImg;
+        if (img && img.naturalWidth > 0) {
+            const imgRatio = img.naturalWidth / img.naturalHeight;
+            const boxRatio = iw / ih;
+            let dw, dh, dx, dy;
+            const useContain = fitSelect && fitSelect.value === "contain";
+            if (useContain ? imgRatio > boxRatio : imgRatio < boxRatio) {
+                dw = iw;
+                dh = iw / imgRatio;
+            } else {
+                dh = ih;
+                dw = ih * imgRatio;
+            }
+            dx = ix + (iw - dw) / 2;
+            dy = iy + (ih - dh) / 2;
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(ix, iy, iw, ih);
+            ctx.clip();
+            ctx.drawImage(img, dx, dy, dw, dh);
+            ctx.restore();
+        }
+
+        if (isSpotify) {
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "bold 28px sans-serif";
+            ctx.fillText(songInput ? songInput.value : "Memory Song", ix, iy + ih + 65);
+            ctx.fillStyle = "#F8B739";
+            ctx.font = "600 20px sans-serif";
+            ctx.fillText(artistInput ? artistInput.value : "MSK STUDIO", ix, iy + ih + 102);
+        }
+
+        ctx.fillStyle = "rgba(119, 0, 20, 0.55)";
+        ctx.font = "bold 18px sans-serif";
+        ctx.fillText("MSK STUDIO • Frame Preview", 320, canvas.height - 28);
+        return canvas;
+    }
+
     if (downloadBtn) {
         downloadBtn.addEventListener("click", () => {
             try {
-                const canvas = document.createElement("canvas");
-                const isSpotify = selectedStyle === "spotify-frame";
-                canvas.width = 900;
-                canvas.height = isSpotify ? 1240 : 1080;
-                const ctx = canvas.getContext("2d");
-
-                // Soft studio wall background
-                ctx.fillStyle = "#FDF5E6";
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                // Frame outer border & glow
-                const fx = 90, fy = 80, fw = 720, fh = isSpotify ? 1060 : 900;
-                if (selectedStyle === "led-glow") {
-                    ctx.shadowColor = "rgba(248, 183, 57, 0.85)";
-                    ctx.shadowBlur = 45;
-                } else {
-                    ctx.shadowColor = "rgba(59, 0, 11, 0.35)";
-                    ctx.shadowBlur = 32;
-                    ctx.shadowOffsetY = 18;
-                }
-
-                const borderColors = {
-                    "led-glow": "#4E000D",
-                    "matte-black": "#1c1c1e",
-                    "xanthous-gold": "#D49317",
-                    "acrylic-glass": "#FFFFFF",
-                    "spotify-frame": "#121212"
-                };
-                ctx.fillStyle = borderColors[selectedStyle] || "#1c1c1e";
-                ctx.fillRect(fx, fy, fw, fh);
-                ctx.shadowBlur = 0;
-                ctx.shadowOffsetY = 0;
-
-                // Inner mat / photo area
-                const pad = selectedStyle === "acrylic-glass" ? 14 : 36;
-                const matPad = selectedStyle === "matte-black" || selectedStyle === "xanthous-gold" ? 28 : 0;
-                if (matPad > 0) {
-                    ctx.fillStyle = "#FFFDF9";
-                    ctx.fillRect(fx + pad, fy + pad, fw - pad * 2, fh - pad * 2);
-                }
-
-                const ix = fx + pad + matPad;
-                const iy = fy + pad + matPad;
-                const iw = fw - (pad + matPad) * 2;
-                const ih = (isSpotify ? fh - 210 : fh) - (pad + matPad) * 2;
-
-                ctx.fillStyle = "#140003";
-                ctx.fillRect(ix, iy, iw, ih);
-
-                const img = previewImg;
-                if (img && img.naturalWidth > 0) {
-                    const imgRatio = img.naturalWidth / img.naturalHeight;
-                    const boxRatio = iw / ih;
-                    let dw, dh, dx, dy;
-                    const useContain = fitSelect && fitSelect.value === "contain";
-                    if (useContain ? imgRatio > boxRatio : imgRatio < boxRatio) {
-                        dw = iw;
-                        dh = iw / imgRatio;
-                    } else {
-                        dh = ih;
-                        dw = ih * imgRatio;
-                    }
-                    dx = ix + (iw - dw) / 2;
-                    dy = iy + (ih - dh) / 2;
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.rect(ix, iy, iw, ih);
-                    ctx.clip();
-                    ctx.drawImage(img, dx, dy, dw, dh);
-                    ctx.restore();
-                }
-
-                if (isSpotify) {
-                    ctx.fillStyle = "#FFFFFF";
-                    ctx.font = "bold 28px sans-serif";
-                    ctx.fillText(songInput ? songInput.value : "Memory Song", ix, iy + ih + 65);
-                    ctx.fillStyle = "#F8B739";
-                    ctx.font = "600 20px sans-serif";
-                    ctx.fillText(artistInput ? artistInput.value : "MSK STUDIO", ix, iy + ih + 102);
-                }
-
-                // Subtle watermark
-                ctx.fillStyle = "rgba(119, 0, 20, 0.55)";
-                ctx.font = "bold 18px sans-serif";
-                ctx.fillText("MSK STUDIO • Frame Preview", 320, canvas.height - 28);
-
+                const canvas = renderFrameMockupCanvas();
                 const link = document.createElement("a");
                 link.download = `msk-studio-frame-${selectedStyle}.png`;
                 link.href = canvas.toDataURL("image/png");
                 link.click();
                 showToast("Frame mockup downloaded! Send it on WhatsApp 💬");
-            } catch (err) {
+            } catch {
                 showToast("Preview ready! Take a screenshot or click Order on WhatsApp.");
+            }
+        });
+    }
+
+    if (shareBtn) {
+        shareBtn.addEventListener("click", async () => {
+            try {
+                const canvas = renderFrameMockupCanvas();
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+                if (blob && navigator.canShare) {
+                    const file = new File([blob], `msk-studio-${selectedStyle}.png`, { type: "image/png" });
+                    if (navigator.canShare({ files: [file] })) {
+                        const sizeOpt = sizeSelect ? sizeSelect.options[sizeSelect.selectedIndex] : null;
+                        await navigator.share({
+                            title: "MSK STUDIO Frame Preview",
+                            text: `MSK Studio Frame Mockup (${selectedStyleLabel} • ${sizeOpt ? sizeOpt.value : "A4"})`,
+                            files: [file]
+                        });
+                        showToast("Shared frame preview! 🚀");
+                        return;
+                    }
+                }
+                const link = document.createElement("a");
+                link.download = `msk-studio-frame-${selectedStyle}.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+                showToast("Preview saved! Attach it directly in WhatsApp 💬");
+            } catch (err) {
+                if (err && err.name !== "AbortError") {
+                    showToast("Preview ready! Click Save or Order on WhatsApp.");
+                }
             }
         });
     }
@@ -1487,19 +1707,65 @@ function initPwaAndUxPolish() {
 }
 
 /* ==========================================================================
-   18. Winter Snowfall & Christmas Festive Lights (Theme-Matched)
+   18. Admin-Controlled Seasonal Festival Theme (Winter / Pongal / Diwali / Valentine)
    ========================================================================== */
-function initWinterFestiveEffects() {
+async function initWinterFestiveEffects(cloudSnap = null) {
     const lightsStrip = document.getElementById("festiveLightsStrip");
     const canvas = document.getElementById("snowCanvas");
     const toggleBtn = document.getElementById("snowToggleBtn");
+    const heroSeasonEl = document.getElementById("heroSeasonBadgeText");
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    let themeCfg = { theme: "winter", showToggle: true };
+    if (window.MSK_STORAGE) {
+        try {
+            const loaded = await window.MSK_STORAGE.pickLatestSetting("seasonalTheme", cloudSnap, "seasonalTheme", themeCfg);
+            if (loaded && loaded.theme) themeCfg = loaded;
+        } catch {}
+    }
+
+    const activeTheme = String(themeCfg.theme || "winter").toLowerCase();
+    const THEME_META = {
+        winter: {
+            icon: "❄️",
+            badge: "❄️ Festive Season • Orders Open • All-India Safe Delivery",
+            bulbs: ["gold", "burgundy", "emerald", "pearl"]
+        },
+        pongal: {
+            icon: "🌾",
+            badge: "🌾 Pongal Special • Orders Open • All-India Safe Delivery",
+            bulbs: ["gold", "amber", "emerald", "pearl"]
+        },
+        diwali: {
+            icon: "🪔",
+            badge: "🪔 Festive Glow • Orders Open • All-India Safe Delivery",
+            bulbs: ["amber", "gold", "burgundy", "pearl"]
+        },
+        valentine: {
+            icon: "❤️",
+            badge: "❤️ Gift Season • Orders Open • All-India Safe Delivery",
+            bulbs: ["rose", "burgundy", "gold", "pearl"]
+        },
+        none: {
+            icon: "✨",
+            badge: "Orders Open • All-India Safe Delivery",
+            bulbs: []
+        }
+    };
+
+    const meta = THEME_META[activeTheme] || THEME_META.winter;
+    if (heroSeasonEl) heroSeasonEl.textContent = meta.badge;
+
+    if (activeTheme === "none") {
+        if (lightsStrip) lightsStrip.style.display = "none";
+        if (toggleBtn) toggleBtn.style.display = "none";
+        return;
+    }
+
     if (lightsStrip) {
-        const colors = ["gold", "burgundy", "emerald", "pearl"];
         const bulbCount = window.innerWidth < 768 ? 16 : 30;
         lightsStrip.innerHTML = Array.from({ length: bulbCount }, (_, i) => {
-            const cls = colors[i % colors.length];
+            const cls = meta.bulbs[i % meta.bulbs.length];
             return `<span class="festive-bulb ${cls}"></span>`;
         }).join("");
     }
@@ -1508,12 +1774,17 @@ function initWinterFestiveEffects() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let snowEnabled = !reducedMotion;
+    let fxEnabled = !reducedMotion;
     try {
         const saved = localStorage.getItem("msk_snow_enabled");
-        if (saved === "0") snowEnabled = false;
-        if (saved === "1" && !reducedMotion) snowEnabled = true;
+        if (saved === "0") fxEnabled = false;
+        if (saved === "1" && !reducedMotion) fxEnabled = true;
     } catch {}
+
+    if (toggleBtn) {
+        toggleBtn.textContent = meta.icon;
+        toggleBtn.style.display = themeCfg.showToggle === false ? "none" : "flex";
+    }
 
     let width = canvas.width = window.innerWidth;
     let height = canvas.height = window.innerHeight;
@@ -1528,28 +1799,35 @@ function initWinterFestiveEffects() {
     const flakes = Array.from({ length: flakeCount }, (_, idx) => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 2.6 + 1.4,
-        speedY: Math.random() * 0.85 + 0.45,
+        r: Math.random() * 2.6 + 1.5,
+        speedY: activeTheme === "diwali" ? -(Math.random() * 0.75 + 0.35) : (Math.random() * 0.85 + 0.45),
         swayAmp: Math.random() * 0.45 + 0.15,
         swayPhase: Math.random() * Math.PI * 2,
         rot: Math.random() * Math.PI * 2,
         rotSpeed: (Math.random() - 0.5) * 0.02,
-        alpha: Math.random() * 0.45 + 0.4,
-        isGoldStar: idx % 6 === 0
+        alpha: Math.random() * 0.45 + 0.42,
+        variant: idx % 6
     }));
 
-    function drawCrystalFlake(f) {
+    function drawParticle(f) {
         ctx.save();
         ctx.translate(f.x, f.y);
         ctx.rotate(f.rot);
         ctx.globalAlpha = f.alpha;
 
-        if (f.isGoldStar) {
-            // Warm Xanthous Gold Christmas sparkle
-            const s = f.r * 1.45;
-            ctx.fillStyle = "#F8B739";
-            ctx.shadowColor = "rgba(248, 183, 57, 0.7)";
-            ctx.shadowBlur = 6;
+        if (activeTheme === "valentine" && f.variant !== 0) {
+            const s = f.r * 1.4;
+            ctx.fillStyle = f.variant % 2 === 0 ? "#D91E43" : "#FB7185";
+            ctx.beginPath();
+            ctx.moveTo(0, s * 0.4);
+            ctx.bezierCurveTo(-s, -s * 0.5, -s * 1.2, s * 0.5, 0, s * 1.25);
+            ctx.bezierCurveTo(s * 1.2, s * 0.5, s, -s * 0.5, 0, s * 0.4);
+            ctx.fill();
+        } else if (activeTheme === "diwali" || activeTheme === "pongal" || f.variant === 0) {
+            const s = f.r * 1.55;
+            ctx.fillStyle = (activeTheme === "pongal" && f.variant % 3 === 1) ? "#10B981" : (activeTheme === "diwali" && f.variant % 2 === 1 ? "#F59E0B" : "#F8B739");
+            ctx.shadowColor = "rgba(248, 183, 57, 0.75)";
+            ctx.shadowBlur = 7;
             ctx.beginPath();
             ctx.moveTo(0, -s);
             ctx.quadraticCurveTo(0, 0, s, 0);
@@ -1558,7 +1836,6 @@ function initWinterFestiveEffects() {
             ctx.quadraticCurveTo(0, 0, 0, -s);
             ctx.fill();
         } else {
-            // Frosted winter snow crystal visible on both light alabaster & dark burgundy
             ctx.beginPath();
             ctx.arc(0, 0, f.r, 0, Math.PI * 2);
             ctx.fillStyle = "#FFFFFF";
@@ -1572,8 +1849,8 @@ function initWinterFestiveEffects() {
         ctx.restore();
     }
 
-    function tickSnow() {
-        if (!snowEnabled || document.hidden) {
+    function tickFx() {
+        if (!fxEnabled || document.hidden) {
             rafId = null;
             return;
         }
@@ -1586,29 +1863,32 @@ function initWinterFestiveEffects() {
             f.x += Math.sin(f.swayPhase) * f.swayAmp;
             f.rot += f.rotSpeed;
 
-            if (f.y > height + 10) {
+            if (f.speedY > 0 && f.y > height + 10) {
                 f.y = -10;
+                f.x = Math.random() * width;
+            } else if (f.speedY < 0 && f.y < -10) {
+                f.y = height + 10;
                 f.x = Math.random() * width;
             }
             if (f.x > width + 10) f.x = -10;
             if (f.x < -10) f.x = width + 10;
 
-            drawCrystalFlake(f);
+            drawParticle(f);
         }
 
-        rafId = requestAnimationFrame(tickSnow);
+        rafId = requestAnimationFrame(tickFx);
     }
 
-    function syncSnowState() {
+    function syncFxState() {
         if (toggleBtn) {
-            toggleBtn.classList.toggle("off", !snowEnabled);
-            toggleBtn.title = snowEnabled ? "Pause Winter Snow" : "Enable Winter Snow";
+            toggleBtn.classList.toggle("off", !fxEnabled);
+            toggleBtn.title = fxEnabled ? "Pause Festive Effect" : "Enable Festive Effect";
         }
         if (lightsStrip) {
-            lightsStrip.style.display = snowEnabled ? "flex" : "none";
+            lightsStrip.style.display = fxEnabled ? "flex" : "none";
         }
-        if (snowEnabled) {
-            if (!rafId) rafId = requestAnimationFrame(tickSnow);
+        if (fxEnabled) {
+            if (!rafId) rafId = requestAnimationFrame(tickFx);
         } else {
             if (rafId) {
                 cancelAnimationFrame(rafId);
@@ -1620,17 +1900,179 @@ function initWinterFestiveEffects() {
 
     if (toggleBtn) {
         toggleBtn.addEventListener("click", () => {
-            snowEnabled = !snowEnabled;
-            try { localStorage.setItem("msk_snow_enabled", snowEnabled ? "1" : "0"); } catch {}
-            syncSnowState();
+            fxEnabled = !fxEnabled;
+            try { localStorage.setItem("msk_snow_enabled", fxEnabled ? "1" : "0"); } catch {}
+            syncFxState();
         });
     }
 
     document.addEventListener("visibilitychange", () => {
-        if (!document.hidden && snowEnabled && !rafId) {
-            rafId = requestAnimationFrame(tickSnow);
+        if (!document.hidden && fxEnabled && !rafId) {
+            rafId = requestAnimationFrame(tickFx);
         }
     });
 
-    syncSnowState();
+    syncFxState();
+}
+
+/* ==========================================================================
+   19. Customer Wishlist Shortlist (❤️ Save & Send Together on WhatsApp)
+   ========================================================================== */
+function saveWishlistToStorage() {
+    try {
+        localStorage.setItem("msk_wishlist_ids", JSON.stringify(Array.from(WISHLIST_IDS)));
+    } catch {}
+}
+
+function updateWishlistBadgeUI() {
+    const badge = document.getElementById("wishlistCountBadge");
+    const pill = document.getElementById("wishlistSummaryBtn");
+    const count = WISHLIST_IDS.size;
+    if (badge) badge.textContent = `(${count})`;
+    if (pill) pill.classList.toggle("has-items", count > 0);
+}
+
+window.toggleWishlistItem = function(itemId, event) {
+    if (event) event.stopPropagation();
+    const key = String(itemId);
+    if (WISHLIST_IDS.has(key)) {
+        WISHLIST_IDS.delete(key);
+        showToast("Removed from shortlist");
+    } else {
+        WISHLIST_IDS.add(key);
+        showToast("Added to shortlist ❤️");
+    }
+    saveWishlistToStorage();
+    updateWishlistBadgeUI();
+    if (window.rerenderCurrentPortfolio) window.rerenderCurrentPortfolio();
+};
+
+function initWishlistModal() {
+    const openBtn = document.getElementById("wishlistSummaryBtn");
+    const modal = document.getElementById("wishlistModal");
+    const closeBtn = document.getElementById("wishlistCloseBtn");
+    const clearBtn = document.getElementById("wishlistClearBtn");
+    const listEl = document.getElementById("wishlistModalList");
+    const sendWaBtn = document.getElementById("wishlistSendWaBtn");
+
+    updateWishlistBadgeUI();
+    if (!modal || !openBtn) return;
+
+    function renderWishlistModal() {
+        const items = CURRENT_ALL_PORTFOLIO.filter(it => WISHLIST_IDS.has(String(it.id)));
+        if (items.length === 0) {
+            listEl.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 1.5rem 0;">No designs shortlisted yet. Tap ♡ on any design card to save it here!</p>`;
+            if (sendWaBtn) sendWaBtn.style.display = "none";
+            if (clearBtn) clearBtn.style.display = "none";
+            return;
+        }
+
+        if (sendWaBtn) sendWaBtn.style.display = "inline-flex";
+        if (clearBtn) clearBtn.style.display = "inline-flex";
+
+        listEl.innerHTML = items.map(it => `
+            <div class="wishlist-modal-row">
+                <img src="${escapeHtml(it.image || "assets/images/logo.jpg")}" alt="${escapeHtml(it.title)}">
+                <div style="flex: 1; min-width: 0;">
+                    <div style="font-weight: 800; color: var(--color-burgundy); font-size: 0.92rem;">${escapeHtml(it.title)}</div>
+                    <div style="font-size: 0.78rem; color: var(--text-muted);">${escapeHtml(it.tag || it.category)}</div>
+                </div>
+                <button type="button" class="btn btn-sm" style="background: #fee2e2; color: #dc2626;" onclick="toggleWishlistItem('${escapeHtml(it.id)}'); document.getElementById('wishlistSummaryBtn').click();">✕</button>
+            </div>
+        `).join("");
+
+        const waNum = ACTIVE_STUDIO_CONFIG.whatsappNumber || STUDIO_CONFIG.whatsappNumber;
+        const lines = items.map((it, i) => `${i + 1}. ${it.title} (${it.tag || it.category})`).join("\n");
+        const msg = `Vanakkam MSK Studio! I shortlisted these designs on your website and would like pricing & customization details:\n━━━━━━━━━━━━━━━━━\n${lines}\n━━━━━━━━━━━━━━━━━`;
+        if (sendWaBtn) sendWaBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+    }
+
+    openBtn.addEventListener("click", () => {
+        renderWishlistModal();
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+    });
+
+    const closeModal = () => {
+        modal.classList.remove("active");
+        document.body.style.overflow = "";
+    };
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+            WISHLIST_IDS.clear();
+            saveWishlistToStorage();
+            updateWishlistBadgeUI();
+            if (window.rerenderCurrentPortfolio) window.rerenderCurrentPortfolio();
+            renderWishlistModal();
+        });
+    }
+}
+
+/* ==========================================================================
+   20. Live Order Status Tracker
+   ========================================================================== */
+function initOrderTracker() {
+    const form = document.getElementById("orderTrackForm");
+    const input = document.getElementById("orderTrackInput");
+    const resultBox = document.getElementById("orderTrackResult");
+    if (!form || !input || !resultBox) return;
+
+    const STAGES = [
+        "Order Confirmed",
+        "Designing",
+        "Preview Sent on WhatsApp",
+        "Printing & Framing",
+        "Shipped / Ready"
+    ];
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const code = input.value.trim();
+        if (!code) return;
+
+        resultBox.style.display = "block";
+        resultBox.innerHTML = `<p style="color: var(--text-secondary); font-weight: 700;">Checking order status for <strong>${escapeHtml(code.toUpperCase())}</strong>...</p>`;
+
+        const order = window.MSK_STORAGE ? await window.MSK_STORAGE.lookupOrderStatus(code) : null;
+        if (!order) {
+            resultBox.innerHTML = `
+                <div class="order-track-result">
+                    <h4 style="color: var(--color-burgundy); margin-bottom: 0.35rem;">Order "${escapeHtml(code.toUpperCase())}" not found</h4>
+                    <p style="font-size: 0.88rem; color: var(--text-secondary);">Please check your Order ID or message us directly on WhatsApp for an instant update.</p>
+                </div>
+            `;
+            return;
+        }
+
+        const stageIdx = Math.max(0, STAGES.findIndex(s => s.toLowerCase() === String(order.status || "").toLowerCase()));
+        const isDelivered = String(order.status || "").toLowerCase() === "delivered";
+        const activeIdx = isDelivered ? STAGES.length - 1 : stageIdx;
+        const updatedText = order.updatedAt ? new Date(Number(order.updatedAt)).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "";
+
+        resultBox.innerHTML = `
+            <div class="order-track-result">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                    <div>
+                        <span class="promo-offer-badge" style="margin-bottom: 0.3rem; display: inline-block;">${escapeHtml(order.orderCode)}</span>
+                        <h4 style="color: var(--color-burgundy); font-size: 1.12rem;">${escapeHtml(order.itemTitle || "Custom MSK Studio Order")}</h4>
+                        ${order.customerName ? `<p style="font-size: 0.84rem; color: var(--text-secondary);">Customer: <strong>${escapeHtml(order.customerName)}</strong></p>` : ""}
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-weight: 800; color: #16a34a; font-size: 0.95rem;">${escapeHtml(order.status)}</div>
+                        ${updatedText ? `<div style="font-size: 0.76rem; color: var(--text-muted);">Updated: ${escapeHtml(updatedText)}</div>` : ""}
+                    </div>
+                </div>
+                ${order.note ? `<p style="margin-top: 0.7rem; padding: 0.65rem 0.9rem; background: #FFFFFF; border-radius: 8px; font-size: 0.85rem; color: var(--text-primary); border-left: 3px solid var(--color-xanthous);">💬 ${escapeHtml(order.note)}</p>` : ""}
+                <div class="order-steps-bar">
+                    ${STAGES.map((label, idx) => `
+                        <div class="order-step-item ${idx < activeIdx || isDelivered ? "done" : ""} ${idx === activeIdx && !isDelivered ? "current" : ""}">
+                            ${idx < activeIdx || isDelivered ? "✓ " : ""}${escapeHtml(label)}
+                        </div>
+                    `).join("")}
+                </div>
+            </div>
+        `;
+    });
 }

@@ -317,15 +317,36 @@ async function fetchFullSnapshot({ includeSecurityHash = false } = {}) {
         offerBanner: settingsMap.offerBanner ?? null,
         beforeAfter: settingsMap.beforeAfter ?? null,
         testimonials: Array.isArray(settingsMap.testimonials) ? settingsMap.testimonials : [],
+        seasonalTheme: settingsMap.seasonalTheme ?? { theme: "winter", showToggle: true },
+        promoCoupons: Array.isArray(settingsMap.promoCoupons) ? settingsMap.promoCoupons : [],
+        customServices: settingsMap.customServices ?? null,
         deletedIds: Array.isArray(settingsMap.deletedIds) ? settingsMap.deletedIds.map(Number) : [],
         portfolioItems
     };
 
     if (includeSecurityHash) {
         snap.securityKeyHash = settingsMap.securityKeyHash ?? null;
+        snap.orderStatuses = Array.isArray(settingsMap.orderStatuses) ? settingsMap.orderStatuses : [];
     }
 
     return snap;
+}
+
+async function lookupOrderByCode(queryCode) {
+    const clean = String(queryCode || "").trim().toUpperCase();
+    if (!clean) return null;
+    const rows = await sbFetch("/rest/v1/studio_settings?key=eq.orderStatuses&select=value");
+    const list = (Array.isArray(rows) && rows[0] && Array.isArray(rows[0].value)) ? rows[0].value : [];
+    const found = list.find(o => String(o.orderCode || "").trim().toUpperCase() === clean);
+    if (!found) return null;
+    return {
+        orderCode: found.orderCode,
+        customerName: found.customerName || "",
+        itemTitle: found.itemTitle || "",
+        status: found.status || "Order Confirmed",
+        note: found.note || "",
+        updatedAt: found.updatedAt || Date.now()
+    };
 }
 
 module.exports = {
@@ -339,5 +360,6 @@ module.exports = {
     mapItemToRow,
     upsertSetting,
     seedFromLocalJsonIfNeeded,
-    fetchFullSnapshot
+    fetchFullSnapshot,
+    lookupOrderByCode
 };

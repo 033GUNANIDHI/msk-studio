@@ -92,8 +92,8 @@
                     <li><a href="#services" class="nav-link">Services</a></li>
                     <li><a href="#frame-studio" class="nav-link">Frame Studio</a></li>
                     <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
-                    <li><a href="#calculator" class="nav-link">Price Calculator</a></li>
-                    <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+                    <li><a href="#calculator" class="nav-link">Pricing</a></li>
+                    <li><a href="#track-order" class="nav-link">Track Order</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
             </nav>
@@ -129,7 +129,7 @@
                     <div class="hero-content">
                         <div class="hero-badge-wrap">
                             <span class="live-dot"></span>
-                            <span>❄️ Festive Season • Orders Open • All-India Safe Delivery</span>
+                            <span id="heroSeasonBadgeText">❄️ Festive Season • Orders Open • All-India Safe Delivery</span>
                         </div>
                         <h1 class="hero-title">
                             Turn Your Memories & Ideas Into <br>
@@ -341,14 +341,26 @@
                                 </div>
                             </div>
 
+                            <div class="coupon-apply-box" style="margin-top: 0; margin-bottom: 1rem;">
+                                <label class="field-label" for="frameCouponInput" style="font-size: 0.78rem; margin-bottom: 0.25rem;">Promo / Festive Coupon Code (Optional)</label>
+                                <div class="coupon-input-row">
+                                    <input type="text" id="frameCouponInput" placeholder="e.g. XMAS15">
+                                    <button type="button" class="btn btn-secondary btn-sm" id="btnApplyFrameCoupon">Apply</button>
+                                </div>
+                                <div id="frameCouponFeedback" class="coupon-feedback" style="display: none;"></div>
+                            </div>
+
                             <div class="frame-price-action-box">
                                 <div class="frame-live-price">
                                     <span>Estimated Price</span>
-                                    <strong>₹<span id="frameMockupPrice">899</span></strong>
+                                    <strong><span id="frameMockupOriginalPrice" class="price-strike" style="display: none;"></span>₹<span id="frameMockupPrice">899</span></strong>
                                 </div>
                                 <div class="frame-action-btns">
                                     <button type="button" class="btn btn-secondary btn-sm" id="btnDownloadMockup">
-                                        <span>📥 Save Preview</span>
+                                        <span>📥 Save</span>
+                                    </button>
+                                    <button type="button" class="btn btn-secondary btn-sm" id="btnShareMockup" title="Share mockup image directly to WhatsApp">
+                                        <span>📤 Share</span>
                                     </button>
                                     <a href="#" class="btn btn-whatsapp btn-sm" id="btnOrderFrameMockup" target="_blank" rel="noopener noreferrer">
                                         <span>Order on WhatsApp 💬</span>
@@ -370,6 +382,18 @@
                     <p class="section-desc">
                         Filter through our customized frames, commercial posters, flex hoardings, AI animations, and video editing portfolio.
                     </p>
+                </div>
+
+                <!-- Portfolio Search & Wishlist Toolbar -->
+                <div class="portfolio-toolbar">
+                    <div class="portfolio-search-wrap">
+                        <input type="search" id="portfolioSearchInput" class="portfolio-search-input" placeholder="🔍 Search frames, A3, LED, flex, wedding..." aria-label="Search portfolio">
+                        <button type="button" id="portfolioSearchClear" class="portfolio-search-clear" aria-label="Clear search">✕</button>
+                    </div>
+                    <button type="button" id="wishlistSummaryBtn" class="wishlist-pill-btn">
+                        <span>❤️ Shortlisted</span>
+                        <span id="wishlistCountBadge">(0)</span>
+                    </button>
                 </div>
 
                 <!-- Category Filter Navigation -->
@@ -450,10 +474,20 @@
                         <div class="estimator-summary-card">
                             <span class="summary-heading">Estimated Total</span>
                             <div class="summary-price-display">
+                                <span id="summaryOriginalPrice" class="price-strike" style="display: none;"></span>
                                 <span class="price-currency">₹</span>
                                 <span id="summaryTotalPrice">299</span>
                             </div>
                             <span class="summary-badge-note">✓ Best Price Guaranteed</span>
+
+                            <div class="coupon-apply-box">
+                                <label class="field-label" for="estimatorCouponInput" style="font-size: 0.76rem; margin-bottom: 0.25rem; color: var(--color-burgundy);">Have a Coupon Code?</label>
+                                <div class="coupon-input-row">
+                                    <input type="text" id="estimatorCouponInput" placeholder="e.g. XMAS15">
+                                    <button type="button" class="btn btn-secondary btn-sm" id="btnApplyEstimatorCoupon">Apply</button>
+                                </div>
+                                <div id="estimatorCouponFeedback" class="coupon-feedback" style="display: none;"></div>
+                            </div>
 
                             <ul class="order-breakdown-list">
                                 <li>
@@ -514,6 +548,29 @@
 
                 <div class="faq-container" id="faqContainer">
                     <!-- Populated by main.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Status Tracker Section -->
+        <section id="track-order" style="background: var(--bg-secondary); border-top: 1px solid var(--border-glass); border-bottom: 1px solid var(--border-glass);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Live Order Status</span>
+                    <h2 class="section-title">Track Your Frame &amp; Design Order</h2>
+                    <p class="section-desc">
+                        Already placed an order with MSK Studio? Enter your Order ID (e.g. <strong>MSK-101</strong>) to check your real-time designing, printing &amp; shipping progress!
+                    </p>
+                </div>
+
+                <div class="order-tracker-card">
+                    <form id="orderTrackForm" class="order-track-form">
+                        <input type="text" id="orderTrackInput" class="form-input" placeholder="Enter Order ID (e.g. MSK-101)" required>
+                        <button type="submit" class="btn btn-primary">
+                            <span>Check Status 📦</span>
+                        </button>
+                    </form>
+                    <div id="orderTrackResult" style="display: none;"></div>
                 </div>
             </div>
         </section>
@@ -669,6 +726,26 @@
                     <a href="#" id="lightboxOrderBtn" class="btn btn-primary btn-sm dynamic-whatsapp-link">
                         Order Similar Design
                     </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist / Shortlisted Designs Modal -->
+    <div class="lightbox-modal" id="wishlistModal">
+        <div class="lightbox-content-box" style="max-width: 560px;">
+            <button class="lightbox-close-btn" id="wishlistCloseBtn" aria-label="Close Shortlist">✕</button>
+            <div class="lightbox-details" style="flex-direction: column; align-items: stretch; gap: 0.9rem;">
+                <div>
+                    <h3 style="color: var(--color-burgundy); margin-bottom: 0.2rem;">❤️ Your Shortlisted Designs</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem;">Send all your favorite designs together to our WhatsApp for fast pricing &amp; customization!</p>
+                </div>
+                <div id="wishlistModalList" class="wishlist-modal-list"></div>
+                <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                    <a href="#" id="wishlistSendWaBtn" class="btn btn-whatsapp" style="flex: 1;" target="_blank" rel="noopener noreferrer">
+                        <span>Send Shortlist on WhatsApp 💬</span>
+                    </a>
+                    <button type="button" id="wishlistClearBtn" class="btn btn-secondary btn-sm">Clear All</button>
                 </div>
             </div>
         </div>

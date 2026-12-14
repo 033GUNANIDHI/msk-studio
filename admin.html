@@ -495,7 +495,8 @@
             <div class="admin-tabs">
                 <button class="admin-tab-btn active" onclick="switchAdminTab('tab-upload')">📤 Upload & Edit</button>
                 <button class="admin-tab-btn" onclick="switchAdminTab('tab-manage')">🖼️ Manage Items</button>
-                <button class="admin-tab-btn" onclick="switchAdminTab('tab-extras')">✨ Offer, Slider & Reviews</button>
+                <button class="admin-tab-btn" onclick="switchAdminTab('tab-extras')">✨ Offers, Theme & Reviews</button>
+                <button class="admin-tab-btn" onclick="switchAdminTab('tab-business')">💰 Pricing & Orders</button>
                 <button class="admin-tab-btn" onclick="switchAdminTab('tab-settings')">⚙️ Settings, Key & Sync</button>
                 <button class="admin-tab-btn" onclick="switchAdminTab('tab-mobile')">📱 Mobile View</button>
             </div>
@@ -679,9 +680,88 @@
         </section>
 
         <!-- ==========================================
-             TAB 2B: OFFER BANNER, BEFORE/AFTER & REVIEWS
+             TAB 2B: OFFER BANNER, THEME, COUPONS, SLIDER & REVIEWS
              ========================================== -->
         <section id="tab-extras" class="admin-tab-content" style="display: none;">
+            <!-- 0. Seasonal Festival Theme Switcher -->
+            <div class="admin-panel-card" style="border-color: var(--color-xanthous);">
+                <div class="admin-title-row">
+                    <div>
+                        <h2 style="font-size: 1.45rem; margin-bottom: 0.2rem; color: var(--color-burgundy);">🎭 Seasonal Festival Theme (No Code)</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Switch your live website's festive animation (Winter Snow, Pongal, Diwali, Valentine, or Normal) from anywhere.</p>
+                    </div>
+                </div>
+
+                <form id="seasonalThemeForm">
+                    <div class="settings-form-row">
+                        <div>
+                            <label class="field-label" for="seasonalThemeSelect">Active Website Theme</label>
+                            <select id="seasonalThemeSelect" class="form-select">
+                                <option value="winter">❄️ Winter &amp; Christmas (Snowfall + Fairy Lights)</option>
+                                <option value="pongal">🌾 Pongal &amp; Harvest Special (Golden Sparkles)</option>
+                                <option value="diwali">🪔 Diwali &amp; Festival Glow (Warm Floating Embers)</option>
+                                <option value="valentine">❤️ Valentine &amp; Couple Gift Season (Hearts)</option>
+                                <option value="none">✨ Normal Luxury Burgundy &amp; Gold (No Animation)</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; align-items: flex-end; padding-bottom: 0.5rem;">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="seasonalShowToggleCheck" checked>
+                                <span style="font-weight: 700; color: var(--text-secondary);">Show Corner Animation Toggle Button for Visitors</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
+                        <button type="submit" class="btn btn-primary btn-sm" style="padding: 0.75rem 1.7rem;">
+                            <span>Save &amp; Publish Theme 🎭</span>
+                        </button>
+                        <span id="themeSaveStatus" style="font-weight: 700; font-size: 0.88rem;"></span>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 0B. Promo Coupon Codes Manager -->
+            <div class="admin-panel-card">
+                <div class="admin-title-row">
+                    <div>
+                        <h2 style="font-size: 1.45rem; margin-bottom: 0.2rem; color: var(--color-burgundy);">🏷️ Promo Coupon Codes</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Create festive discount codes (e.g. <code>XMAS15</code>) that customers can apply in the Price Calculator &amp; Frame Studio.</p>
+                    </div>
+                </div>
+
+                <form id="couponForm" style="margin-bottom: 1.5rem;">
+                    <div class="admin-form-grid" style="margin-top: 0;">
+                        <div>
+                            <label class="field-label" for="couponCodeInput">Coupon Code *</label>
+                            <input type="text" id="couponCodeInput" class="form-input" placeholder="e.g. XMAS15" style="text-transform: uppercase;" required>
+                        </div>
+                        <div>
+                            <label class="field-label" for="couponTypeSelect">Discount Type</label>
+                            <select id="couponTypeSelect" class="form-select">
+                                <option value="percent">Percentage (% OFF)</option>
+                                <option value="flat">Flat Amount (₹ OFF)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label" for="couponValueInput">Discount Value *</label>
+                            <input type="number" id="couponValueInput" class="form-input" placeholder="e.g. 15 or 100" min="1" required>
+                        </div>
+                        <div>
+                            <label class="field-label" for="couponMinOrderInput">Min Order (₹)</label>
+                            <input type="number" id="couponMinOrderInput" class="form-input" placeholder="0" min="0" value="0">
+                        </div>
+                    </div>
+                    <div style="margin-top: 1.1rem; display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
+                        <button type="submit" class="btn btn-primary btn-sm" style="padding: 0.72rem 1.6rem;">
+                            <span>Add / Update Coupon 🏷️</span>
+                        </button>
+                        <span id="couponSaveStatus" style="font-weight: 700; font-size: 0.88rem;"></span>
+                    </div>
+                </form>
+
+                <div id="adminCouponsList" class="items-manage-grid"></div>
+            </div>
+
             <!-- 1. Live Festival Offer & Countdown Banner -->
             <div class="admin-panel-card" style="border-color: var(--color-xanthous);">
                 <div class="admin-title-row">
@@ -983,6 +1063,84 @@
         </section>
 
         <!-- ==========================================
+             TAB 2C: SERVICES PRICING & CUSTOMER ORDER TRACKER
+             ========================================== -->
+        <section id="tab-business" class="admin-tab-content" style="display: none;">
+            <!-- 1. Services & Calculator Base Price Editor -->
+            <div class="admin-panel-card" style="border-color: var(--color-xanthous);">
+                <div class="admin-title-row">
+                    <div>
+                        <h2 style="font-size: 1.45rem; margin-bottom: 0.2rem; color: var(--color-burgundy);">💰 Services &amp; Price Editor</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Update your starting prices, badges, and calculator base rates live across all devices without touching code.</p>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="resetServicePricesToDefault()">
+                        <span>Reset Defaults ↺</span>
+                    </button>
+                </div>
+
+                <form id="servicePricesForm">
+                    <div id="servicePriceRows" style="display: grid; gap: 1rem;"></div>
+                    <div style="margin-top: 1.4rem; display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
+                        <button type="submit" class="btn btn-primary" style="padding: 0.8rem 1.8rem;">
+                            <span>Save &amp; Publish All Prices 💰</span>
+                        </button>
+                        <span id="pricesSaveStatus" style="font-weight: 700; font-size: 0.88rem;"></span>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 2. Customer Order Status Tracker -->
+            <div class="admin-panel-card">
+                <div class="admin-title-row">
+                    <div>
+                        <h2 style="font-size: 1.45rem; margin-bottom: 0.2rem; color: var(--color-burgundy);">📦 Customer Order Tracker Manager</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Add or update customer Order IDs (e.g. <code>MSK-101</code>) so they can track live progress on your website.</p>
+                    </div>
+                </div>
+
+                <form id="orderStatusForm" style="margin-bottom: 1.6rem;">
+                    <div class="admin-form-grid" style="margin-top: 0;">
+                        <div>
+                            <label class="field-label" for="ordCodeInput">Order ID *</label>
+                            <input type="text" id="ordCodeInput" class="form-input" placeholder="e.g. MSK-101" style="text-transform: uppercase;" required>
+                        </div>
+                        <div>
+                            <label class="field-label" for="ordCustomerInput">Customer Name *</label>
+                            <input type="text" id="ordCustomerInput" class="form-input" placeholder="e.g. Karthik R." required>
+                        </div>
+                        <div>
+                            <label class="field-label" for="ordItemInput">Item / Service *</label>
+                            <input type="text" id="ordItemInput" class="form-input" placeholder="e.g. 12x18 LED Acrylic Frame" required>
+                        </div>
+                        <div>
+                            <label class="field-label" for="ordStatusSelect">Current Stage</label>
+                            <select id="ordStatusSelect" class="form-select">
+                                <option value="Order Confirmed">1. Order Confirmed</option>
+                                <option value="Designing">2. Designing</option>
+                                <option value="Preview Sent on WhatsApp">3. Preview Sent on WhatsApp</option>
+                                <option value="Printing & Framing">4. Printing &amp; Framing</option>
+                                <option value="Shipped / Ready">5. Shipped / Ready</option>
+                                <option value="Delivered">6. Delivered</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem;">
+                        <label class="field-label" for="ordNoteInput">Tracking Note / Courier Info (Optional)</label>
+                        <input type="text" id="ordNoteInput" class="form-input" placeholder="e.g. Sent via ST Courier • Tracking #123456">
+                    </div>
+                    <div style="margin-top: 1.2rem; display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
+                        <button type="submit" class="btn btn-primary btn-sm" style="padding: 0.75rem 1.65rem;">
+                            <span>Save / Update Order 📦</span>
+                        </button>
+                        <span id="orderSaveStatus" style="font-weight: 700; font-size: 0.88rem;"></span>
+                    </div>
+                </form>
+
+                <div id="adminOrdersList" class="items-manage-grid"></div>
+            </div>
+        </section>
+
+        <!-- ==========================================
              TAB 4: MOBILE SIMULATOR PREVIEW
              ========================================== -->
         <section id="tab-mobile" class="admin-tab-content" style="display: none;">
@@ -1026,9 +1184,13 @@
             await window.MSK_STORAGE.loadCloudSnapshot(true);
             if (!extrasInitialized) {
                 await initExtrasManagers();
+                await initBusinessAndThemeManagers();
                 extrasInitialized = true;
             } else {
                 await renderAdminReviewsList();
+                await renderAdminCouponsList();
+                await renderServicePricesEditor();
+                await renderAdminOrdersList();
             }
             await loadSettingsValues();
             await loadManageItems();
@@ -2180,6 +2342,361 @@
                 await window.MSK_STORAGE.setSetting("customTestimonials", list);
             }
             await renderAdminReviewsList();
+        }
+
+        /* ======================================================================
+           Seasonal Theme, Coupons, Service Pricing & Order Tracker Managers
+           ====================================================================== */
+        async function initBusinessAndThemeManagers() {
+            const snap = await window.MSK_STORAGE.loadCloudSnapshot();
+
+            // 1. Seasonal Theme Switcher
+            const themeForm = document.getElementById("seasonalThemeForm");
+            const themeSelect = document.getElementById("seasonalThemeSelect");
+            const themeToggleCheck = document.getElementById("seasonalShowToggleCheck");
+            const themeStatus = document.getElementById("themeSaveStatus");
+            const activeThemeCfg = (await window.MSK_STORAGE.pickLatestSetting("seasonalTheme", snap, "seasonalTheme", { theme: "winter", showToggle: true })) || { theme: "winter", showToggle: true };
+
+            if (themeSelect) themeSelect.value = activeThemeCfg.theme || "winter";
+            if (themeToggleCheck) themeToggleCheck.checked = activeThemeCfg.showToggle !== false;
+
+            if (themeForm) {
+                themeForm.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const payload = {
+                        theme: themeSelect ? themeSelect.value : "winter",
+                        showToggle: themeToggleCheck ? themeToggleCheck.checked : true
+                    };
+                    if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                        themeStatus.textContent = "⚡ Publishing theme to Supabase...";
+                        themeStatus.style.color = "var(--color-burgundy)";
+                        try {
+                            await window.MSK_STORAGE.saveSettingToCloud("seasonalTheme", payload);
+                            themeStatus.textContent = "✓ Seasonal theme live across all customer devices! 🎭";
+                            themeStatus.style.color = "#16a34a";
+                        } catch (err) {
+                            themeStatus.textContent = "❌ Error: " + err.message;
+                            themeStatus.style.color = "#dc2626";
+                        }
+                    } else {
+                        await window.MSK_STORAGE.setSetting("seasonalTheme", payload);
+                        themeStatus.textContent = "✓ Theme saved locally!";
+                        themeStatus.style.color = "#16a34a";
+                    }
+                });
+            }
+
+            // 2. Promo Coupons Manager
+            const couponForm = document.getElementById("couponForm");
+            const couponStatus = document.getElementById("couponSaveStatus");
+            await renderAdminCouponsList(snap);
+
+            if (couponForm) {
+                couponForm.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const code = document.getElementById("couponCodeInput").value.trim().toUpperCase();
+                    if (!code) return;
+                    const discountType = document.getElementById("couponTypeSelect").value;
+                    const value = Number(document.getElementById("couponValueInput").value) || 0;
+                    const minOrder = Number(document.getElementById("couponMinOrderInput").value) || 0;
+
+                    const list = await getEditableCoupons();
+                    const idx = list.findIndex(c => String(c.code || "").toUpperCase() === code);
+                    const entry = {
+                        id: idx > -1 ? list[idx].id : Date.now(),
+                        code,
+                        discountType,
+                        value,
+                        minOrder,
+                        active: true
+                    };
+                    if (idx > -1) list[idx] = entry;
+                    else list.unshift(entry);
+
+                    couponForm.reset();
+                    if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                        couponStatus.textContent = "⚡ Saving coupon...";
+                        couponStatus.style.color = "var(--color-burgundy)";
+                        try {
+                            await window.MSK_STORAGE.saveSettingToCloud("promoCoupons", list);
+                            await renderAdminCouponsList();
+                            couponStatus.textContent = `✓ Coupon ${code} live! 🏷️`;
+                            couponStatus.style.color = "#16a34a";
+                        } catch (err) {
+                            couponStatus.textContent = "❌ Error: " + err.message;
+                            couponStatus.style.color = "#dc2626";
+                        }
+                    } else {
+                        await window.MSK_STORAGE.setSetting("promoCoupons", list);
+                        await renderAdminCouponsList();
+                        couponStatus.textContent = `✓ Coupon ${code} saved locally!`;
+                        couponStatus.style.color = "#16a34a";
+                    }
+                });
+            }
+
+            // 3. Services & Calculator Base Prices Editor
+            await renderServicePricesEditor(snap);
+            const pricesForm = document.getElementById("servicePricesForm");
+            const pricesStatus = document.getElementById("pricesSaveStatus");
+            if (pricesForm) {
+                pricesForm.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const baseServices = typeof SERVICES_DATA !== "undefined" ? SERVICES_DATA : [];
+                    const basePresets = typeof ESTIMATOR_PRESETS !== "undefined" ? ESTIMATOR_PRESETS : {};
+
+                    const servicesOut = baseServices.map(svc => {
+                        const spEl = document.getElementById(`svc_sp_${svc.id}`);
+                        const badgeEl = document.getElementById(`svc_badge_${svc.id}`);
+                        const descEl = document.getElementById(`svc_desc_${svc.id}`);
+                        return {
+                            id: svc.id,
+                            startingPrice: spEl ? spEl.value.trim() : svc.startingPrice,
+                            badge: badgeEl ? badgeEl.value.trim() : svc.badge,
+                            desc: descEl ? descEl.value.trim() : svc.desc
+                        };
+                    });
+
+                    const presetsOut = {};
+                    Object.keys(basePresets).forEach(k => {
+                        const bpEl = document.getElementById(`svc_base_${k}`);
+                        if (bpEl) {
+                            presetsOut[k] = { basePrice: Number(bpEl.value) || basePresets[k].basePrice };
+                        }
+                    });
+
+                    const payload = { services: servicesOut, estimatorPresets: presetsOut };
+                    if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                        pricesStatus.textContent = "⚡ Publishing new prices to Supabase...";
+                        pricesStatus.style.color = "var(--color-burgundy)";
+                        try {
+                            await window.MSK_STORAGE.saveSettingToCloud("customServices", payload);
+                            pricesStatus.textContent = "✓ Prices updated live across all devices! 💰";
+                            pricesStatus.style.color = "#16a34a";
+                        } catch (err) {
+                            pricesStatus.textContent = "❌ Error: " + err.message;
+                            pricesStatus.style.color = "#dc2626";
+                        }
+                    } else {
+                        await window.MSK_STORAGE.setSetting("customServices", payload);
+                        pricesStatus.textContent = "✓ Prices saved locally!";
+                        pricesStatus.style.color = "#16a34a";
+                    }
+                });
+            }
+
+            // 4. Customer Order Tracker Manager
+            await renderAdminOrdersList(snap);
+            const orderForm = document.getElementById("orderStatusForm");
+            const orderStatusMsg = document.getElementById("orderSaveStatus");
+            if (orderForm) {
+                orderForm.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const orderCode = document.getElementById("ordCodeInput").value.trim().toUpperCase();
+                    if (!orderCode) return;
+                    const list = await getEditableOrders();
+                    const idx = list.findIndex(o => String(o.orderCode || "").toUpperCase() === orderCode);
+                    const entry = {
+                        id: idx > -1 ? list[idx].id : Date.now(),
+                        orderCode,
+                        customerName: document.getElementById("ordCustomerInput").value.trim(),
+                        itemTitle: document.getElementById("ordItemInput").value.trim(),
+                        status: document.getElementById("ordStatusSelect").value,
+                        note: document.getElementById("ordNoteInput").value.trim(),
+                        updatedAt: Date.now()
+                    };
+                    if (idx > -1) list[idx] = entry;
+                    else list.unshift(entry);
+
+                    orderForm.reset();
+                    if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                        orderStatusMsg.textContent = "⚡ Updating order status...";
+                        orderStatusMsg.style.color = "var(--color-burgundy)";
+                        try {
+                            await window.MSK_STORAGE.saveSettingToCloud("orderStatuses", list);
+                            await renderAdminOrdersList();
+                            orderStatusMsg.textContent = `✓ Order ${orderCode} updated live! 📦`;
+                            orderStatusMsg.style.color = "#16a34a";
+                        } catch (err) {
+                            orderStatusMsg.textContent = "❌ Error: " + err.message;
+                            orderStatusMsg.style.color = "#dc2626";
+                        }
+                    } else {
+                        await window.MSK_STORAGE.setSetting("orderStatuses", list);
+                        await renderAdminOrdersList();
+                        orderStatusMsg.textContent = `✓ Order ${orderCode} saved locally!`;
+                        orderStatusMsg.style.color = "#16a34a";
+                    }
+                });
+            }
+        }
+
+        async function getEditableCoupons(cloudSnap = null) {
+            const snap = cloudSnap || await window.MSK_STORAGE.loadCloudSnapshot();
+            const list = await window.MSK_STORAGE.pickLatestSetting("promoCoupons", snap, "promoCoupons", []);
+            return Array.isArray(list) ? [...list] : [];
+        }
+
+        async function renderAdminCouponsList(cloudSnap = null) {
+            const container = document.getElementById("adminCouponsList");
+            if (!container) return;
+            const list = await getEditableCoupons(cloudSnap);
+            if (list.length === 0) {
+                container.innerHTML = "<p style='color: var(--text-muted); font-size: 0.88rem;'>No coupons active. Add one above (example: XMAS15 for 15% OFF)!</p>";
+                return;
+            }
+            container.innerHTML = list.map(c => `
+                <div class="manage-card" style="padding: 1.1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
+                        <strong style="color: var(--color-burgundy); font-size: 1.05rem;">${escapeAdminHtml(c.code)}</strong>
+                        <span class="admin-badge" style="background: ${c.active !== false ? '#16a34a' : '#9ca3af'}; color: #fff;">
+                            ${c.active !== false ? 'Active' : 'Paused'}
+                        </span>
+                    </div>
+                    <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 0.8rem;">
+                        ${c.discountType === 'flat' ? `₹${Number(c.value)} OFF` : `${Number(c.value)}% OFF`} • Min Order: ₹${Number(c.minOrder) || 0}
+                    </p>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button type="button" class="btn btn-sm" style="flex: 1; background: var(--color-xanthous); color: var(--color-burgundy);" onclick="toggleCouponActive('${escapeAdminHtml(c.code)}')">
+                            ${c.active !== false ? 'Pause' : 'Activate'}
+                        </button>
+                        <button type="button" class="btn btn-sm" style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5;" onclick="deleteCouponCode('${escapeAdminHtml(c.code)}')">🗑️</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        async function toggleCouponActive(code) {
+            const list = await getEditableCoupons();
+            const target = list.find(c => String(c.code) === String(code));
+            if (!target) return;
+            target.active = target.active === false;
+            if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                await window.MSK_STORAGE.saveSettingToCloud("promoCoupons", list);
+            } else {
+                await window.MSK_STORAGE.setSetting("promoCoupons", list);
+            }
+            await renderAdminCouponsList();
+        }
+
+        async function deleteCouponCode(code) {
+            if (!confirm(`Delete coupon ${code}?`)) return;
+            const list = (await getEditableCoupons()).filter(c => String(c.code) !== String(code));
+            if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                await window.MSK_STORAGE.saveSettingToCloud("promoCoupons", list);
+            } else {
+                await window.MSK_STORAGE.setSetting("promoCoupons", list);
+            }
+            await renderAdminCouponsList();
+        }
+
+        async function renderServicePricesEditor(cloudSnap = null) {
+            const container = document.getElementById("servicePriceRows");
+            if (!container) return;
+            const snap = cloudSnap || await window.MSK_STORAGE.loadCloudSnapshot();
+            const customSvc = await window.MSK_STORAGE.pickLatestSetting("customServices", snap, "customServices", null);
+            const svcMap = new Map(((customSvc && customSvc.services) || []).map(s => [s.id, s]));
+            const presetMap = (customSvc && customSvc.estimatorPresets) || {};
+            const baseServices = typeof SERVICES_DATA !== "undefined" ? SERVICES_DATA : [];
+            const basePresets = typeof ESTIMATOR_PRESETS !== "undefined" ? ESTIMATOR_PRESETS : {};
+
+            container.innerHTML = baseServices.map(svc => {
+                const ov = svcMap.get(svc.id) || {};
+                const preOv = presetMap[svc.id] || {};
+                const basePriceVal = preOv.basePrice !== undefined ? preOv.basePrice : (basePresets[svc.id] ? basePresets[svc.id].basePrice : 299);
+                return `
+                <div style="background: var(--color-xanthous-subtle, #FFF9EE); border: 1px solid rgba(119,0,20,0.12); border-radius: var(--radius-md); padding: 1rem;">
+                    <div style="font-weight: 800; color: var(--color-burgundy); margin-bottom: 0.7rem;">${escapeAdminHtml(svc.title)}</div>
+                    <div class="admin-form-grid" style="margin-top: 0;">
+                        <div>
+                            <label class="field-label" for="svc_sp_${escapeAdminHtml(svc.id)}">Card "Starts From"</label>
+                            <input type="text" id="svc_sp_${escapeAdminHtml(svc.id)}" class="form-input" value="${escapeAdminHtml(ov.startingPrice || svc.startingPrice)}">
+                        </div>
+                        <div>
+                            <label class="field-label" for="svc_base_${escapeAdminHtml(svc.id)}">Calculator Base Price (₹)</label>
+                            <input type="number" id="svc_base_${escapeAdminHtml(svc.id)}" class="form-input" value="${Number(basePriceVal)}" min="0">
+                        </div>
+                        <div>
+                            <label class="field-label" for="svc_badge_${escapeAdminHtml(svc.id)}">Service Badge</label>
+                            <input type="text" id="svc_badge_${escapeAdminHtml(svc.id)}" class="form-input" value="${escapeAdminHtml(ov.badge || svc.badge)}">
+                        </div>
+                    </div>
+                    <div style="margin-top: 0.75rem;">
+                        <label class="field-label" for="svc_desc_${escapeAdminHtml(svc.id)}">Short Description</label>
+                        <input type="text" id="svc_desc_${escapeAdminHtml(svc.id)}" class="form-input" value="${escapeAdminHtml(ov.desc || svc.desc)}">
+                    </div>
+                </div>
+                `;
+            }).join("");
+        }
+
+        async function resetServicePricesToDefault() {
+            if (!confirm("Reset all service prices & descriptions back to defaults?")) return;
+            const pricesStatus = document.getElementById("pricesSaveStatus");
+            if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                await window.MSK_STORAGE.saveSettingToCloud("customServices", null);
+            } else {
+                await window.MSK_STORAGE.setSetting("customServices", null);
+            }
+            await renderServicePricesEditor();
+            if (pricesStatus) {
+                pricesStatus.textContent = "✓ Reset to default prices!";
+                pricesStatus.style.color = "#16a34a";
+            }
+        }
+
+        async function getEditableOrders(cloudSnap = null) {
+            const snap = cloudSnap || await window.MSK_STORAGE.loadCloudSnapshot();
+            const list = await window.MSK_STORAGE.pickLatestSetting("orderStatuses", snap, "orderStatuses", []);
+            return Array.isArray(list) ? [...list] : [];
+        }
+
+        async function renderAdminOrdersList(cloudSnap = null) {
+            const container = document.getElementById("adminOrdersList");
+            if (!container) return;
+            const list = await getEditableOrders(cloudSnap);
+            if (list.length === 0) {
+                container.innerHTML = "<p style='color: var(--text-muted); font-size: 0.88rem;'>No active tracked orders yet. Add an Order ID above (e.g. MSK-101)!</p>";
+                return;
+            }
+            container.innerHTML = list.map(o => `
+                <div class="manage-card" style="padding: 1.1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                        <span class="admin-badge">${escapeAdminHtml(o.orderCode)}</span>
+                        <span style="font-size: 0.75rem; font-weight: 800; color: #16a34a;">${escapeAdminHtml(o.status)}</span>
+                    </div>
+                    <h4 style="font-size: 0.98rem; color: var(--color-burgundy); margin-bottom: 0.2rem;">${escapeAdminHtml(o.customerName)}</h4>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.45rem;">${escapeAdminHtml(o.itemTitle)}</p>
+                    ${o.note ? `<p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.75rem;">💬 ${escapeAdminHtml(o.note)}</p>` : ""}
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button type="button" class="btn btn-sm" style="flex: 1; background: var(--color-xanthous); color: var(--color-burgundy);" onclick="prefillOrderEdit('${escapeAdminHtml(o.orderCode)}')">✏️ Update Status</button>
+                        <button type="button" class="btn btn-sm" style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5;" onclick="deleteOrderRecord('${escapeAdminHtml(o.orderCode)}')">🗑️</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        async function prefillOrderEdit(code) {
+            const list = await getEditableOrders();
+            const o = list.find(it => String(it.orderCode) === String(code));
+            if (!o) return;
+            document.getElementById("ordCodeInput").value = o.orderCode || "";
+            document.getElementById("ordCustomerInput").value = o.customerName || "";
+            document.getElementById("ordItemInput").value = o.itemTitle || "";
+            document.getElementById("ordStatusSelect").value = o.status || "Order Confirmed";
+            document.getElementById("ordNoteInput").value = o.note || "";
+            document.getElementById("orderStatusForm").scrollIntoView({ behavior: "smooth" });
+        }
+
+        async function deleteOrderRecord(code) {
+            if (!confirm(`Delete order ${code}?`)) return;
+            const list = (await getEditableOrders()).filter(o => String(o.orderCode) !== String(code));
+            if (window.MSK_STORAGE.isCloudSyncConnected()) {
+                await window.MSK_STORAGE.saveSettingToCloud("orderStatuses", list);
+            } else {
+                await window.MSK_STORAGE.setSetting("orderStatuses", list);
+            }
+            await renderAdminOrdersList();
         }
     </script>
 </body>

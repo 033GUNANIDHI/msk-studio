@@ -1,18 +1,32 @@
 /**
  * MSK STUDIO - Public Live Studio Data API (/api/studio-data)
- * Serves instant live portfolio, offer banner, slider, reviews, logo & config from Supabase.
- * Falls back cleanly to static studio-data.json if Supabase env vars are not set yet.
+ * Serves instant live portfolio, offer banner, slider, reviews, seasonal theme, coupons, pricing & order tracking.
  */
 const fs = require("fs");
 const path = require("path");
 const { isRequestAuthenticated } = require("./_auth");
-const { isSupabaseConfigured, fetchFullSnapshot } = require("./_supabase");
+const { isSupabaseConfigured, fetchFullSnapshot, lookupOrderByCode } = require("./_supabase");
 
 module.exports = async (req, res) => {
     res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
 
     if (req.method !== "GET") {
         return res.status(405).json({ ok: false, error: "Method not allowed" });
+    }
+
+    const parsedUrl = new URL(req.url || "/api/studio-data", "http://localhost");
+    const trackCode = parsedUrl.searchParams.get("track");
+
+    if (trackCode !== null) {
+        if (!isSupabaseConfigured()) {
+            return res.status(200).json({ ok: true, found: false, offline: true });
+        }
+        try {
+            const order = await lookupOrderByCode(trackCode);
+            return res.status(200).json({ ok: true, found: Boolean(order), order });
+        } catch (err) {
+            return res.status(500).json({ ok: false, error: err.message || "Order lookup failed" });
+        }
     }
 
     if (isSupabaseConfigured()) {

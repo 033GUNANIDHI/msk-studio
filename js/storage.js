@@ -505,6 +505,26 @@ class MSKStorage {
         return null;
     }
 
+    async lookupOrderStatus(orderCode) {
+        const clean = String(orderCode || "").trim();
+        if (!clean) return null;
+
+        if (window.location.protocol !== "file:") {
+            try {
+                const res = await fetch(`/api/studio-data?track=${encodeURIComponent(clean)}&t=${Date.now()}`, { cache: "no-store" });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && !data.offline) {
+                        return data.found ? data.order : null;
+                    }
+                }
+            } catch {}
+        }
+
+        const localList = (await this.getSetting("orderStatuses", [])) || [];
+        return localList.find(o => String(o.orderCode || "").trim().toUpperCase() === clean.toUpperCase()) || null;
+    }
+
     /* ======================================================================
        Supabase Server Sync Engine (/api/cloud-sync)
        ====================================================================== */

@@ -22,7 +22,11 @@ const ALLOWED_SETTING_KEYS = new Set([
     "offerBanner",
     "beforeAfter",
     "testimonials",
-    "securityKeyHash"
+    "securityKeyHash",
+    "seasonalTheme",
+    "promoCoupons",
+    "customServices",
+    "orderStatuses"
 ]);
 
 async function getCurrentDeletedIds() {
