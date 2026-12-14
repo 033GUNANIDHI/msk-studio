@@ -47,6 +47,9 @@ async function sbFetch(apiPath, options = {}) {
     if (!url || !serviceKey) {
         throw new Error("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are not configured.");
     }
+    if (serviceKey.startsWith("sb_publishable_")) {
+        throw new Error("Wrong key in SUPABASE_SERVICE_ROLE_KEY: found sb_publishable_... key. Replace it in Vercel with your Secret key (sb_secret_...) or legacy service_role key.");
+    }
 
     const headers = {
         ...getSupabaseAuthHeaders(serviceKey),

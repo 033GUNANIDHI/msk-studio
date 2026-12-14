@@ -30,6 +30,10 @@ create table if not exists public.studio_settings (
 alter table public.portfolio_items enable row level security;
 alter table public.studio_settings enable row level security;
 
+grant usage on schema public to service_role;
+grant all on table public.portfolio_items to service_role;
+grant all on table public.studio_settings to service_role;
+
 drop policy if exists "Public read portfolio_items" on public.portfolio_items;
 create policy "Public read portfolio_items"
     on public.portfolio_items for select
