@@ -1,370 +1,2086 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ta">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MSK STUDIO | Frames, Poster Design, Flex, AI Videos & Cinematic Editing</title>
-    
-    <!-- Meta SEO & Social Sharing -->
-    <meta name="description" content="MSK Studio - Premier creative studio for customized acrylic photo frames, movie posters, grand flex design, AI videos, imaginary digital art, and cinematic video editing.">
-    <meta name="keywords" content="MSK Studio, photo frames, poster design, flex design, AI videos, digital art, video editing, reels editor, Tamil Nadu, Instagram creative studio">
-    <meta property="og:title" content="MSK STUDIO | Creative Media & Design Studio">
-    <meta property="og:description" content="Customized Photo Frames, Movie Posters, Flex Banners, AI Art & Cinematic Video Editing.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.instagram.com/__msk__studio__">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-    
-    <!-- PWA & Mobile App Meta -->
-    <link rel="manifest" href="manifest.json">
+    <title>MSK STUDIO | Frames, Poster & Flex, AI Videos & Editing</title>
+    <meta name="description" content="MSK Studio — 24/7 online creative studio serving Coimbatore, Ramanathapuram & all over Tamil Nadu. Custom photo frames, posters, flex banners, AI videos, digital art & video editing.">
     <meta name="theme-color" content="#770014">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="apple-touch-icon" href="assets/images/logo.jpg">
     <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/animations.css">
+    <!-- Variable Font: Anek Tamil (Tamil + English in one crisp fast variable font) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@87.5..125,300..800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =================================================================
+           MSK STUDIO — Luxury Xanthous & Burgundy Redesign
+           Keywords Applied:
+           [x] Variable Font (Anek Tamil)      [x] Fluid Typography (clamp)
+           [x] Asymmetric Layout               [x] White Space
+           [x] Grain Texture                   [x] Micro-interactions & Motion
+           ================================================================= */
+        :root {
+            /* Signature Old Brand Palette (Xanthous & Burgundy) */
+            --burgundy: #770014;
+            --burgundy-deep: #4E000D;
+            --burgundy-light: #940A23;
+            --burgundy-soft: #FDE8EC;
+
+            --gold: #F8B739;
+            --gold-hover: #E5A325;
+            --gold-deep: #B57B0D;
+            --gold-soft: #FDF5E6;
+            --gold-subtle: #FFF9EE;
+
+            --bg: #FFFDF9;
+            --surface: #FDF5E6;
+            --surface-card: #FFFFFF;
+
+            --ink: #3B000B;
+            --ink-2: #6B3428;
+            --ink-muted: #7D4D42;
+
+            --line: rgba(119, 0, 20, 0.14);
+            --line-gold: rgba(248, 183, 57, 0.48);
+
+            --ok: #15803D;
+            --err: #B91C1C;
+            --radius: 10px;
+            --radius-lg: 18px;
+
+            --font: "Anek Tamil", system-ui, -apple-system, "Segoe UI", "Nirmala UI", sans-serif;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --shadow-card: 0 10px 30px -16px rgba(78, 0, 13, 0.22), 0 2px 6px rgba(78, 0, 13, 0.06);
+            --shadow-gold: 0 12px 30px -12px rgba(248, 183, 57, 0.45);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            color-scheme: light;
+            overflow-x: clip;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: var(--font);
+            line-height: 1.62;
+            overflow-x: clip;
+            position: relative;
+            padding-bottom: 68px;
+        }
+
+        /* Subtle print-paper Grain Texture (ultra-light, non-blocking) */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 60;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 clamp(18px, 4vw, 32px);
+        }
+
+        /* Generous White Space */
+        section {
+            padding: clamp(56px, 8vw, 96px) 0;
+            border-bottom: 1px solid var(--line);
+            position: relative;
+        }
+
+        section.band-cream {
+            background: var(--surface);
+        }
+
+        section.band-wine {
+            background: linear-gradient(160deg, var(--burgundy-deep) 0%, var(--burgundy) 100%);
+            color: #FFFDF9;
+            border-bottom-color: rgba(248, 183, 57, 0.25);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--burgundy);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 22px;
+            height: 2px;
+            background: var(--gold);
+            display: inline-block;
+        }
+
+        .band-wine .eyebrow {
+            color: var(--gold);
+        }
+
+        /* Fluid Typography */
+        h1 {
+            font-size: clamp(2rem, 4.8vw, 3.65rem);
+            line-height: 1.1;
+            font-weight: 800;
+            font-variation-settings: "wdth" 108;
+            letter-spacing: -0.015em;
+            margin-bottom: 14px;
+        }
+
+        h2 {
+            font-size: clamp(1.55rem, 3.1vw, 2.45rem);
+            line-height: 1.18;
+            font-weight: 700;
+            font-variation-settings: "wdth" 104;
+            margin-bottom: 10px;
+            color: var(--burgundy-deep);
+        }
+
+        .band-wine h2 {
+            color: #FFFDF9;
+        }
+
+        h3 {
+            font-size: clamp(1.06rem, 1.5vw, 1.25rem);
+            line-height: 1.32;
+            font-weight: 700;
+        }
+
+        .tamil-sub {
+            display: block;
+            color: var(--gold);
+            font-size: clamp(1rem, 1.6vw, 1.2rem);
+            font-weight: 500;
+            line-height: 1.48;
+            margin-top: 10px;
+        }
+
+        .section-desc {
+            color: var(--ink-2);
+            font-size: clamp(0.95rem, 1.15vw, 1.06rem);
+            max-width: 650px;
+            margin-bottom: clamp(24px, 4vw, 38px);
+        }
+
+        .band-wine .section-desc {
+            color: rgba(255, 253, 249, 0.8);
+        }
+
+        .icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Animations & Micro-interactions */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(248, 183, 57, 0.65); }
+            50% { transform: scale(1.12); opacity: 0.9; box-shadow: 0 0 0 8px rgba(248, 183, 57, 0); }
+        }
+
+        @keyframes subtleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes sheenSweep {
+            0% { transform: translateX(-120%) skewX(-20deg); }
+            100% { transform: translateX(220%) skewX(-20deg); }
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .hero-anim {
+            opacity: 0;
+            animation: fadeUp 0.72s var(--ease) forwards;
+        }
+
+        .hero-anim.d1 { animation-delay: 0.06s; }
+        .hero-anim.d2 { animation-delay: 0.16s; }
+        .hero-anim.d3 { animation-delay: 0.26s; }
+        .hero-anim.d4 { animation-delay: 0.36s; }
+
+        /* Scroll reveal (safety-first: low threshold + JS fallback so sections NEVER stay hidden) */
+        .reveal-ready .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+        }
+
+        .reveal-ready .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Winter Snow Canvas & Floating Controls */
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 38;
+        }
+
+        .floating-utils {
+            position: fixed;
+            right: 16px;
+            bottom: 76px;
+            z-index: 48;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .util-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--burgundy-deep);
+            color: var(--gold);
+            border: 1.5px solid var(--gold);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.24s var(--ease), opacity 0.24s var(--ease), background-color 0.24s var(--ease);
+        }
+
+        .util-btn:hover {
+            transform: translateY(-2px) scale(1.06);
+            background: var(--burgundy);
+        }
+
+        .util-btn.off {
+            opacity: 0.55;
+            border-style: dashed;
+        }
+
+        #scrollTopBtn {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+        }
+
+        #scrollTopBtn.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        @media (min-width: 768px) {
+            .floating-utils {
+                bottom: 24px;
+                right: 24px;
+            }
+        }
+
+        /* Offer Banner Thumbnail */
+        .promo-thumb {
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1.5px solid var(--burgundy-deep);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* Hero Slideshow (Ken-Burns Zoom + Smooth Crossfade) */
+        @keyframes kenBurns {
+            from { transform: scale(1); }
+            to { transform: scale(1.08); }
+        }
+
+        .hero-slides {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #220006;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.8s var(--ease);
+            pointer-events: none;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .hero-slide.active img {
+            animation: kenBurns 6.5s ease-out forwards;
+        }
+
+        .hero-slide-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(248, 183, 57, 0.55);
+            background: rgba(78, 0, 13, 0.78);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 3;
+        }
+
+        .hero-slide-nav.prev { left: 10px; }
+        .hero-slide-nav.next { right: 10px; }
+
+        .hero-slide-dots {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .hero-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: 0;
+            background: rgba(255, 253, 249, 0.35);
+            cursor: pointer;
+            padding: 0;
+            transition: width 0.25s var(--ease), background-color 0.25s var(--ease);
+        }
+
+        .hero-dot.active {
+            width: 22px;
+            border-radius: 999px;
+            background: var(--gold);
+        }
+
+        /* Buttons */
+        .btn {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 46px;
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            border: 1.5px solid var(--line);
+            background: transparent;
+            color: var(--burgundy-deep);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.22s var(--ease), background-color 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease), color 0.22s var(--ease);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--burgundy-deep);
+            border-color: var(--gold);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .btn-gold::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+            transform: translateX(-120%) skewX(-20deg);
+            pointer-events: none;
+        }
+
+        .btn-gold:hover::after {
+            animation: sheenSweep 0.75s var(--ease);
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-hover);
+            border-color: var(--gold-hover);
+        }
+
+        .btn-burgundy {
+            background: var(--burgundy);
+            color: #FFFDF9;
+            border-color: var(--burgundy);
+            box-shadow: 0 10px 24px -10px rgba(119, 0, 20, 0.55);
+        }
+
+        .btn-burgundy:hover {
+            background: var(--burgundy-deep);
+            border-color: var(--burgundy-deep);
+        }
+
+        .btn-outline-light {
+            border-color: rgba(248, 183, 57, 0.52);
+            color: #FFFDF9;
+        }
+
+        .btn-outline-light:hover {
+            background: rgba(248, 183, 57, 0.14);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--burgundy);
+            color: var(--burgundy);
+            background: var(--burgundy-soft);
+        }
+
+        .btn-sm {
+            min-height: 40px;
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+
+        /* Promo Offer Bar */
+        .promo-bar {
+            background: var(--gold);
+            color: var(--burgundy-deep);
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(78, 0, 13, 0.18);
+        }
+
+        .promo-bar-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .promo-label {
+            background: var(--burgundy-deep);
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 2px 9px;
+            border-radius: 4px;
+        }
+
+        .promo-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .promo-link {
+            color: var(--burgundy-deep);
+            font-weight: 800;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            background: none;
+            border: 0;
+            cursor: pointer;
+        }
+
+        .promo-close {
+            background: transparent;
+            border: 0;
+            color: var(--burgundy-deep);
+            cursor: pointer;
+            min-width: 32px;
+            min-height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Deep Burgundy Header — frames gold-on-black MSK logo naturally */
+        .site-header {
+            background: rgba(78, 0, 13, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 45;
+            transition: box-shadow 0.3s var(--ease);
+        }
+
+        .site-header.scrolled {
+            box-shadow: 0 10px 30px -12px rgba(78, 0, 13, 0.55);
+        }
+
+        .header-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 10px clamp(16px, 4vw, 32px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+        }
+
+        .brand-logo-wrap {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            padding: 2px;
+            background: linear-gradient(135deg, #F8B739, #B57B0D);
+            flex-shrink: 0;
+            box-shadow: 0 0 0 2px rgba(248, 183, 57, 0.25);
+            transition: transform 0.35s var(--ease);
+        }
+
+        .brand:hover .brand-logo-wrap {
+            transform: rotate(-4deg) scale(1.05);
+        }
+
+        .brand img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #11100E;
+        }
+
+        .brand-name {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: var(--gold);
+            line-height: 1.05;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: rgba(255, 253, 249, 0.78);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 190px;
+        }
+
+        .nav-links {
+            display: none;
+            list-style: none;
+            gap: 22px;
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(255, 253, 249, 0.88);
+        }
+
+        .nav-links a {
+            position: relative;
+            padding: 4px 0;
+            transition: color 0.22s var(--ease);
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.28s var(--ease);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .menu-btn {
+            min-width: 44px;
+            min-height: 44px;
+            border: 1px solid rgba(248, 183, 57, 0.45);
+            border-radius: var(--radius);
+            background: rgba(119, 0, 20, 0.65);
+            color: var(--gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            display: none;
+            background: var(--burgundy-deep);
+            border-top: 1px solid rgba(248, 183, 57, 0.25);
+            padding: 10px 20px 18px;
+        }
+
+        .mobile-nav.open {
+            display: block;
+            animation: fadeUp 0.28s var(--ease);
+        }
+
+        .mobile-nav a {
+            display: block;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 253, 249, 0.12);
+            color: #FFFDF9;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* Hero — Rich Velvet Burgundy asymmetric editorial showcase */
+        .hero-section {
+            background: radial-gradient(circle at 82% 24%, rgba(248, 183, 57, 0.18), transparent 44%), linear-gradient(155deg, var(--burgundy-deep) 0%, var(--burgundy) 68%, #5D0010 100%);
+            color: #FFFDF9;
+            padding: clamp(44px, 7vw, 84px) 0 clamp(48px, 7vw, 80px);
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(28px, 5vw, 56px);
+            align-items: center;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(248, 183, 57, 0.42);
+            background: rgba(255, 253, 249, 0.06);
+            color: var(--gold);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            margin-bottom: 18px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+            animation: pulseDot 2s ease-in-out infinite;
+        }
+
+        .hero-desc {
+            color: rgba(255, 253, 249, 0.85);
+            font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+            margin-bottom: 24px;
+            max-width: 560px;
+        }
+
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-frame {
+            position: relative;
+            border: 2px solid var(--gold);
+            padding: 12px;
+            background: rgba(255, 253, 249, 0.06);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 28px 60px -24px rgba(0, 0, 0, 0.65);
+            animation: subtleFloat 6s ease-in-out infinite;
+        }
+
+        .hero-frame-inner {
+            border-radius: 10px;
+            overflow: hidden;
+            background: #220006;
+        }
+
+        .hero-frame img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.65s var(--ease);
+        }
+
+        .hero-frame:hover img {
+            transform: scale(1.04);
+        }
+
+        .hero-frame-cap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: rgba(255, 253, 249, 0.85);
+            padding-top: 10px;
+        }
+
+        .hero-frame-cap strong {
+            color: var(--gold);
+        }
+
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            border-top: 1px solid rgba(248, 183, 57, 0.3);
+            padding-top: 22px;
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: clamp(1.45rem, 2.6vw, 2rem);
+            color: var(--gold);
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .stat-item span {
+            font-size: 12px;
+            color: rgba(255, 253, 249, 0.78);
+        }
+
+        /* Services (Editorial Asymmetric Rows — no 3 equal rainbow boxes) */
+        .service-list {
+            border-top: 1.5px solid var(--burgundy);
+        }
+
+        .service-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            padding: 22px 14px;
+            border-bottom: 1px solid var(--line);
+            transition: background-color 0.25s var(--ease), transform 0.25s var(--ease), padding-left 0.25s var(--ease);
+        }
+
+        .service-row:hover {
+            background: var(--gold-soft);
+            padding-left: 20px;
+        }
+
+        .service-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .service-idx {
+            color: var(--gold-deep);
+            font-size: 13px;
+            font-weight: 800;
+            min-width: 26px;
+        }
+
+        .service-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--burgundy);
+            background: var(--burgundy-soft);
+            border: 1px solid rgba(119, 0, 20, 0.16);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        .service-desc {
+            color: var(--ink-2);
+            font-size: 14px;
+        }
+
+        .service-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            list-style: none;
+            font-size: 13px;
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .service-highlights li::before {
+            content: "• ";
+            color: var(--gold-deep);
+            font-weight: 800;
+        }
+
+        .service-price-col {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .price-big {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--burgundy);
+        }
+
+        /* Before & After Slider */
+        .compare-box {
+            position: relative;
+            width: 100%;
+            max-width: 780px;
+            aspect-ratio: 4 / 3;
+            margin: 0 auto;
+            overflow: hidden;
+            border: 2px solid var(--gold);
+            border-radius: var(--radius-lg);
+            background: var(--burgundy-deep);
+            box-shadow: var(--shadow-card);
+            user-select: none;
+            touch-action: pan-y;
+        }
+
+        .compare-box img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #1B0408;
+            pointer-events: none;
+        }
+
+        .compare-after-wrap {
+            position: absolute;
+            inset: 0;
+            clip-path: inset(0 0 0 50%);
+        }
+
+        .compare-tag {
+            position: absolute;
+            bottom: 14px;
+            background: rgba(78, 0, 13, 0.9);
+            color: #FFFDF9;
+            border: 1px solid rgba(248, 183, 57, 0.55);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 5px 11px;
+            border-radius: 999px;
+        }
+
+        .compare-tag.left { left: 14px; }
+        .compare-tag.right { right: 14px; color: var(--gold); }
+
+        .compare-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background: var(--gold);
+            transform: translateX(-50%);
+            cursor: ew-resize;
+        }
+
+        .compare-knob {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--burgundy-deep);
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s var(--ease);
+        }
+
+        .compare-handle:hover .compare-knob {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* Forms & Panels */
+        .panel {
+            background: var(--surface-card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: clamp(18px, 3.2vw, 28px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--burgundy-deep);
+            margin-bottom: 6px;
+        }
+
+        .input, .select, .textarea {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 13px;
+            background: var(--bg);
+            border: 1.5px solid var(--line);
+            border-radius: var(--radius);
+            color: var(--ink);
+            font-size: 14px;
+            transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+        }
+
+        .input:focus, .select:focus, .textarea:focus {
+            outline: none;
+            border-color: var(--burgundy);
+            box-shadow: 0 0 0 3px rgba(248, 183, 57, 0.28);
+        }
+
+        .textarea {
+            min-height: 104px;
+            resize: vertical;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        /* Frame Studio */
+        .studio-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .frame-stage {
+            background: radial-gradient(circle at 50% 35%, #6B0012, #3A0009);
+            border-radius: var(--radius-lg);
+            padding: clamp(24px, 5vw, 40px) 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .frame-mockup {
+            width: 100%;
+            max-width: 300px;
+            background: #1A1214;
+            padding: 12px;
+            border: 10px solid #2A1F21;
+            border-radius: 4px;
+            transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.3s var(--ease), transform 0.3s var(--ease);
+        }
+
+        .frame-mockup.style-led-glow {
+            border-color: #201A1B;
+            box-shadow: 0 0 34px rgba(248, 183, 57, 0.65), 0 18px 34px rgba(0, 0, 0, 0.45);
+        }
+
+        .frame-mockup.style-matte-black {
+            border-color: #161616;
+            box-shadow: 0 18px 34px rgba(0, 0, 0, 0.5);
+        }
+
+        .frame-mockup.style-xanthous-gold {
+            border-color: #F8B739;
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.4);
+        }
+
+        .frame-mockup.style-acrylic-glass {
+            border-color: rgba(255, 255, 255, 0.9);
+            border-width: 6px;
+            box-shadow: 0 0 22px rgba(255, 255, 255, 0.32), 0 18px 34px rgba(0, 0, 0, 0.4);
+        }
+
+        .frame-mockup.style-spotify-frame {
+            border-color: #1B1B1B;
+            background: #11100E;
+            box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55);
+        }
+
+        .frame-viewport {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            background: #1B0D10;
+            overflow: hidden;
+        }
+
+        .frame-viewport img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s var(--ease);
+        }
+
+        .spotify-plate {
+            display: none;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .spotify-plate.show {
+            display: block;
+            animation: fadeUp 0.3s var(--ease);
+        }
+
+        .spotify-bars {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            height: 20px;
+            margin-bottom: 8px;
+        }
+
+        .spotify-bars span {
+            width: 3px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        .spotify-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            color: #FFFDF9;
+        }
+
+        .spotify-song { font-size: 13px; font-weight: 700; }
+        .spotify-artist { font-size: 11px; color: rgba(255, 253, 249, 0.72); }
+        .stage-hint { font-size: 12px; color: rgba(255, 253, 249, 0.8); text-align: center; }
+
+        .pill-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .style-pill {
+            min-height: 40px;
+            padding: 6px 13px;
+            font-size: 13px;
+            font-weight: 600;
+            background: var(--bg);
+            border: 1.5px solid var(--line);
+            border-radius: 999px;
+            color: var(--ink-2);
+            cursor: pointer;
+            transition: all 0.22s var(--ease);
+        }
+
+        .style-pill:hover {
+            border-color: var(--burgundy);
+            color: var(--burgundy);
+        }
+
+        .style-pill.active {
+            border-color: var(--burgundy);
+            color: #FFFDF9;
+            background: var(--burgundy);
+        }
+
+        .upload-box {
+            border: 1.5px dashed rgba(119, 0, 20, 0.35);
+            padding: 13px 14px;
+            cursor: pointer;
+            background: var(--gold-subtle);
+            border-radius: var(--radius);
+            transition: border-color 0.22s var(--ease), background-color 0.22s var(--ease);
+        }
+
+        .upload-box:hover {
+            border-color: var(--burgundy);
+            background: var(--gold-soft);
+        }
+
+        .upload-box small {
+            display: block;
+            color: var(--ink-muted);
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .inline-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .coupon-msg { font-size: 12px; font-weight: 600; margin-top: 6px; }
+
+        .price-box {
+            border-top: 1px solid var(--line);
+            padding-top: 14px;
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .strike {
+            color: var(--ink-muted);
+            text-decoration: line-through;
+            font-size: 15px;
+            margin-right: 6px;
+        }
+
+        /* Portfolio */
+        .portfolio-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1 1 240px;
+            max-width: 390px;
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: 0;
+            color: var(--ink-muted);
+            min-width: 32px;
+            min-height: 32px;
+            display: none;
+            cursor: pointer;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 22px;
+        }
+
+        .filter-btn {
+            min-height: 40px;
+            padding: 6px 16px;
+            border: 1.5px solid var(--line);
+            background: var(--surface-card);
+            color: var(--ink-2);
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 999px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.22s var(--ease);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--burgundy);
+            color: var(--burgundy);
+        }
+
+        .filter-btn.active {
+            color: #FFFDF9;
+            background: var(--burgundy);
+            border-color: var(--burgundy);
+            box-shadow: 0 8px 18px -10px rgba(119, 0, 20, 0.6);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .work-card {
+            background: var(--surface-card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.32s var(--ease), border-color 0.32s var(--ease), box-shadow 0.32s var(--ease);
+            animation: fadeUp 0.45s var(--ease);
+        }
+
+        .work-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 38px -18px rgba(78, 0, 13, 0.34);
+        }
+
+        .work-media {
+            position: relative;
+            background: var(--burgundy-deep);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .work-media img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.55s var(--ease);
+        }
+
+        .work-card:hover .work-media img {
+            transform: scale(1.06);
+        }
+
+        .work-media.portrait img {
+            aspect-ratio: 3 / 4;
+        }
+
+        .work-cat-pill {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(78, 0, 13, 0.88);
+            color: var(--gold);
+            border: 1px solid rgba(248, 183, 57, 0.45);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .work-body {
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .work-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--burgundy-deep);
+            text-transform: capitalize;
+        }
+
+        .work-tag {
+            font-size: 12px;
+            color: var(--ink-muted);
+        }
+
+        .wish-btn {
+            min-width: 40px;
+            min-height: 40px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            color: var(--ink-muted);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease), background-color 0.22s var(--ease);
+        }
+
+        .wish-btn:hover {
+            transform: scale(1.1);
+            border-color: var(--burgundy);
+            color: var(--burgundy);
+        }
+
+        .wish-btn.saved {
+            border-color: var(--burgundy);
+            background: var(--burgundy-soft);
+            color: var(--burgundy);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 26px;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            min-width: 42px;
+            min-height: 42px;
+            padding: 0 14px;
+            border: 1.5px solid var(--line);
+            background: var(--surface-card);
+            color: var(--burgundy-deep);
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.2s var(--ease);
+        }
+
+        .page-btn.active {
+            background: var(--burgundy);
+            color: var(--gold);
+            border-color: var(--burgundy);
+        }
+
+        /* Estimator */
+        .estimator-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .summary-panel {
+            background: linear-gradient(160deg, var(--burgundy-deep), var(--burgundy));
+            color: #FFFDF9;
+            border: 2px solid var(--gold);
+            border-radius: var(--radius-lg);
+            padding: clamp(20px, 3.2vw, 28px);
+            box-shadow: 0 22px 44px -20px rgba(78, 0, 13, 0.55);
+        }
+
+        .summary-panel .eyebrow { color: var(--gold); margin-bottom: 4px; }
+        .summary-panel label { color: rgba(255, 253, 249, 0.9); }
+        .summary-panel .input { background: rgba(255, 253, 249, 0.1); border-color: rgba(248, 183, 57, 0.38); color: #FFFDF9; }
+        .summary-panel .input::placeholder { color: rgba(255, 253, 249, 0.55); }
+        .summary-panel .strike { color: rgba(255, 253, 249, 0.55); }
+
+        .total-num {
+            font-size: clamp(2rem, 3.6vw, 2.75rem);
+            font-weight: 800;
+            color: var(--gold);
+            line-height: 1.1;
+            margin: 6px 0 16px;
+        }
+
+        .breakdown {
+            list-style: none;
+            border-top: 1px solid rgba(248, 183, 57, 0.28);
+            margin: 14px 0 18px;
+            padding-top: 10px;
+            font-size: 14px;
+        }
+
+        .breakdown li {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 7px 0;
+            border-bottom: 1px solid rgba(255, 253, 249, 0.12);
+            color: rgba(255, 253, 249, 0.78);
+        }
+
+        .breakdown li span:last-child {
+            color: #FFFDF9;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .check-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--ink);
+            margin-bottom: 9px;
+            cursor: pointer;
+        }
+
+        .check-label input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--burgundy);
+        }
+
+        /* Reviews */
+        .review-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .review-card {
+            background: var(--surface-card);
+            border: 1px solid var(--line);
+            border-top: 3px solid var(--gold);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.28s var(--ease);
+        }
+
+        .review-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .review-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .monogram {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--burgundy);
+            color: var(--gold);
+            border: 1.5px solid var(--gold);
+            font-size: 14px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .review-role { font-size: 12px; color: var(--ink-muted); }
+        .review-stars { color: var(--gold-deep); font-size: 13px; letter-spacing: 0.08em; margin-left: auto; }
+        .review-text { font-size: 14px; color: var(--ink); line-height: 1.65; }
+
+        /* FAQ */
+        .faq-list {
+            border-top: 1.5px solid var(--burgundy);
+            max-width: 820px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .faq-q {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: 0;
+            padding: 18px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--burgundy-deep);
+            cursor: pointer;
+            transition: color 0.2s var(--ease);
+        }
+
+        .faq-q:hover { color: var(--burgundy-light); }
+        .faq-q .icon { transition: transform 0.28s var(--ease); color: var(--gold-deep); }
+        .faq-item.open .faq-q .icon { transform: rotate(180deg); }
+
+        .faq-a {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.32s var(--ease);
+        }
+
+        .faq-a > div {
+            overflow: hidden;
+            font-size: 14px;
+            color: var(--ink-2);
+        }
+
+        .faq-item.open .faq-a {
+            grid-template-rows: 1fr;
+        }
+
+        .faq-item.open .faq-a > div {
+            padding-bottom: 18px;
+        }
+
+        /* Order Tracker */
+        .tracker-box {
+            max-width: 720px;
+        }
+
+        .tracker-result {
+            margin-top: 16px;
+            padding: 16px;
+            border: 1.5px solid var(--gold);
+            border-radius: var(--radius);
+            background: var(--gold-subtle);
+            font-size: 14px;
+            display: none;
+            animation: fadeUp 0.3s var(--ease);
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .channel-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .channel-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 16px;
+            background: var(--surface-card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            transition: transform 0.24s var(--ease), border-color 0.24s var(--ease), box-shadow 0.24s var(--ease);
+        }
+
+        .channel-item:hover {
+            transform: translateX(4px);
+            border-color: var(--gold);
+            box-shadow: var(--shadow-card);
+        }
+
+        .channel-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--burgundy);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .channel-item small { display: block; color: var(--ink-muted); font-size: 12px; }
+
+        /* Footer */
+        footer {
+            background: var(--burgundy-deep);
+            color: rgba(255, 253, 249, 0.82);
+            padding: 30px 0 38px;
+            font-size: 13px;
+            border-top: 2px solid var(--gold);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-brand img {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1.5px solid var(--gold);
+            object-fit: cover;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .footer-links a:hover { color: var(--gold); }
+
+        /* Mobile Bottom Bar */
+        .bottom-bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 50;
+            background: var(--burgundy-deep);
+            border-top: 2px solid var(--gold);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            height: 62px;
+        }
+
+        .bottom-bar a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(255, 253, 249, 0.8);
+        }
+
+        .bottom-bar a.primary { color: var(--gold); }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 95;
+            background: rgba(34, 0, 6, 0.84);
+            backdrop-filter: blur(4px);
+            padding: 16px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.open { display: flex; }
+
+        .modal-box {
+            position: relative;
+            background: var(--bg);
+            border: 2px solid var(--gold);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 700px;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 20px;
+            animation: modalIn 0.28s var(--ease);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            min-width: 40px;
+            min-height: 40px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            background: var(--surface);
+            color: var(--burgundy-deep);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-img {
+            width: 100%;
+            max-height: 64vh;
+            object-fit: contain;
+            background: var(--burgundy-deep);
+            border-radius: var(--radius);
+            margin-bottom: 14px;
+        }
+
+        .wish-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .wish-item img {
+            width: 58px;
+            height: 58px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        /* Responsive Desktop — Asymmetric Layout */
+        @media (min-width: 768px) {
+            body { padding-bottom: 0; }
+            .bottom-bar { display: none; }
+            .nav-links { display: flex; }
+            .menu-btn { display: none; }
+            .hero-grid { grid-template-columns: 1.18fr 0.82fr; }
+            .stats-strip { grid-template-columns: repeat(4, 1fr); }
+            .service-row { grid-template-columns: 1.25fr 1.35fr auto; align-items: center; gap: 24px; }
+            .studio-grid { grid-template-columns: 0.92fr 1.08fr; }
+            .portfolio-grid { grid-template-columns: repeat(3, 1fr); }
+            .estimator-grid { grid-template-columns: 1.22fr 0.78fr; }
+            .review-list { grid-template-columns: repeat(3, 1fr); }
+            .contact-grid { grid-template-columns: 0.9fr 1.1fr; }
+            .form-grid-2 { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* Accessibility: Reduce Motion */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+            .hero-anim, .reveal-ready .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
 </head>
 <body>
 
-    <!-- Admin-Controlled Festival Offer & Countdown Banner -->
-    <div class="promo-offer-banner" id="promoOfferBanner" style="display: none;">
-        <div class="promo-offer-inner">
-            <img id="promoOfferThumb" class="promo-offer-thumb" src="" alt="Offer Poster" style="display: none;" title="Tap to view full offer poster">
-            <span class="promo-offer-badge" id="promoOfferBadge">LIMITED OFFER</span>
-            <span class="promo-offer-text" id="promoOfferHeadline">Special Festive Discount on Custom Frames!</span>
-            <span class="promo-offer-countdown" id="promoOfferCountdown" style="display: none;"></span>
-            <button type="button" id="promoOfferPosterBtn" class="promo-offer-poster-btn" style="display: none;">View Poster 🖼️</button>
-            <a href="#frame-studio" class="promo-offer-cta" id="promoOfferCta">Try Live Mockup →</a>
-            <button type="button" class="promo-offer-close" id="promoOfferClose" aria-label="Dismiss offer">✕</button>
-        </div>
-    </div>
-
-    <!-- Festival Offer Poster Popup Modal -->
-    <div class="lightbox-modal" id="offerPosterModal">
-        <div class="lightbox-content-box" style="max-width: 560px;">
-            <button class="lightbox-close-btn" id="offerPosterCloseBtn" aria-label="Close Offer">✕</button>
-            <div class="offer-poster-modal-media" id="offerPosterModalMedia" style="display: none;">
-                <img id="offerPosterModalImg" src="" alt="Festival Offer Poster" class="offer-poster-modal-img">
-            </div>
-            <div class="lightbox-details" style="flex-direction: column; align-items: stretch; gap: 1rem; text-align: center;">
-                <div>
-                    <span class="promo-offer-badge" id="offerModalBadge" style="margin-bottom: 0.45rem; display: inline-block;">LIMITED OFFER</span>
-                    <h3 id="offerModalHeadline" style="color: var(--color-burgundy); font-size: 1.25rem; margin-bottom: 0.25rem;">Special Studio Offer</h3>
-                    <p id="offerModalCountdown" style="color: #940A23; font-size: 0.85rem; font-weight: 800; display: none;"></p>
-                </div>
-                <a href="#" id="offerPosterWaBtn" class="btn btn-whatsapp" style="width: 100%;" target="_blank" rel="noopener noreferrer">
-                    <span>Claim This Offer on WhatsApp 💬</span>
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Ambient Glow Orbs -->
-    <div class="bg-glow-container">
-        <div class="glow-orb glow-orb-1"></div>
-        <div class="glow-orb glow-orb-2"></div>
-        <div class="glow-orb glow-orb-3"></div>
-    </div>
-
-    <!-- Particle & Winter Snow Canvases -->
-    <canvas id="particlesCanvas"></canvas>
+    <!-- Winter Snow Animation Canvas -->
     <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-    <!-- Navigation Header -->
-    <header class="site-header">
-        <div class="nav-container">
-            <a href="#" class="brand-logo">
-                <img src="assets/images/logo.jpg" alt="MSK Studio Official Logo" class="brand-logo-img" id="siteHeaderLogo">
-                <div class="logo-text">
-                    <span class="logo-name">MSK STUDIO</span>
-                    <span class="logo-sub">Capturing Moments • Creating Memories</span>
+    <!-- Floating Snow Toggle & Scroll-To-Top -->
+    <div class="floating-utils">
+        <button type="button" class="util-btn" id="snowToggleBtn" aria-label="Toggle winter snow animation" title="Toggle Snow Animation">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg>
+        </button>
+        <button type="button" class="util-btn" id="scrollTopBtn" aria-label="Back to top" title="Back to top">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        </button>
+    </div>
+
+    <!-- Promo Offer Banner -->
+    <div class="promo-bar" id="promoBar" style="display: none;">
+        <div class="promo-bar-inner">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <img id="promoThumb" class="promo-thumb" src="assets/uploads/offer_banner_1797230309731.png" data-path="assets/uploads/offer_banner_1797230309731.png" alt="Offer Poster" title="Tap to view offer poster">
+                <span class="promo-label" id="promoBadge">LIMITED OFFER</span>
+                <span id="promoText">New customized Calendar Frames</span>
+                <span id="promoCountdown" style="font-size: 12px; opacity: 0.85;"></span>
+            </div>
+            <div class="promo-actions">
+                <button type="button" class="promo-link" id="promoPosterBtn">View Poster</button>
+                <a href="#frame-studio" class="promo-link">Try Live Mockup</a>
+                <button type="button" class="promo-close" id="promoClose" aria-label="Dismiss offer">
+                    <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="#" class="brand">
+                <span class="brand-logo-wrap">
+                    <img id="headerLogoImg" src="assets/images/logo.jpg" data-path="assets/images/logo.jpg" alt="MSK Studio Official Logo">
+                </span>
+                <div style="min-width: 0;">
+                    <div class="brand-name">MSK STUDIO</div>
+                    <div class="brand-sub">Capturing Moments • Creating Memories</div>
                 </div>
             </a>
 
-            <nav>
+            <nav aria-label="Main navigation">
                 <ul class="nav-links">
-                    <li><a href="#services" class="nav-link">Services</a></li>
-                    <li><a href="#frame-studio" class="nav-link">Frame Studio</a></li>
-                    <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
-                    <li><a href="#calculator" class="nav-link">Pricing</a></li>
-                    <li><a href="#track-order" class="nav-link">Track Order</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#frame-studio">Frame Studio</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#calculator">Pricing</a></li>
+                    <li><a href="#track-order">Track Order</a></li>
+                    <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
 
-            <div class="nav-actions">
-                <button type="button" id="pwaInstallBtn" class="btn btn-sm pwa-install-btn" style="display: none;" title="Install MSK Studio App">
-                    <span>📲 App</span>
-                </button>
-                <a href="admin.html" class="btn btn-secondary btn-sm" title="Studio Admin Panel (Upload without code)">
-                    <span>Admin ⚙️</span>
-                </a>
-
-                <a href="#" class="btn btn-whatsapp btn-sm dynamic-whatsapp-link btn-whatsapp-header">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                    <span>WhatsApp Order</span>
-                </a>
-
-                <button class="mobile-toggle" aria-label="Toggle navigation">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+            <div class="header-actions">
+                <a href="admin.html" class="btn btn-outline-light btn-sm" id="headerAdminLink" style="display: none;">Admin</a>
+                <a href="#" class="btn btn-gold btn-sm dynamic-wa-link">WhatsApp</a>
+                <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu">
+                    <svg class="icon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
                 </button>
             </div>
         </div>
-        <div class="festive-lights-strip" id="festiveLightsStrip" aria-hidden="true"></div>
+
+        <div class="mobile-nav" id="mobileNav">
+            <a href="#services">Services / சேவைகள்</a>
+            <a href="#frame-studio">Frame Studio / லைவ் ஃப்ரேம்</a>
+            <a href="#portfolio">Portfolio / எங்கள் படைப்புகள்</a>
+            <a href="#calculator">Pricing / விலை கணக்கீடு</a>
+            <a href="#track-order">Track Order / ஆர்டர் நிலை</a>
+            <a href="#contact">Contact / தொடர்பு</a>
+            <a href="admin.html">Admin Panel</a>
+        </div>
     </header>
 
     <main>
-        <!-- Hero Section -->
+        <!-- Hero -->
         <section class="hero-section">
             <div class="container">
                 <div class="hero-grid">
-                    <div class="hero-content">
-                        <div class="hero-badge-wrap">
-                            <span class="live-dot"></span>
-                            <span id="heroSeasonBadgeText">❄️ Festive Season • Orders Open • All-India Safe Delivery</span>
+                    <div>
+                        <div class="hero-pill hero-anim d1">
+                            <span class="live-dot" aria-hidden="true"></span>
+                            <span>24 Hours Online • Coimbatore • Ramanathapuram • All TN</span>
                         </div>
-                        <h1 class="hero-title">
-                            Turn Your Memories & Ideas Into <br>
-                            <span class="text-gradient">Extraordinary Visuals</span>
+                        <h1 class="hero-anim d2">
+                            Custom Photo Frames, Flex Banners &amp; Cinematic Edits
+                            <span class="tamil-sub">உங்கள் நினைவுகளை அழகான ஃப்ரேம்கள், போஸ்டர்கள் &amp; வீடியோக்களாக மாற்றுகிறோம்.</span>
                         </h1>
-                        <p class="hero-description">
-                            Specializing in <span id="typewriterText" class="typewriter-word">Customized Photo Frames</span>. From luxury acrylic Spotify frames to cinematic teaser posters, flex prints, AI art and viral Instagram reels.
+                        <p class="hero-desc hero-anim d3">
+                            Acrylic &amp; LED memory frames, grand wedding &amp; shop flex banners, movie posters, AI videos, digital art portraits, and Instagram reels editing — preview approved on WhatsApp before print.
                         </p>
-
-                        <div class="hero-cta-group">
-                            <a href="#portfolio" class="btn btn-primary">
-                                <span>Explore Gallery</span>
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <div class="cta-row hero-anim d4">
+                            <a href="#portfolio" class="btn btn-gold">
+                                <span>Explore Work</span>
+                                <svg class="icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                             </a>
-                            <a href="#calculator" class="btn btn-secondary">
-                                <span>Estimate Price ⚡</span>
-                            </a>
-                            <a href="#" class="btn btn-whatsapp dynamic-whatsapp-link">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-                                <span>Instant Chat</span>
-                            </a>
+                            <a href="#calculator" class="btn btn-outline-light">Estimate Price</a>
+                            <a href="#" class="btn btn-outline-light dynamic-wa-link">WhatsApp Order</a>
                         </div>
 
-                        <!-- Stats Row -->
-                        <div class="hero-stats-row" id="heroStatsRow">
-                            <!-- Populated by data.js -->
-                        </div>
+                        <div class="stats-strip hero-anim d4" id="statsStrip"></div>
                     </div>
 
-                    <!-- Hero Visual Card with 3D Tilt -->
-                    <div class="hero-visual-card">
-                        <div class="floating-pill pill-1 animate-float">
-                            <div class="pill-icon">✨</div>
-                            <div class="pill-text">
-                                <span class="pill-title">Acrylic & LED Frames</span>
-                                <span class="pill-sub">Premium 3D Finish</span>
+                    <div class="hero-visual hero-anim d3">
+                        <div class="hero-frame">
+                            <div class="hero-slides" id="heroSlides">
+                                <button type="button" class="hero-slide-nav prev" id="heroPrevBtn" aria-label="Previous artwork">
+                                    <svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                                </button>
+                                <button type="button" class="hero-slide-nav next" id="heroNextBtn" aria-label="Next artwork">
+                                    <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                                </button>
                             </div>
-                        </div>
-
-                        <div class="hero-slideshow-stage" id="heroSlideshow">
-                            <div class="hero-slides-track" id="heroSlidesTrack">
-                                <div class="hero-slide active">
-                                    <img src="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg" alt="MSK Studio Creative Artwork" class="showcase-featured-img">
-                                </div>
-                            </div>
-                            <button type="button" class="hero-slide-arrow prev" id="heroSlidePrev" aria-label="Previous Slide">❮</button>
-                            <button type="button" class="hero-slide-arrow next" id="heroSlideNext" aria-label="Next Slide">❯</button>
-                            <div class="hero-slide-overlay-bar">
-                                <div class="hero-slide-caption" id="heroSlideCaption">
-                                    <span class="hero-slide-tag" id="heroSlideTag">Digital Art</span>
-                                    <span class="hero-slide-title" id="heroSlideTitle">MSK Royal Digital Art Portrait</span>
-                                </div>
+                            <div class="hero-frame-cap">
+                                <strong id="heroSlideLabel">Digital Art &amp; Spotify Frame</strong>
                                 <div class="hero-slide-dots" id="heroSlideDots"></div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                        <div class="floating-pill pill-2 animate-float" style="animation-delay: 2s;">
-                            <div class="pill-icon" style="background: linear-gradient(135deg, #10b981, #06b6d4);">🚀</div>
-                            <div class="pill-text">
-                                <span class="pill-title">AI & Cinematic Reels</span>
-                                <span class="pill-sub">High Viral Reach</span>
-                            </div>
+        <!-- Services -->
+        <section id="services">
+            <div class="container reveal">
+                <span class="eyebrow">What We Create / சேவைகள்</span>
+                <h2>Our Creative Services</h2>
+                <p class="section-desc">Personalized gift frames, grand flex banners, and high-energy digital videos. Online preview sent on WhatsApp before final delivery.</p>
+                <div class="service-list" id="serviceList"></div>
+            </div>
+        </section>
+
+        <!-- Before & After Transformation -->
+        <section id="transformation" class="band-cream">
+            <div class="container reveal">
+                <span class="eyebrow">Before &amp; After / மாற்றம்</span>
+                <h2>Normal Photo to Digital Art</h2>
+                <p class="section-desc">Drag left or right to compare the raw camera photo with the finished MSK Studio digital portrait.</p>
+
+                <div class="compare-box" id="compareBox">
+                    <img id="compareBeforeImg" src="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM.jpeg" data-path="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM.jpeg" alt="Original raw camera photo">
+                    <span class="compare-tag left">RAW PHOTO</span>
+                    <div class="compare-after-wrap" id="compareAfterWrap">
+                        <img id="compareAfterImg" src="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg" data-path="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg" alt="Finished MSK Studio digital art">
+                        <span class="compare-tag right">DIGITAL ART</span>
+                    </div>
+                    <div class="compare-handle" id="compareHandle">
+                        <div class="compare-knob" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 3 12 9 6"/><polyline points="15 6 21 12 15 18"/></svg>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Services Section -->
-        <section id="services">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-badge">What We Master</span>
-                    <h2 class="section-title">Our Premium Creative Services</h2>
-                    <p class="section-desc">
-                        Whether it's a personalized gift frame for loved ones or high-budget commercial poster and video campaigns, MSK Studio delivers perfection.
-                    </p>
-                </div>
-
-                <div class="services-grid" id="servicesGrid">
-                    <!-- Dynamic services injected by main.js -->
-                </div>
-            </div>
-        </section>
-
-        <!-- Before & After Transformation Slider -->
-        <section id="transformation" style="background: var(--bg-secondary); border-top: 1px solid var(--border-glass); border-bottom: 1px solid var(--border-glass);">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-badge">The MSK Magic</span>
-                    <h2 class="section-title">Normal Photo vs Digital Art Mastery</h2>
-                    <p class="section-desc">
-                        Drag or swipe the slider left and right to see how we turn ordinary smartphone photos into museum-grade digital oil paintings and fantasy artworks!
-                    </p>
-                </div>
-
-                <div class="comparison-container" id="comparisonContainer">
-                    <!-- Before Layer (Original raw photo) -->
-                    <div class="comparison-image-layer comparison-before">
-                        <img id="comparisonBeforeImg" src="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM.jpeg" alt="Original Photo Before">
-                        <span class="comparison-badge badge-before" id="comparisonBeforeBadge">RAW CAMERA PHOTO</span>
-                    </div>
-
-                    <!-- After Layer (Digital Art / Enhanced) -->
-                    <div class="comparison-image-layer comparison-after" id="comparisonAfterLayer">
-                        <img id="comparisonAfterImg" src="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg" alt="MSK Studio Digital Art After">
-                        <span class="comparison-badge badge-after" id="comparisonAfterBadge">MSK STUDIO DIGITAL ART</span>
-                    </div>
-
-                    <!-- Handle bar -->
-                    <div class="comparison-handle" id="comparisonHandle">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" opacity="0.3"/></svg>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left: -10px;"><polyline points="9 18 15 12 9 6"/><polyline points="15 18 21 12 15 6" opacity="0.3"/></svg>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Interactive Live Photo Frame Mockup Studio -->
+        <!-- Live Frame Studio -->
         <section id="frame-studio">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-badge">Interactive Live Preview</span>
-                    <h2 class="section-title">Try Your Photo in a Luxury Frame</h2>
-                    <p class="section-desc">
-                        Select any photo from your phone or PC, preview how it looks in our Matte Wood, Royal Gold, Acrylic, LED Glow, or Spotify Music Frames, and order in 1 click!
-                    </p>
-                </div>
+            <div class="container reveal">
+                <span class="eyebrow">Live Preview / லைவ் ஃப்ரேம் ஸ்டுடியோ</span>
+                <h2>Try Your Photo in a Luxury Frame</h2>
+                <p class="section-desc">Upload any photo from your phone or PC, preview frame styles &amp; sizes, download the mockup, or send it directly to WhatsApp.</p>
 
-                <div class="frame-studio-card">
-                    <div class="frame-studio-grid">
-                        <!-- Live 3D Wall Preview Canvas -->
-                        <div class="frame-stage-wall">
-                            <div class="frame-mockup-wrapper style-led-glow" id="frameMockupWrapper">
-                                <div class="frame-mat-board" id="frameMatBoard">
-                                    <div class="frame-photo-viewport">
-                                        <img id="framePreviewImg" src="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg" alt="Your Photo Preview">
-                                        <div class="frame-acrylic-sheen"></div>
+                <div class="panel">
+                    <div class="studio-grid">
+                        <div class="frame-stage">
+                            <div class="frame-mockup style-led-glow" id="frameMockup">
+                                <div class="frame-viewport">
+                                    <img id="framePreviewImg" src="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg" data-path="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg" alt="Live frame mockup preview">
+                                </div>
+                                <div class="spotify-plate" id="spotifyPlate">
+                                    <div class="spotify-bars" aria-hidden="true">
+                                        <span style="height:6px"></span><span style="height:14px"></span><span style="height:9px"></span><span style="height:18px"></span><span style="height:12px"></span><span style="height:7px"></span><span style="height:16px"></span><span style="height:11px"></span><span style="height:15px"></span><span style="height:8px"></span>
                                     </div>
-                                    <!-- Spotify Music Bar (Visible when Spotify Frame is selected) -->
-                                    <div class="spotify-frame-plate" id="spotifyFramePlate" style="display: none;">
-                                        <div class="spotify-wave-bars" aria-hidden="true">
-                                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                                    <div class="spotify-meta">
+                                        <div>
+                                            <div class="spotify-song" id="spotifySongPreview">Vaseegara • Memory Mix</div>
+                                            <div class="spotify-artist" id="spotifyArtistPreview">MSK STUDIO Dedicated Edition</div>
                                         </div>
-                                        <div class="spotify-track-row">
-                                            <div class="spotify-track-meta">
-                                                <div class="spotify-song-title" id="spotifySongPreview">Vaseegara • Memory Mix</div>
-                                                <div class="spotify-artist-name" id="spotifyArtistPreview">MSK STUDIO Dedicated Edition</div>
-                                            </div>
-                                            <div class="spotify-play-circle">▶</div>
-                                        </div>
+                                        <svg class="icon" viewBox="0 0 24 24" style="color:var(--gold);"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                                     </div>
                                 </div>
                             </div>
-                            <p class="frame-stage-hint">🔒 100% Private — Your photo stays in your browser preview only</p>
+                            <p class="stage-hint">100% Private — Your photo stays in your browser preview only.</p>
                         </div>
 
-                        <!-- Frame Customizer Controls -->
-                        <div class="frame-studio-controls">
-                            <div class="frame-control-group">
-                                <label class="field-label">1. Upload Your Photo</label>
-                                <div class="frame-upload-trigger" onclick="document.getElementById('framePhotoInput').click()">
-                                    <span>📸 Choose Photo from Phone / PC</span>
+                        <div>
+                            <div class="field">
+                                <label>1. Upload Your Photo / உங்கள் போட்டோ</label>
+                                <div class="upload-box" id="frameUploadTrigger" role="button" tabindex="0">
+                                    <strong style="color:var(--burgundy);">Choose Photo from Phone or PC</strong>
                                     <small id="frameUploadFileName">Currently showing sample portrait</small>
                                 </div>
-                                <input type="file" id="framePhotoInput" accept="image/*" style="display: none;">
+                                <input type="file" id="framePhotoInput" accept="image/*" style="display:none;">
                             </div>
 
-                            <div class="frame-control-group">
-                                <label class="field-label">2. Pick Frame Style</label>
-                                <div class="frame-style-pills" id="frameStylePills">
-                                    <button type="button" class="frame-style-btn active" data-style="led-glow" data-label="LED Backlit Glow" data-price="699">💡 LED Glow</button>
-                                    <button type="button" class="frame-style-btn" data-style="matte-black" data-label="Matte Black Wood" data-price="299">🖤 Matte Wood</button>
-                                    <button type="button" class="frame-style-btn" data-style="xanthous-gold" data-label="Royal Gold Frame" data-price="499">✨ Royal Gold</button>
-                                    <button type="button" class="frame-style-btn" data-style="acrylic-glass" data-label="Crystal Acrylic Glass" data-price="549">💎 Acrylic Glass</button>
-                                    <button type="button" class="frame-style-btn" data-style="spotify-frame" data-label="Spotify Music Frame" data-price="599">🎵 Spotify Frame</button>
+                            <div class="field">
+                                <label>2. Pick Frame Style</label>
+                                <div class="pill-group" id="frameStylePills">
+                                    <button type="button" class="style-pill active" data-style="led-glow" data-label="LED Backlit Glow" data-price="699">LED Glow</button>
+                                    <button type="button" class="style-pill" data-style="matte-black" data-label="Matte Black Wood" data-price="299">Matte Wood</button>
+                                    <button type="button" class="style-pill" data-style="xanthous-gold" data-label="Royal Gold Frame" data-price="499">Royal Gold</button>
+                                    <button type="button" class="style-pill" data-style="acrylic-glass" data-label="Crystal Acrylic Glass" data-price="549">Acrylic Glass</button>
+                                    <button type="button" class="style-pill" data-style="spotify-frame" data-label="Spotify Music Frame" data-price="599">Spotify Frame</button>
                                 </div>
                             </div>
 
-                            <div id="spotifyControlsGroup" class="frame-control-group" style="display: none;">
-                                <div class="form-row" style="margin-bottom: 0;">
-                                    <div>
-                                        <label class="field-label" for="spotifySongInput">Song / Memory Title</label>
-                                        <input type="text" id="spotifySongInput" class="form-input" value="Vaseegara • Memory Mix" placeholder="e.g. Munbe Vaa">
+                            <div id="spotifyControls" style="display:none;">
+                                <div class="form-grid-2">
+                                    <div class="field">
+                                        <label for="spotifySongInput">Song / Memory Title</label>
+                                        <input type="text" id="spotifySongInput" class="input" value="Vaseegara • Memory Mix">
                                     </div>
-                                    <div>
-                                        <label class="field-label" for="spotifyArtistInput">Artist / Special Note</label>
-                                        <input type="text" id="spotifyArtistInput" class="form-input" value="MSK STUDIO Dedicated Edition" placeholder="e.g. Happy Anniversary ❤️">
+                                    <div class="field">
+                                        <label for="spotifyArtistInput">Artist / Special Note</label>
+                                        <input type="text" id="spotifyArtistInput" class="input" value="MSK STUDIO Dedicated Edition">
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="form-row">
-                                <div>
-                                    <label class="field-label" for="frameSizeSelect">3. Frame Size</label>
-                                    <select id="frameSizeSelect" class="form-select">
+                            <div class="form-grid-2">
+                                <div class="field">
+                                    <label for="frameSizeSelect">3. Frame Size</label>
+                                    <select id="frameSizeSelect" class="select">
                                         <option value="6x8 inches (Desk)" data-add="0">6x8 inches (Desk Size)</option>
                                         <option value="8x12 inches (A4)" data-add="200" selected>8x12 inches (Standard A4)</option>
                                         <option value="12x18 inches (Wall)" data-add="550">12x18 inches (Large Wall)</option>
                                         <option value="16x24 inches (Grand)" data-add="950">16x24 inches (Grand Poster)</option>
                                     </select>
                                 </div>
-                                <div>
-                                    <label class="field-label" for="frameFitSelect">4. Photo Fit</label>
-                                    <select id="frameFitSelect" class="form-select">
+                                <div class="field">
+                                    <label for="frameFitSelect">4. Photo Fit</label>
+                                    <select id="frameFitSelect" class="select">
                                         <option value="cover" selected>Fill Frame (Edge-to-Edge)</option>
                                         <option value="contain">Natural Full Photo (No Crop)</option>
                                     </select>
                                 </div>
                             </div>
 
-                            <div class="coupon-apply-box" style="margin-top: 0; margin-bottom: 1rem;">
-                                <label class="field-label" for="frameCouponInput" style="font-size: 0.78rem; margin-bottom: 0.25rem;">Promo / Festive Coupon Code (Optional)</label>
-                                <div class="coupon-input-row">
-                                    <input type="text" id="frameCouponInput" placeholder="e.g. XMAS15">
-                                    <button type="button" class="btn btn-secondary btn-sm" id="btnApplyFrameCoupon">Apply</button>
+                            <div class="field">
+                                <label for="frameCouponInput">Promo / Coupon Code (Optional)</label>
+                                <div class="inline-row">
+                                    <input type="text" id="frameCouponInput" class="input" placeholder="Enter coupon code">
+                                    <button type="button" class="btn btn-outline btn-sm" id="btnApplyFrameCoupon">Apply</button>
                                 </div>
-                                <div id="frameCouponFeedback" class="coupon-feedback" style="display: none;"></div>
+                                <div class="coupon-msg" id="frameCouponFeedback" style="display:none;"></div>
                             </div>
 
-                            <div class="frame-price-action-box">
-                                <div class="frame-live-price">
-                                    <span>Estimated Price</span>
-                                    <strong><span id="frameMockupOriginalPrice" class="price-strike" style="display: none;"></span>₹<span id="frameMockupPrice">899</span></strong>
+                            <div class="price-box">
+                                <div>
+                                    <div style="font-size:12px; color:var(--ink-muted);">Estimated Price</div>
+                                    <div style="font-size:26px; font-weight:800; color:var(--burgundy);">
+                                        <span id="frameOriginalPrice" class="strike" style="display:none;"></span>₹<span id="frameMockupPrice">899</span>
+                                    </div>
                                 </div>
-                                <div class="frame-action-btns">
-                                    <button type="button" class="btn btn-secondary btn-sm" id="btnDownloadMockup">
-                                        <span>📥 Save</span>
-                                    </button>
-                                    <button type="button" class="btn btn-secondary btn-sm" id="btnShareMockup" title="Share mockup image directly to WhatsApp">
-                                        <span>📤 Share</span>
-                                    </button>
-                                    <a href="#" class="btn btn-whatsapp btn-sm" id="btnOrderFrameMockup" target="_blank" rel="noopener noreferrer">
-                                        <span>Order on WhatsApp 💬</span>
-                                    </a>
+                                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                                    <button type="button" class="btn btn-outline btn-sm" id="btnDownloadMockup">Save Mockup</button>
+                                    <a href="#" class="btn btn-burgundy btn-sm" id="btnOrderFrameMockup" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
                                 </div>
                             </div>
                         </div>
@@ -373,387 +2089,1083 @@
             </div>
         </section>
 
-        <!-- Portfolio Gallery Section -->
-        <section id="portfolio">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-badge">Our Creations</span>
-                    <h2 class="section-title">Explore Our Work Showcase</h2>
-                    <p class="section-desc">
-                        Filter through our customized frames, commercial posters, flex hoardings, AI animations, and video editing portfolio.
-                    </p>
-                </div>
+        <!-- Portfolio -->
+        <section id="portfolio" class="band-cream">
+            <div class="container reveal">
+                <span class="eyebrow">Portfolio / எங்கள் படைப்புகள்</span>
+                <h2>Explore Our Work Showcase</h2>
+                <p class="section-desc">Frames, wedding designs, flex banners, and digital art created for customers across Tamil Nadu. Tap any work to view full size.</p>
 
-                <!-- Portfolio Search & Wishlist Toolbar -->
-                <div class="portfolio-toolbar">
-                    <div class="portfolio-search-wrap">
-                        <input type="search" id="portfolioSearchInput" class="portfolio-search-input" placeholder="🔍 Search frames, A3, LED, flex, wedding..." aria-label="Search portfolio">
-                        <button type="button" id="portfolioSearchClear" class="portfolio-search-clear" aria-label="Clear search">✕</button>
+                <div class="portfolio-bar">
+                    <div class="search-wrap">
+                        <input type="search" id="portfolioSearch" class="input" placeholder="Search frames, A3, A4, flex, portrait..." aria-label="Search portfolio">
+                        <button type="button" class="search-clear" id="portfolioSearchClear" aria-label="Clear search">
+                            <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
                     </div>
-                    <button type="button" id="wishlistSummaryBtn" class="wishlist-pill-btn">
-                        <span>❤️ Shortlisted</span>
-                        <span id="wishlistCountBadge">(0)</span>
+                    <button type="button" class="btn btn-outline btn-sm" id="wishlistOpenBtn">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        <span>Shortlisted (<span id="wishlistCount">0</span>)</span>
                     </button>
                 </div>
 
-                <!-- Category Filter Navigation -->
-                <div class="portfolio-filter-nav" id="portfolioFilterNav">
-                    <button class="filter-btn active" data-filter="all">All Creations</button>
-                    <button class="filter-btn" data-filter="frames">Photo Frames</button>
-                    <button class="filter-btn" data-filter="posters">Poster Design</button>
-                    <button class="filter-btn" data-filter="flex">Flex & Banners</button>
-                    <button class="filter-btn" data-filter="ai-videos">AI Videos</button>
-                    <button class="filter-btn" data-filter="digital-art">Digital Art</button>
-                    <button class="filter-btn" data-filter="video-editing">Video Editing</button>
+                <div class="filter-row" id="filterRow">
+                    <button type="button" class="filter-btn active" data-filter="all">All Creations</button>
+                    <button type="button" class="filter-btn" data-filter="frames">Photo Frames</button>
+                    <button type="button" class="filter-btn" data-filter="posters">Poster Design</button>
+                    <button type="button" class="filter-btn" data-filter="flex">Flex &amp; Banners</button>
+                    <button type="button" class="filter-btn" data-filter="ai-videos">AI Videos</button>
+                    <button type="button" class="filter-btn" data-filter="digital-art">Digital Art</button>
+                    <button type="button" class="filter-btn" data-filter="video-editing">Video Editing</button>
                 </div>
 
-                <!-- Dynamic Portfolio Grid -->
-                <div class="portfolio-grid" id="portfolioGrid">
-                    <!-- Populated by main.js -->
-                </div>
-
-                <!-- Portfolio Pagination Controls (Max 6 items per page) -->
-                <div class="portfolio-pagination" id="portfolioPagination">
-                    <!-- Populated by main.js -->
-                </div>
+                <div class="portfolio-grid" id="portfolioGrid"></div>
+                <div class="pagination" id="portfolioPagination"></div>
             </div>
         </section>
 
-        <!-- Live Price Estimator & Instant Order Generator -->
+        <!-- Price Estimator -->
         <section id="calculator">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-badge">Instant Quote</span>
-                    <h2 class="section-title">Live Price Estimator & WhatsApp Booking</h2>
-                    <p class="section-desc">
-                        Choose your service, size/duration, and finish options. Get an immediate transparent estimate and send the pre-filled order directly to our WhatsApp!
-                    </p>
-                </div>
+            <div class="container reveal">
+                <span class="eyebrow">Instant Quote / விலை கணக்கீடு</span>
+                <h2>Price Estimator &amp; WhatsApp Booking</h2>
+                <p class="section-desc">Choose your service, size or duration, and finish. Send the exact quote straight to our WhatsApp.</p>
 
-                <div class="estimator-wrapper">
-                    <div class="estimator-grid">
-                        <!-- Configuration Form -->
-                        <div class="estimator-controls">
-                            <div class="estimator-field-group">
-                                <label class="field-label" for="estimatorServiceSelect">1. Select Service Category</label>
-                                <select id="estimatorServiceSelect" class="form-select">
-                                    <!-- Populated dynamically -->
-                                </select>
-                            </div>
+                <div class="estimator-grid">
+                    <div class="panel">
+                        <div class="field">
+                            <label for="estService">1. Select Service Category</label>
+                            <select id="estService" class="select"></select>
+                        </div>
+                        <div class="field">
+                            <label for="estOption">2. Dimension / Format / Duration</label>
+                            <select id="estOption" class="select"></select>
+                        </div>
+                        <div class="field">
+                            <label for="estFinish">3. Material Finish &amp; Delivery Speed</label>
+                            <select id="estFinish" class="select"></select>
+                        </div>
+                        <div class="field" style="margin-bottom:0;">
+                            <label>4. Optional Add-ons</label>
+                            <label class="check-label">
+                                <input type="checkbox" id="checkGiftWrap">
+                                <span>Luxury Gift Wrapping &amp; Greeting Note (+₹99)</span>
+                            </label>
+                            <label class="check-label">
+                                <input type="checkbox" id="checkExpress">
+                                <span>Priority 24-Hour Express Dispatch (+₹199)</span>
+                            </label>
+                        </div>
+                    </div>
 
-                            <div class="estimator-field-group">
-                                <label class="field-label" for="estimatorOptionSelect">2. Dimension / Format / Duration</label>
-                                <select id="estimatorOptionSelect" class="form-select">
-                                    <!-- Populated dynamically -->
-                                </select>
+                    <div class="summary-panel">
+                        <span class="eyebrow">Estimated Total</span>
+                        <div class="total-num">
+                            <span id="estOriginal" class="strike" style="display:none;"></span>₹<span id="estTotal">299</span>
+                        </div>
+                        <div class="field">
+                            <label for="estCoupon">Have a Coupon Code?</label>
+                            <div class="inline-row">
+                                <input type="text" id="estCoupon" class="input" placeholder="Enter coupon code">
+                                <button type="button" class="btn btn-outline-light btn-sm" id="btnApplyEstCoupon">Apply</button>
                             </div>
-
-                            <div class="estimator-field-group">
-                                <label class="field-label" for="estimatorFinishSelect">3. Material Finish & Delivery Speed</label>
-                                <select id="estimatorFinishSelect" class="form-select">
-                                    <!-- Populated dynamically -->
-                                </select>
-                            </div>
-
-                            <div class="estimator-field-group">
-                                <label class="field-label">4. Optional Add-ons</label>
-                                <div class="checkbox-group">
-                                    <label class="custom-checkbox">
-                                        <input type="checkbox" id="checkGiftWrap">
-                                        <span>Luxury Gift Wrapping & Greeting Note (+₹99)</span>
-                                    </label>
-                                    <label class="custom-checkbox">
-                                        <input type="checkbox" id="checkExpressDelivery">
-                                        <span>Priority 24-Hour Express Dispatch (+₹199)</span>
-                                    </label>
-                                </div>
-                            </div>
+                            <div class="coupon-msg" id="estCouponFeedback" style="display:none;"></div>
                         </div>
 
-                        <!-- Live Breakdown Summary Card -->
-                        <div class="estimator-summary-card">
-                            <span class="summary-heading">Estimated Total</span>
-                            <div class="summary-price-display">
-                                <span id="summaryOriginalPrice" class="price-strike" style="display: none;"></span>
-                                <span class="price-currency">₹</span>
-                                <span id="summaryTotalPrice">299</span>
-                            </div>
-                            <span class="summary-badge-note">✓ Best Price Guaranteed</span>
+                        <ul class="breakdown">
+                            <li><span>Service</span><span id="sumService">Custom Photo Frame</span></li>
+                            <li><span>Spec</span><span id="sumOption">-</span></li>
+                            <li><span>Finish</span><span id="sumFinish">-</span></li>
+                            <li><span>Digital Preview</span><span style="color:var(--gold);">Included Free</span></li>
+                        </ul>
 
-                            <div class="coupon-apply-box">
-                                <label class="field-label" for="estimatorCouponInput" style="font-size: 0.76rem; margin-bottom: 0.25rem; color: var(--color-burgundy);">Have a Coupon Code?</label>
-                                <div class="coupon-input-row">
-                                    <input type="text" id="estimatorCouponInput" placeholder="e.g. XMAS15">
-                                    <button type="button" class="btn btn-secondary btn-sm" id="btnApplyEstimatorCoupon">Apply</button>
-                                </div>
-                                <div id="estimatorCouponFeedback" class="coupon-feedback" style="display: none;"></div>
-                            </div>
-
-                            <ul class="order-breakdown-list">
-                                <li>
-                                    <span>Service:</span>
-                                    <span id="summaryServiceName">Photo Frame</span>
-                                </li>
-                                <li>
-                                    <span>Spec:</span>
-                                    <span id="summaryOptionName">8x12 inches</span>
-                                </li>
-                                <li>
-                                    <span>Finish:</span>
-                                    <span id="summaryFinishName">Classic Matte Wood</span>
-                                </li>
-                                <li>
-                                    <span>Digital Preview:</span>
-                                    <span style="color: var(--accent-emerald);">Included FREE</span>
-                                </li>
-                            </ul>
-
-                            <a href="#" id="btnOrderWhatsApp" class="btn btn-whatsapp" style="width: 100%;" target="_blank">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-                                <span>Order via WhatsApp Now</span>
-                            </a>
-                        </div>
+                        <a href="#" id="btnOrderEst" class="btn btn-gold" style="width:100%;" target="_blank" rel="noopener noreferrer">Order via WhatsApp</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Testimonials Section -->
-        <section id="testimonials">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-badge">Client Happiness</span>
-                    <h2 class="section-title">Loved by 50+ Happy Clients</h2>
-                    <p class="section-desc">
-                        Read real experiences from people and brands who trust MSK Studio for their most cherished gifts and high-converting visual media.
-                    </p>
-                </div>
-
-                <div class="testimonials-grid" id="testimonialsGrid">
-                    <!-- Populated by main.js -->
-                </div>
+        <!-- Client Reviews -->
+        <section id="testimonials" class="band-cream">
+            <div class="container reveal">
+                <span class="eyebrow">Customer Feedback / வாடிக்கையாளர் கருத்து</span>
+                <h2>Loved by Our Happy Clients</h2>
+                <p class="section-desc">Real feedback shared by customers across Tamil Nadu.</p>
+                <div class="review-list" id="reviewList"></div>
             </div>
         </section>
 
-        <!-- FAQ Section -->
+        <!-- FAQ -->
         <section id="faq">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-badge">Got Questions?</span>
-                    <h2 class="section-title">Frequently Asked Questions</h2>
-                    <p class="section-desc">
-                        Everything you need to know about placing an order, preview approval, payment, and delivery.
-                    </p>
-                </div>
-
-                <div class="faq-container" id="faqContainer">
-                    <!-- Populated by main.js -->
-                </div>
+            <div class="container reveal">
+                <span class="eyebrow">Questions / சந்தேகங்கள்</span>
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-list" id="faqList"></div>
             </div>
         </section>
 
-        <!-- Order Status Tracker Section -->
-        <section id="track-order" style="background: var(--bg-secondary); border-top: 1px solid var(--border-glass); border-bottom: 1px solid var(--border-glass);">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-badge">Live Order Status</span>
-                    <h2 class="section-title">Track Your Frame &amp; Design Order</h2>
-                    <p class="section-desc">
-                        Already placed an order with MSK Studio? Enter your Order ID (e.g. <strong>MSK-101</strong>) to check your real-time designing, printing &amp; shipping progress!
-                    </p>
-                </div>
-
-                <div class="order-tracker-card">
-                    <form id="orderTrackForm" class="order-track-form">
-                        <input type="text" id="orderTrackInput" class="form-input" placeholder="Enter Order ID (e.g. MSK-101)" required>
-                        <button type="submit" class="btn btn-primary">
-                            <span>Check Status 📦</span>
-                        </button>
+        <!-- Order Status Tracker -->
+        <section id="track-order" class="band-cream">
+            <div class="container reveal">
+                <span class="eyebrow">Order Status / ஆர்டர் நிலை</span>
+                <h2>Track Your Order</h2>
+                <p class="section-desc">Already placed an order? Enter your Order ID to check live status or confirm immediately on WhatsApp.</p>
+                <div class="panel tracker-box">
+                    <form id="orderTrackForm" class="inline-row" style="flex-wrap:wrap;">
+                        <input type="text" id="orderTrackInput" class="input" placeholder="Enter Order ID (e.g. MSK-101)" style="flex:1 1 220px;" required>
+                        <button type="submit" class="btn btn-burgundy">Check Status</button>
                     </form>
-                    <div id="orderTrackResult" style="display: none;"></div>
+                    <div class="tracker-result" id="orderTrackResult"></div>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="contact-section">
-            <div class="container">
-                <div class="contact-card-grid">
-                    <!-- Contact Channels -->
-                    <div class="contact-info-panel">
-                        <span class="section-badge">Connect With Us</span>
-                        <h2 class="section-title">Let's Create Something <span class="text-gradient">Iconic Together</span></h2>
-                        <p class="section-desc">
-                            Direct message us on Instagram or WhatsApp. Send your photos, videos, or rough ideas and our team will get back to you with custom mockups!
-                        </p>
+        <!-- Contact -->
+        <section id="contact">
+            <div class="container reveal">
+                <span class="eyebrow">Contact / தொடர்பு கொள்ள</span>
+                <h2>Start Your Next Frame, Poster or Edit</h2>
+                <p class="section-desc">Send your photos, rough idea, or reference directly on WhatsApp or Instagram. Online service available 24 hours.</p>
 
-                        <div class="contact-channels">
-                            <!-- Instagram -->
-                            <a href="#" class="contact-channel-item dynamic-insta-link">
-                                <div class="channel-icon instagram">📸</div>
-                                <div class="channel-info">
-                                    <h4>Instagram (<span class="dynamic-insta-handle">@__msk__studio__</span>)</h4>
-                                    <p>Follow our daily work, reels & direct message us</p>
-                                </div>
-                            </a>
+                <div class="contact-grid">
+                    <div class="channel-list">
+                        <a href="https://wa.me/919585133671" class="channel-item dynamic-wa-link" target="_blank" rel="noopener noreferrer">
+                            <span class="channel-icon">
+                                <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                            </span>
+                            <div>
+                                <strong>WhatsApp Direct Chat</strong>
+                                <small>+91 95851 33671 • Fastest Response</small>
+                            </div>
+                        </a>
 
-                            <!-- WhatsApp -->
-                            <a href="#" class="contact-channel-item dynamic-whatsapp-link">
-                                <div class="channel-icon whatsapp">💬</div>
-                                <div class="channel-info">
-                                    <h4>WhatsApp Direct Chat</h4>
-                                    <p class="dynamic-phone-display">+91 9585133671 (Fastest Response)</p>
-                                </div>
-                            </a>
+                        <a href="https://www.instagram.com/__msk__studio__?fqnt=MWdnaHA1bWhmdmozdQ==" class="channel-item" target="_blank" rel="noopener noreferrer">
+                            <span class="channel-icon">
+                                <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                            </span>
+                            <div>
+                                <strong>Instagram (@__msk__studio__)</strong>
+                                <small>Daily work, reels &amp; direct messages</small>
+                            </div>
+                        </a>
 
-                            <!-- Location & Delivery -->
-                            <div class="contact-channel-item">
-                                <div class="channel-icon location">📍</div>
-                                <div class="channel-info">
-                                    <h4 class="dynamic-location-display">Tamil Nadu, India</h4>
-                                    <p>Safe bubble packaging & Pan-India courier delivery</p>
-                                </div>
+                        <a href="mailto:mskstudio25@gmail.com" class="channel-item">
+                            <span class="channel-icon">
+                                <svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </span>
+                            <div>
+                                <strong>Email</strong>
+                                <small>mskstudio25@gmail.com</small>
+                            </div>
+                        </a>
+
+                        <div class="channel-item">
+                            <span class="channel-icon">
+                                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </span>
+                            <div>
+                                <strong>24 Hours Online Service</strong>
+                                <small>Coimbatore • Ramanathapuram • All over Tamil Nadu</small>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Direct Inquiry Form -->
-                    <div class="inquiry-form-card">
-                        <h3>Send Quick Inquiry</h3>
-                        <p>Fill out the details below to generate an instant WhatsApp request.</p>
+                    <div class="panel">
+                        <h3 style="color:var(--burgundy-deep); margin-bottom:4px;">Send Quick Inquiry</h3>
+                        <p style="font-size:13px; color:var(--ink-muted); margin-bottom:16px;">Opens a pre-filled WhatsApp message with your details.</p>
 
                         <form id="inquiryForm">
-                            <div class="form-row">
-                                <div>
-                                    <label class="field-label" for="inputName">Your Name</label>
-                                    <input type="text" id="inputName" class="form-input" placeholder="e.g. Anand" required>
+                            <div class="form-grid-2">
+                                <div class="field">
+                                    <label for="inputName">Your Name / பெயர்</label>
+                                    <input type="text" id="inputName" class="input" placeholder="e.g. Anand" required>
                                 </div>
-                                <div>
-                                    <label class="field-label" for="inputPhone">WhatsApp Number</label>
-                                    <input type="tel" id="inputPhone" class="form-input" placeholder="e.g. 9585133671" required>
+                                <div class="field">
+                                    <label for="inputPhone">WhatsApp Number</label>
+                                    <input type="tel" id="inputPhone" class="input" placeholder="e.g. 9585133671" required>
                                 </div>
                             </div>
 
-                            <div class="estimator-field-group">
-                                <label class="field-label" for="inputService">Required Service</label>
-                                <select id="inputService" class="form-select">
+                            <div class="field">
+                                <label for="inputService">Required Service</label>
+                                <select id="inputService" class="select">
                                     <option value="Custom Photo Frames">Custom Photo Frames (Acrylic / Wood / LED)</option>
                                     <option value="Poster Design">Movie / Event Poster Design</option>
                                     <option value="Flex & Banner">Grand Flex / Shop Banner Design</option>
-                                    <option value="AI Videos & Avatars">AI Videos & Storytelling</option>
+                                    <option value="AI Videos & Avatars">AI Videos &amp; Storytelling</option>
                                     <option value="Digital & Imaginary Art">Digital Oil Painting / Imaginary Art</option>
                                     <option value="Cinematic Video Editing">Reels / Shorts / Video Editing</option>
                                 </select>
                             </div>
 
-                            <div class="estimator-field-group">
-                                <label class="field-label" for="inputDetails">Brief Project Details</label>
-                                <textarea id="inputDetails" class="form-input textarea-input" placeholder="Tell us size, reference links, special requests..."></textarea>
+                            <div class="field">
+                                <label for="inputDetails">Project Details</label>
+                                <textarea id="inputDetails" class="textarea" placeholder="Size, deadline, reference link or special requests..."></textarea>
                             </div>
 
-                            <button type="submit" class="btn btn-primary" style="width: 100%;">
-                                <span>Send Request via WhatsApp 🚀</span>
-                            </button>
+                            <button type="submit" class="btn btn-gold" style="width:100%;">Send Request via WhatsApp</button>
                         </form>
-                    </div>
-                </div>
-
-                <!-- Footer Bottom -->
-                <div class="footer-bottom">
-                    <p>© 2026 <strong>MSK STUDIO</strong>. Capturing Moments • Creating Memories. All rights reserved.</p>
-                    <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
-                        <a href="admin.html" style="color: var(--cherry-main); font-weight: 700; text-decoration: none; font-size: 0.88rem;">⚙️ Admin Panel</a>
-                        <div class="footer-social-links">
-                            <a href="#" class="social-icon-btn dynamic-insta-link" title="Instagram" aria-label="Instagram">📸</a>
-                            <a href="#" class="social-icon-btn dynamic-whatsapp-link" title="WhatsApp" aria-label="WhatsApp">💬</a>
-                        </div>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Mobile Bottom Quick Navigation Bar -->
-    <nav class="mobile-bottom-bar" aria-label="Mobile Navigation">
-        <a href="#portfolio" class="mobile-bar-btn">
-            <span>🖼️</span>
-            <span>Gallery</span>
+    <footer>
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img id="footerLogoImg" src="assets/images/logo.jpg" data-path="assets/images/logo.jpg" alt="MSK Studio">
+                <p>© 2026 <strong style="color:var(--gold);">MSK STUDIO</strong> • Capturing Moments • Creating Memories</p>
+            </div>
+            <div class="footer-links">
+                <a href="admin.html">Admin Panel</a>
+                <a href="mailto:mskstudio25@gmail.com">mskstudio25@gmail.com</a>
+                <a href="https://www.instagram.com/__msk__studio__?fqnt=MWdnaHA1bWhmdmozdQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Bar -->
+    <nav class="bottom-bar" aria-label="Quick navigation">
+        <a href="#portfolio">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Work</span>
         </a>
-        <a href="#calculator" class="mobile-bar-btn">
-            <span>⚡</span>
+        <a href="#calculator">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
             <span>Pricing</span>
         </a>
-        <a href="#" class="mobile-bar-btn dynamic-whatsapp-link highlight">
-            <span>💬</span>
+        <a href="#" class="primary dynamic-wa-link">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             <span>WhatsApp</span>
         </a>
-        <a href="#contact" class="mobile-bar-btn">
-            <span>📍</span>
+        <a href="#contact">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             <span>Contact</span>
-        </a>
-        <a href="admin.html" class="mobile-bar-btn" title="Admin">
-            <span>⚙️</span>
-            <span>Admin</span>
         </a>
     </nav>
 
-    <!-- Floating WhatsApp Button -->
-    <a href="#" class="floating-whatsapp-btn dynamic-whatsapp-link animate-pulse-glow" aria-label="Chat on WhatsApp">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-        <span class="floating-whatsapp-tooltip">Chat with MSK Studio</span>
-    </a>
-
-    <!-- Winter Snow Toggle & Scroll To Top Floating Buttons -->
-    <button type="button" id="snowToggleBtn" class="snow-toggle-btn" aria-label="Toggle winter snow effect" title="Toggle Winter Snow">❄️</button>
-    <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top" title="Back to top">↑</button>
-
-    <!-- Fullscreen Lightbox Modal (Supports Photos + Videos / Reels) -->
-    <div class="lightbox-modal" id="lightboxModal">
-        <div class="lightbox-content-box">
-            <button class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="Close Preview">✕</button>
-            <div id="lightboxMediaSlot" class="lightbox-media-slot">
-                <img src="" alt="Artwork Preview" class="lightbox-image" id="lightboxImg">
-            </div>
-            <div class="lightbox-details">
+    <!-- Lightbox Modal -->
+    <div class="modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Artwork preview">
+        <div class="modal-box">
+            <button type="button" class="modal-close" id="lightboxClose" aria-label="Close preview">
+                <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <img src="" alt="" class="modal-img" id="lightboxImg">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
                 <div>
-                    <h3 id="lightboxTitle" style="color: var(--text-primary); margin-bottom: 0.3rem;">Artwork Title</h3>
-                    <p id="lightboxTag" style="color: var(--cherry-main); font-size: 0.85rem; font-weight: 700;">Category</p>
+                    <h3 id="lightboxTitle" style="color:var(--burgundy-deep); text-transform:capitalize;">Artwork</h3>
+                    <p id="lightboxTag" style="font-size:13px; color:var(--burgundy); font-weight:600;"></p>
                 </div>
-                <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-                    <a href="#" id="lightboxExternalVideoBtn" class="btn btn-secondary btn-sm" style="display: none;" target="_blank" rel="noopener noreferrer">
-                        Watch Full Reel ↗
-                    </a>
-                    <a href="#" id="lightboxOrderBtn" class="btn btn-primary btn-sm dynamic-whatsapp-link">
-                        Order Similar Design
-                    </a>
-                </div>
+                <a href="#" class="btn btn-gold btn-sm" id="lightboxWaBtn" target="_blank" rel="noopener noreferrer">Order Similar Design</a>
             </div>
         </div>
     </div>
 
-    <!-- Wishlist / Shortlisted Designs Modal -->
-    <div class="lightbox-modal" id="wishlistModal">
-        <div class="lightbox-content-box" style="max-width: 560px;">
-            <button class="lightbox-close-btn" id="wishlistCloseBtn" aria-label="Close Shortlist">✕</button>
-            <div class="lightbox-details" style="flex-direction: column; align-items: stretch; gap: 0.9rem;">
-                <div>
-                    <h3 style="color: var(--color-burgundy); margin-bottom: 0.2rem;">❤️ Your Shortlisted Designs</h3>
-                    <p style="color: var(--text-secondary); font-size: 0.85rem;">Send all your favorite designs together to our WhatsApp for fast pricing &amp; customization!</p>
-                </div>
-                <div id="wishlistModalList" class="wishlist-modal-list"></div>
-                <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
-                    <a href="#" id="wishlistSendWaBtn" class="btn btn-whatsapp" style="flex: 1;" target="_blank" rel="noopener noreferrer">
-                        <span>Send Shortlist on WhatsApp 💬</span>
-                    </a>
-                    <button type="button" id="wishlistClearBtn" class="btn btn-secondary btn-sm">Clear All</button>
-                </div>
+    <!-- Offer Poster Modal -->
+    <div class="modal" id="offerModal" role="dialog" aria-modal="true" aria-label="Studio offer poster">
+        <div class="modal-box" style="max-width:520px;">
+            <button type="button" class="modal-close" id="offerClose" aria-label="Close offer">
+                <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <img id="offerPosterImg" src="assets/uploads/offer_banner_1797230309731.png" data-path="assets/uploads/offer_banner_1797230309731.png" alt="New customized Calendar Frames offer" class="modal-img">
+            <h3 style="color:var(--burgundy-deep); margin-bottom:4px;">New customized Calendar Frames</h3>
+            <p style="font-size:13px; color:var(--ink-2); margin-bottom:12px;" id="offerModalCountdown"></p>
+            <a href="#" class="btn btn-gold" style="width:100%;" id="offerWaBtn" target="_blank" rel="noopener noreferrer">Claim Offer on WhatsApp</a>
+        </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div class="modal" id="wishlistModal" role="dialog" aria-modal="true" aria-label="Shortlisted designs">
+        <div class="modal-box" style="max-width:520px;">
+            <button type="button" class="modal-close" id="wishlistClose" aria-label="Close shortlist">
+                <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <h3 style="color:var(--burgundy-deep); margin-bottom:4px;">Your Shortlisted Designs</h3>
+            <p style="font-size:13px; color:var(--ink-2); margin-bottom:12px;">Send all favorites together to our WhatsApp for fast pricing.</p>
+            <div id="wishlistList"></div>
+            <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+                <a href="#" id="wishlistWaBtn" class="btn btn-gold btn-sm" style="flex:1;" target="_blank" rel="noopener noreferrer">Send Shortlist on WhatsApp</a>
+                <button type="button" id="wishlistClearBtn" class="btn btn-outline btn-sm">Clear All</button>
             </div>
         </div>
     </div>
 
-    <!-- Scripts -->
-    <script src="js/data.js"></script>
-    <script src="js/storage.js"></script>
-    <script src="js/main.js"></script>
+    <script>
+        /* =====================================================================
+           Automatic local + GitHub cloud fallback for ALL images & logo
+           (So logo and uploads work whether assets/ is beside index.html or not!)
+           ===================================================================== */
+        const CLOUD_BASE = "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/";
+        const cloudUrl = (relPath) => CLOUD_BASE + String(relPath || "").split("/").map(encodeURIComponent).join("/");
+
+        function attachImgFallback(imgEl, relPath, explicitCloud) {
+            if (!imgEl) return;
+            const swap = () => {
+                if (!imgEl.dataset.triedCloud) {
+                    imgEl.dataset.triedCloud = "1";
+                    imgEl.src = explicitCloud || cloudUrl(relPath);
+                }
+            };
+            imgEl.addEventListener("error", swap, { once: true });
+            // Critical fix: if the image ALREADY failed before this script ran, swap immediately!
+            if (imgEl.complete && imgEl.naturalWidth === 0) {
+                swap();
+            }
+        }
+
+        document.querySelectorAll("img[data-path]").forEach((img) => {
+            attachImgFallback(img, img.dataset.path);
+        });
+
+        const STUDIO_CONFIG = {
+            brandName: "MSK STUDIO",
+            whatsappNumber: "919585133671",
+            phoneDisplay: "+91 95851 33671",
+            email: "mskstudio25@gmail.com",
+            instagramHandle: "@__msk__studio__",
+            stats: [
+                { label: "Completed Projects", value: "50+" },
+                { label: "Happy Clients", value: "50+" },
+                { label: "Viral Reels Created", value: "20+" },
+                { label: "Customer Rating", value: "4.5★" }
+            ]
+        };
+
+        const OFFER_BANNER = {
+            enabled: true,
+            badgeText: "LIMITED OFFER",
+            headline: "New customized Calendar Frames",
+            endDate: "2027-01-01T00:00",
+            image: "assets/uploads/offer_banner_1797230309731.png",
+            cloudUrl: "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/offer_banner_1797230309731.png"
+        };
+
+        const SERVICES_DATA = [
+            { id: "frames", title: "Customized Photo Frames", badge: "Bestseller", desc: "Premium acrylic glass frames, matte wooden frames, floating Spotify code frames, and luxury LED backlit memory frames.", highlights: ["Acrylic & Matte Wood Finish", "Waterproof & Scratch Proof", "Free Photo Retouching", "All-India Safe Box Packing"], startingPrice: "₹299" },
+            { id: "posters", title: "Poster & Cover Design", badge: "Trending", desc: "Cinematic movie-grade posters, high-energy event flyers, YouTube thumbnails, birthday collages, and brand promotion posters.", highlights: ["Ultra-High 300+ DPI", "Movie / Minimal Aesthetics", "Print & Social Ready", "24-Hour Turnaround"], startingPrice: "₹199" },
+            { id: "flex", title: "Flex & Banner Design", badge: "Commercial", desc: "Massive scale shop hoardings, grand wedding flex banners, birthday celebration backdrops, standees, and vinyl sticker artworks.", highlights: ["Sharp Vector Clarity", "Vibrant CMYK Print Colors", "Tamil & English Typography", "Fast Delivery for Print Press"], startingPrice: "₹199" },
+            { id: "ai-videos", title: "AI Videos & Storytelling", badge: "Next-Gen", desc: "Hyper-realistic AI cinematic visuals, talking AI avatars, anime transitions, fantasy concept video clips, and creative ad shorts.", highlights: ["Photorealistic AI Characters", "Cinematic Lighting", "AI Voiceover Integration", "Instagram & Shorts Formats"], startingPrice: "₹199" },
+            { id: "digital-art", title: "Imaginary & Digital Art", badge: "Creative", desc: "Turn your normal photos into dreamy digital oil paintings, fantasy avatars, concept art, caricatures, and couple portraits.", highlights: ["Hand-crafted Digital Brushwork", "High Detail Zoom Quality", "Frame-Ready Resolution", "Custom Background Themes"], startingPrice: "₹249" },
+            { id: "video-editing", title: "Cinematic Video Editing", badge: "High Reach", desc: "Hook-focused Instagram Reels, YouTube long-form videos, wedding highlights, music videos, motion typography, and sound design.", highlights: ["Beat-Sync Editing", "Dynamic Captions & SFX", "Color Grading & VFX", "Optimized for Instagram Reach"], startingPrice: "₹199" }
+        ];
+
+        let PORTFOLIO_ITEMS = [
+            { id: 1797225969952, title: "flex", category: "flex", tag: "15 x 8", image: "assets/uploads/art_1797225969952_1797225969952.jpg", cloudUrl: "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1797225969952_1797225969952.jpg", ratio: "auto" },
+            { id: 1796368587495, title: "IMGINARY DESIGN FRAME", category: "frames", tag: "A3", image: "assets/uploads/art_1796368587495_1796368587495.jpg", cloudUrl: "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796368587495_1796368587495.jpg", ratio: "auto" },
+            { id: 1796368229994, title: "FUNTION FLEX", category: "flex", tag: "10 x 8", image: "assets/uploads/art_1796368229994_1796368229994.jpg", cloudUrl: "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796368229994_1796368229994.jpg", ratio: "auto" },
+            { id: 1796364163981, title: "flex", category: "flex", tag: "15 x 8", image: "assets/uploads/art_1796364163981_1796364163981.jpg", cloudUrl: "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796364163981_1796364163981.jpg", ratio: "auto" },
+            { id: 1796197572258, title: "flex design", category: "flex", tag: "15 x 8", image: "assets/uploads/art_1796197572258_1796197572258.jpg", cloudUrl: "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796197572258_1796197572258.jpg", ratio: "auto" },
+            { id: 1796365366543, title: "a4 frame", category: "frames", tag: "A4", image: "assets/uploads/art_1796365366543_1796365366543.jpg", cloudUrl: "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796365366543_1796365366543.jpg", ratio: "portrait" },
+            { id: 1, title: "MSK Royal Digital Art Portrait", category: "digital-art", tag: "Digital Art", image: "assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg", ratio: "portrait" },
+            { id: 2, title: "Customized Photo Frame Design", category: "frames", tag: "Photo Frame", image: "assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM.jpeg", ratio: "portrait" }
+        ];
+
+        const ESTIMATOR_PRESETS = {
+            frames: { name: "Custom Photo Frame", basePrice: 299, options: [{ label: "Size: 6x8 inches (Mini Desk Frame)", addPrice: 0 }, { label: "Size: 8x12 inches (Standard A4)", addPrice: 250 }, { label: "Size: 12x18 inches (Large Wall Frame)", addPrice: 600 }, { label: "Size: 16x24 inches (Grand Acrylic Poster)", addPrice: 1100 }], finishes: [{ label: "Classic Matte Black Wood", addPrice: 0 }, { label: "Seamless Acrylic Glass (Glossy)", addPrice: 200 }, { label: "Backlit LED Glow Border", addPrice: 450 }] },
+            posters: { name: "Poster / Cover Design", basePrice: 249, options: [{ label: "Social Media Flyer (Single Orientation)", addPrice: 0 }, { label: "Commercial Movie / Teaser Poster (High DPI)", addPrice: 250 }, { label: "Complete Event Kit (Post, Story, Print PDF)", addPrice: 250 }], finishes: [{ label: "Standard Delivery (48 Hours)", addPrice: 0 }, { label: "Superfast Express Delivery (12 Hours)", addPrice: 200 }] },
+            flex: { name: "Flex / Banner Design", basePrice: 199, options: [{ label: "Medium Size (up to 6 x 4 ft)", addPrice: 0 }, { label: "Large Wedding/Event Flex (up to 12 x 8 ft)", addPrice: 400 }, { label: "Mega Shop Hoarding / Billboard (15+ ft)", addPrice: 850 }], finishes: [{ label: "Print Ready CMYK File with Bleed Marks", addPrice: 0 }, { label: "Includes Editable Source File (PSD/AI)", addPrice: 300 }] },
+            "ai-videos": { name: "AI Video Creation", basePrice: 299, options: [{ label: "Short Cinematic AI Clip (10-15s)", addPrice: 0 }, { label: "Full Reel / Promo Video (30-45s)", addPrice: 300 }, { label: "Premium AI Story / Avatar Explainer (60s+)", addPrice: 1200 }], finishes: [{ label: "Full HD 1080p Resolution", addPrice: 0 }, { label: "Ultra HD 4K Upscale + AI Voiceover", addPrice: 350 }] },
+            "digital-art": { name: "Imaginary & Digital Art", basePrice: 249, options: [{ label: "Single Person Digital Portrait", addPrice: 0 }, { label: "Couple / Duo Fantasy Painting", addPrice: 350 }, { label: "Family Portrait (3 to 5 Persons)", addPrice: 350 }], finishes: [{ label: "Digital High-Res Soft Copy Only", addPrice: 0 }, { label: "Add Mounted A4 Print & Acrylic Frame", addPrice: 650 }] },
+            "video-editing": { name: "Cinematic Video Editing", basePrice: 199, options: [{ label: "Single Viral Instagram Reel (up to 30s)", addPrice: 0 }, { label: "Bundle of 3 High-Energy Reels", addPrice: 200 }, { label: "Full YouTube / Event Video (3 to 7 mins)", addPrice: 500 }], finishes: [{ label: "Standard Beat-Sync & Subtitles", addPrice: 0 }, { label: "Advanced Color Grade + Custom 3D Motion Graphics", addPrice: 400 }] }
+        };
+
+        const TESTIMONIALS_DATA = [
+            { name: "Priya Dharshini", initials: "PD", role: "Coimbatore • Digital Oil Painting", rating: 5, text: "En amma appa oda old photo va super ah digital art ah mathi kuduthanga. Eyes and lighting ellam romba natural ah irundhuchu. Highly recommend MSK Studio!" },
+            { name: "Vignesh Kumar", initials: "VK", role: "Madurai • Viral Instagram Reels", rating: 5, text: "MSK Studio edit panna reels en insta page la 200K+ reach pochu! Sound sync and typography transitions vera level. Regular video editor fix aiyachu!" },
+            { name: "Suresh & Co", initials: "SC", role: "Tiruppur • Grand Showroom Flex", rating: 5, text: "New branch opening ku 15x8 feet banner design pannom. Print press la direct ah CMYK file send panni print eduthom, colors were ultra sharp and eye-catching!" }
+        ];
+
+        const FAQS_DATA = [
+            { q: "How can I place an order with MSK Studio?", a: "Rumba simple! Use the Price Estimator above, pick your frame/design, and tap 'Order via WhatsApp'. Or DM us on Instagram @__msk__studio__ — we will guide you step by step." },
+            { q: "How many days does delivery take for Frames?", a: "Design preview approval takes 24 to 48 hours. After approval, frame printing, UV finishing, and packing take 1-2 days. Courier delivers within 3-5 working days across Coimbatore, Ramanathapuram & all over Tamil Nadu." },
+            { q: "Will I get to preview the design before printing?", a: "Yes, 100%! We send a high-resolution digital mockup preview on WhatsApp. Only after your full approval do we proceed to print or export." },
+            { q: "What format do I need to send my photos or footage?", a: "Send photos as a Document on WhatsApp, or share a Google Drive link for best quality. Standard phone photos also work — we enhance and upscale them first." },
+            { q: "What payment methods are accepted?", a: "Google Pay (GPay), PhonePe, Paytm, and direct UPI / Bank Transfer. A nominal advance starts the design, and balance is paid after preview approval." }
+        ];
+
+        const waUrl = (msg) => `https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+        const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+        // Read any custom logo or newly uploaded artworks saved by admin.html in IndexedDB
+        function syncFromAdminIndexedDB(onPortfolioUpdate) {
+            if (!window.indexedDB) return;
+            try {
+                const req = indexedDB.open("MSK_Studio_Database", 1);
+                req.onsuccess = (e) => {
+                    const db = e.target.result;
+                    if (db.objectStoreNames.contains("studio_settings")) {
+                        const tx = db.transaction("studio_settings", "readonly");
+                        const logoReq = tx.objectStore("studio_settings").get("customLogo");
+                        logoReq.onsuccess = () => {
+                            const val = logoReq.result && logoReq.result.value;
+                            if (val) {
+                                document.getElementById("headerLogoImg").src = val;
+                                document.getElementById("footerLogoImg").src = val;
+                            }
+                        };
+                    }
+                    if (db.objectStoreNames.contains("portfolio_items")) {
+                        const tx2 = db.transaction("portfolio_items", "readonly");
+                        const allReq = tx2.objectStore("portfolio_items").getAll();
+                        allReq.onsuccess = () => {
+                            const saved = allReq.result || [];
+                            if (saved.length > 0) {
+                                const ids = new Set(saved.map((x) => String(x.id)));
+                                PORTFOLIO_ITEMS = [...saved.reverse(), ...PORTFOLIO_ITEMS.filter((x) => !ids.has(String(x.id)))];
+                                if (onPortfolioUpdate) onPortfolioUpdate();
+                            }
+                        };
+                    }
+                };
+            } catch {}
+        }
+
+        // Scroll Reveal Animation (NEVER leaves sections invisible!)
+        (function initReveal() {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+            document.documentElement.classList.add("reveal-ready");
+            const els = Array.from(document.querySelectorAll(".reveal"));
+            const show = (el) => el.classList.add("is-visible");
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((en) => {
+                    if (en.isIntersecting) { show(en.target); io.unobserve(en.target); }
+                });
+            }, { threshold: 0.01, rootMargin: "0px 0px -20px 0px" });
+            els.forEach((el) => {
+                const r = el.getBoundingClientRect();
+                if (r.top < window.innerHeight + 60) show(el);
+                else io.observe(el);
+            });
+            // Safety fallback: ensure all sections are visible even on fast jumps / short embeds
+            setTimeout(() => els.forEach(show), 1800);
+        })();
+
+        // Winter Snow Canvas Animation (restored with toggle + reduced-motion support)
+        (function initSnow() {
+            const canvas = document.getElementById("snowCanvas");
+            const toggleBtn = document.getElementById("snowToggleBtn");
+            if (!canvas || !toggleBtn) return;
+            const ctx = canvas.getContext("2d");
+            const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            let enabled = !reduced && localStorage.getItem("msk_snow_enabled") !== "0";
+            let rafId = null;
+            let flakes = [];
+
+            const resize = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            };
+            const createFlakes = () => {
+                const count = Math.min(70, Math.max(28, Math.floor(window.innerWidth / 22)));
+                flakes = Array.from({ length: count }, () => ({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: 1.4 + Math.random() * 3.1,
+                    vy: 0.45 + Math.random() * 1.15,
+                    vx: (Math.random() - 0.5) * 0.55,
+                    o: 0.35 + Math.random() * 0.5,
+                    gold: Math.random() < 0.28
+                }));
+            };
+            const step = () => {
+                if (!enabled) { ctx.clearRect(0, 0, canvas.width, canvas.height); return; }
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const f of flakes) {
+                    f.y += f.vy;
+                    f.x += f.vx + Math.sin(f.y * 0.015) * 0.35;
+                    if (f.y > canvas.height + 6) { f.y = -6; f.x = Math.random() * canvas.width; }
+                    if (f.x > canvas.width + 6) f.x = -6;
+                    if (f.x < -6) f.x = canvas.width + 6;
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = f.gold ? `rgba(248, 183, 57, ${f.o})` : `rgba(255, 253, 249, ${f.o})`;
+                    ctx.fill();
+                }
+                rafId = requestAnimationFrame(step);
+            };
+            const syncUI = () => {
+                toggleBtn.classList.toggle("off", !enabled);
+                canvas.style.display = enabled ? "block" : "none";
+                if (enabled) { cancelAnimationFrame(rafId); step(); }
+                else { cancelAnimationFrame(rafId); ctx.clearRect(0, 0, canvas.width, canvas.height); }
+            };
+            resize(); createFlakes();
+            window.addEventListener("resize", () => { resize(); createFlakes(); }, { passive: true });
+            toggleBtn.addEventListener("click", () => {
+                enabled = !enabled;
+                localStorage.setItem("msk_snow_enabled", enabled ? "1" : "0");
+                syncUI();
+            });
+            syncUI();
+        })();
+
+        // Sticky header shadow & Scroll-to-top button
+        const scrollTopBtn = document.getElementById("scrollTopBtn");
+        window.addEventListener("scroll", () => {
+            document.getElementById("siteHeader").classList.toggle("scrolled", window.scrollY > 18);
+            scrollTopBtn.classList.toggle("show", window.scrollY > 420);
+        }, { passive: true });
+        scrollTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+        // Hero Slideshow (Ken-Burns zoom + crossfade across real uploaded works)
+        (function initHeroSlideshow() {
+            const stage = document.getElementById("heroSlides");
+            const dotsEl = document.getElementById("heroSlideDots");
+            const labelEl = document.getElementById("heroSlideLabel");
+            const slides = [
+                { src: "assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg", label: "Royal Digital Art Portrait" },
+                { src: "assets/uploads/art_1796368587495_1796368587495.jpg", cloud: "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796368587495_1796368587495.jpg", label: "A3 Imaginary Design Frame" },
+                { src: "assets/uploads/art_1797225969952_1797225969952.jpg", cloud: "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1797225969952_1797225969952.jpg", label: "15 × 8 Grand Flex Design" },
+                { src: "assets/uploads/art_1796365366543_1796365366543.jpg", cloud: "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796365366543_1796365366543.jpg", label: "Custom A4 Frame" }
+            ];
+            let idx = 0, timer = null;
+            const slideEls = slides.map((s, i) => {
+                const div = document.createElement("div");
+                div.className = `hero-slide ${i === 0 ? "active" : ""}`;
+                const img = document.createElement("img");
+                img.src = s.src; img.alt = s.label;
+                attachImgFallback(img, s.src, s.cloud);
+                div.appendChild(img);
+                stage.insertBefore(div, stage.firstChild);
+                return div;
+            });
+            dotsEl.innerHTML = slides.map((_, i) => `<button type="button" class="hero-dot ${i === 0 ? "active" : ""}" data-s="${i}" aria-label="Slide ${i + 1}"></button>`).join("");
+            const go = (n) => {
+                idx = (n + slides.length) % slides.length;
+                slideEls.forEach((el, i) => el.classList.toggle("active", i === idx));
+                dotsEl.querySelectorAll(".hero-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
+                labelEl.textContent = slides[idx].label;
+            };
+            const reset = () => {
+                clearInterval(timer);
+                if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                    timer = setInterval(() => go(idx + 1), 4500);
+                }
+            };
+            document.getElementById("heroPrevBtn").addEventListener("click", () => { go(idx - 1); reset(); });
+            document.getElementById("heroNextBtn").addEventListener("click", () => { go(idx + 1); reset(); });
+            dotsEl.querySelectorAll(".hero-dot").forEach((d) => d.addEventListener("click", () => { go(Number(d.dataset.s)); reset(); }));
+            reset();
+        })();
+
+        // Header links & mobile menu
+        document.querySelectorAll(".dynamic-wa-link").forEach((el) => {
+            el.href = waUrl("Vanakkam MSK Studio! I would like to enquire about a design/frame order.");
+            el.target = "_blank";
+            el.rel = "noopener noreferrer";
+        });
+        document.getElementById("menuBtn").addEventListener("click", () => document.getElementById("mobileNav").classList.toggle("open"));
+        document.querySelectorAll("#mobileNav a").forEach((a) => a.addEventListener("click", () => document.getElementById("mobileNav").classList.remove("open")));
+        if (window.innerWidth >= 768) document.getElementById("headerAdminLink").style.display = "inline-flex";
+
+        // Promo Offer Banner (WITH thumbnail + auto-popup once per session)
+        (function initPromo() {
+            const bar = document.getElementById("promoBar");
+            if (!OFFER_BANNER.enabled) return;
+            const endTs = new Date(OFFER_BANNER.endDate).getTime();
+            const isValid = !isNaN(endTs) && endTs > Date.now();
+            if (!isValid) return;
+            document.getElementById("promoBadge").textContent = OFFER_BANNER.badgeText;
+            document.getElementById("promoText").textContent = OFFER_BANNER.headline;
+            document.getElementById("offerWaBtn").href = waUrl(`Vanakkam MSK Studio! I want to claim the offer: ${OFFER_BANNER.headline}`);
+            attachImgFallback(document.getElementById("promoThumb"), OFFER_BANNER.image, OFFER_BANNER.cloudUrl);
+            attachImgFallback(document.getElementById("offerPosterImg"), OFFER_BANNER.image, OFFER_BANNER.cloudUrl);
+            if (sessionStorage.getItem("msk_offer_closed") !== "1") bar.style.display = "block";
+
+            const tick = () => {
+                const diff = endTs - Date.now();
+                if (diff <= 0) { bar.style.display = "none"; return; }
+                const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000);
+                const text = d > 0 ? `Ends in ${d}d ${h}h ${m}m` : `Ends in ${h}h ${m}m`;
+                document.getElementById("promoCountdown").textContent = text;
+                document.getElementById("offerModalCountdown").textContent = text;
+            };
+            tick(); setInterval(tick, 60000);
+
+            const openOffer = () => document.getElementById("offerModal").classList.add("open");
+            document.getElementById("promoClose").addEventListener("click", () => { bar.style.display = "none"; sessionStorage.setItem("msk_offer_closed", "1"); });
+            document.getElementById("promoPosterBtn").addEventListener("click", openOffer);
+            document.getElementById("promoThumb").addEventListener("click", openOffer);
+            document.getElementById("offerClose").addEventListener("click", () => document.getElementById("offerModal").classList.remove("open"));
+
+            // Auto-show offer poster popup once per session so user sees it right away
+            if (sessionStorage.getItem("msk_offer_popup_seen") !== "1") {
+                setTimeout(() => {
+                    openOffer();
+                    sessionStorage.setItem("msk_offer_popup_seen", "1");
+                }, 900);
+            }
+        })();
+
+        // Stats with animated count-up
+        (function initStats() {
+            const strip = document.getElementById("statsStrip");
+            strip.innerHTML = STUDIO_CONFIG.stats.map((s, i) =>
+                `<div class="stat-item"><strong data-stat="${i}">${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`
+            ).join("");
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            STUDIO_CONFIG.stats.forEach((s, i) => {
+                const m = String(s.value).match(/^(\d+(?:\.\d+)?)(.*)$/);
+                if (!m) return;
+                const target = parseFloat(m[1]), suffix = m[2], isFloat = m[1].includes(".");
+                const el = strip.querySelector(`[data-stat="${i}"]`);
+                const start = performance.now(), dur = 1100;
+                const frame = (now) => {
+                    const t = Math.min(1, (now - start) / dur);
+                    const eased = 1 - Math.pow(1 - t, 3);
+                    const val = target * eased;
+                    el.textContent = (isFloat ? val.toFixed(1) : Math.round(val)) + suffix;
+                    if (t < 1) requestAnimationFrame(frame);
+                };
+                requestAnimationFrame(frame);
+            });
+        })();
+
+        // Services
+        document.getElementById("serviceList").innerHTML = SERVICES_DATA.map((s, i) => `
+            <div class="service-row">
+                <div>
+                    <div class="service-head">
+                        <span class="service-idx">0${i + 1}</span>
+                        <h3 style="color:var(--burgundy-deep);">${esc(s.title)}</h3>
+                        <span class="service-badge">${esc(s.badge)}</span>
+                    </div>
+                    <p class="service-desc" style="margin-top:6px; padding-left:36px;">${esc(s.desc)}</p>
+                </div>
+                <ul class="service-highlights">${s.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+                <div class="service-price-col">
+                    <span class="price-big">From ${esc(s.startingPrice)}</span>
+                    <a href="${waUrl(`Vanakkam MSK Studio! I need ${s.title}.`)}" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Enquire</a>
+                </div>
+            </div>
+        `).join("");
+
+        // Before & After Slider (with automatic gentle demo sweep when scrolled into view)
+        (function initCompare() {
+            const box = document.getElementById("compareBox");
+            const after = document.getElementById("compareAfterWrap");
+            const handle = document.getElementById("compareHandle");
+            let dragging = false, demoDone = false;
+            const setPct = (pct) => {
+                const clamped = Math.max(0, Math.min(100, pct));
+                after.style.clipPath = `inset(0 0 0 ${clamped}%)`;
+                handle.style.left = `${clamped}%`;
+            };
+            const setPos = (x) => {
+                const r = box.getBoundingClientRect();
+                setPct(((x - r.left) / r.width) * 100);
+            };
+            box.addEventListener("pointerdown", (e) => { dragging = true; demoDone = true; setPos(e.clientX); box.setPointerCapture(e.pointerId); });
+            box.addEventListener("pointermove", (e) => { if (dragging) setPos(e.clientX); });
+            box.addEventListener("pointerup", () => { dragging = false; });
+
+            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+                const io = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting && !demoDone) {
+                        demoDone = true;
+                        const t0 = performance.now(), dur = 1600;
+                        const sweep = (now) => {
+                            if (dragging) return;
+                            const t = Math.min(1, (now - t0) / dur);
+                            setPct(50 + Math.sin(t * Math.PI * 2) * 20 * (1 - t));
+                            if (t < 1) requestAnimationFrame(sweep); else setPct(50);
+                        };
+                        requestAnimationFrame(sweep);
+                        io.disconnect();
+                    }
+                }, { threshold: 0.35 });
+                io.observe(box);
+            }
+        })();
+
+        let ACTIVE_CLOUD_COUPONS = [];
+        // Coupons helper (checks live Supabase coupons + local admin.html coupons)
+        const getCoupons = () => {
+            if (ACTIVE_CLOUD_COUPONS.length > 0) return ACTIVE_CLOUD_COUPONS;
+            try { return JSON.parse(localStorage.getItem("msk_promo_coupons") || "[]"); } catch { return []; }
+        };
+        function evalCoupon(raw, subtotal) {
+            const code = String(raw || "").trim().toUpperCase();
+            if (!code) return { valid: false, message: "Enter a coupon code first." };
+            const found = getCoupons().find((c) => String(c.code || "").trim().toUpperCase() === code && c.active !== false);
+            if (!found) return { valid: false, message: "Invalid or inactive coupon code." };
+            const min = Number(found.minOrder) || 0;
+            if (subtotal < min) return { valid: false, message: `Minimum order ₹${min} required.` };
+            const val = Number(found.value) || 0;
+            const discount = found.discountType === "flat" ? val : Math.round((subtotal * val) / 100);
+            return { valid: true, code, discount, message: `Coupon ${code} applied (-₹${discount}).` };
+        }
+
+        // Frame Studio
+        (function initFrameStudio() {
+            const mockup = document.getElementById("frameMockup");
+            const img = document.getElementById("framePreviewImg");
+            const input = document.getElementById("framePhotoInput");
+            const fileName = document.getElementById("frameUploadFileName");
+            const sizeSel = document.getElementById("frameSizeSelect");
+            const fitSel = document.getElementById("frameFitSelect");
+            const spotifyControls = document.getElementById("spotifyControls");
+            const spotifyPlate = document.getElementById("spotifyPlate");
+            const songInput = document.getElementById("spotifySongInput");
+            const artistInput = document.getElementById("spotifyArtistInput");
+            const couponIn = document.getElementById("frameCouponInput");
+            const couponFb = document.getElementById("frameCouponFeedback");
+            let activeStyle = { key: "led-glow", label: "LED Backlit Glow", price: 699 };
+            let appliedCoupon = "";
+
+            const update = () => {
+                const subtotal = activeStyle.price + (Number(sizeSel.selectedOptions[0].dataset.add) || 0);
+                let final = subtotal, couponLine = "";
+                const origEl = document.getElementById("frameOriginalPrice");
+                if (appliedCoupon) {
+                    const res = evalCoupon(appliedCoupon, subtotal);
+                    if (res.valid) {
+                        final = Math.max(0, subtotal - res.discount);
+                        origEl.textContent = `₹${subtotal}`; origEl.style.display = "inline";
+                        couponFb.textContent = res.message; couponFb.style.color = "var(--ok)"; couponFb.style.display = "block";
+                        couponLine = `\nCoupon: ${res.code} (-₹${res.discount})`;
+                    } else {
+                        origEl.style.display = "none";
+                        couponFb.textContent = res.message; couponFb.style.color = "var(--err)"; couponFb.style.display = "block";
+                        appliedCoupon = "";
+                    }
+                } else origEl.style.display = "none";
+                document.getElementById("frameMockupPrice").textContent = final;
+                const msg = `Vanakkam MSK Studio! I created a frame mockup and want to order:\nFrame Style: ${activeStyle.label}\nSize: ${sizeSel.value}\nPhoto Fit: ${fitSel.value}${activeStyle.key === "spotify-frame" ? `\nSong: ${songInput.value} — ${artistInput.value}` : ""}${couponLine}\nEstimated Price: ₹${final}`;
+                document.getElementById("btnOrderFrameMockup").href = waUrl(msg);
+            };
+
+            document.getElementById("frameUploadTrigger").addEventListener("click", () => input.click());
+            input.addEventListener("change", () => {
+                const f = input.files[0]; if (!f) return;
+                const r = new FileReader();
+                r.onload = (e) => { img.src = e.target.result; fileName.textContent = f.name; };
+                r.readAsDataURL(f);
+            });
+            document.querySelectorAll("#frameStylePills .style-pill").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll("#frameStylePills .style-pill").forEach((b) => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    activeStyle = { key: btn.dataset.style, label: btn.dataset.label, price: Number(btn.dataset.price) };
+                    mockup.className = `frame-mockup style-${activeStyle.key}`;
+                    const isSp = activeStyle.key === "spotify-frame";
+                    spotifyControls.style.display = isSp ? "block" : "none";
+                    spotifyPlate.classList.toggle("show", isSp);
+                    update();
+                });
+            });
+            sizeSel.addEventListener("change", update);
+            fitSel.addEventListener("change", () => { img.style.objectFit = fitSel.value; update(); });
+            songInput.addEventListener("input", () => { document.getElementById("spotifySongPreview").textContent = songInput.value || "Your Song"; update(); });
+            artistInput.addEventListener("input", () => { document.getElementById("spotifyArtistPreview").textContent = artistInput.value || "MSK STUDIO"; update(); });
+            document.getElementById("btnApplyFrameCoupon").addEventListener("click", () => {
+                appliedCoupon = couponIn.value.trim().toUpperCase();
+                if (!appliedCoupon) couponFb.style.display = "none";
+                update();
+            });
+            document.getElementById("btnDownloadMockup").addEventListener("click", () => {
+                const c = document.createElement("canvas"); c.width = 900; c.height = 1120;
+                const ctx = c.getContext("2d");
+                ctx.fillStyle = "#4E000D"; ctx.fillRect(0, 0, c.width, c.height);
+                const borderColor = { "led-glow": "#F8B739", "matte-black": "#161616", "xanthous-gold": "#F8B739", "acrylic-glass": "#FFFFFF", "spotify-frame": "#1B1B1B" }[activeStyle.key] || "#F8B739";
+                ctx.fillStyle = borderColor; ctx.fillRect(90, 90, 720, 880);
+                ctx.fillStyle = "#1B0D10"; ctx.fillRect(120, 120, 660, 820);
+                try { ctx.drawImage(img, 120, 120, 660, 820); } catch {}
+                ctx.fillStyle = "#F8B739"; ctx.font = "bold 30px sans-serif"; ctx.textAlign = "center";
+                ctx.fillText(`MSK STUDIO — ${activeStyle.label}`, 450, 1030);
+                ctx.fillStyle = "#FFFDF9"; ctx.font = "20px sans-serif";
+                ctx.fillText(`${sizeSel.value} • WhatsApp: ${STUDIO_CONFIG.phoneDisplay}`, 450, 1068);
+                const a = document.createElement("a"); a.download = "msk-studio-frame-mockup.png"; a.href = c.toDataURL("image/png"); a.click();
+            });
+            update();
+        })();
+
+        // Portfolio, Search, Pagination, Lightbox & Wishlist
+        (function initPortfolio() {
+            const PER_PAGE = 6;
+            let activeFilter = "all", searchQuery = "", currentPage = 1, wishlist = [];
+            try { wishlist = JSON.parse(localStorage.getItem("msk_wishlist") || "[]"); } catch { wishlist = []; }
+            const grid = document.getElementById("portfolioGrid");
+            const pager = document.getElementById("portfolioPagination");
+            const searchIn = document.getElementById("portfolioSearch");
+            const searchClear = document.getElementById("portfolioSearchClear");
+
+            const saveWish = () => {
+                localStorage.setItem("msk_wishlist", JSON.stringify(wishlist));
+                document.getElementById("wishlistCount").textContent = wishlist.length;
+            };
+            saveWish();
+
+            const filtered = () => PORTFOLIO_ITEMS.filter((item) => {
+                const matchCat = activeFilter === "all" || item.category === activeFilter;
+                const q = searchQuery.toLowerCase();
+                return matchCat && (!q || String(item.title || "").toLowerCase().includes(q) || String(item.category || "").toLowerCase().includes(q) || String(item.tag || "").toLowerCase().includes(q));
+            });
+
+            const render = () => {
+                const items = filtered();
+                const totalPages = Math.max(1, Math.ceil(items.length / PER_PAGE));
+                if (currentPage > totalPages) currentPage = totalPages;
+                const slice = items.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
+                if (!slice.length) {
+                    grid.innerHTML = `<p style="color:var(--ink-muted); grid-column:1 / -1;">No matching items found. Try another category or search term.</p>`;
+                    pager.innerHTML = "";
+                    return;
+                }
+                grid.innerHTML = slice.map((item, idx) => {
+                    const isSaved = wishlist.includes(item.id);
+                    return `
+                        <article class="work-card" style="animation-delay:${idx * 65}ms; animation-fill-mode:both;">
+                            <div class="work-media ${item.ratio === "portrait" ? "portrait" : ""}" data-open="${item.id}">
+                                <img src="${esc(item.image)}" data-path="${esc(item.image)}" data-cloud="${esc(item.cloudUrl || "")}" alt="${esc(item.title)}" loading="lazy">
+                                <span class="work-cat-pill">${esc(item.tag || item.category)}</span>
+                            </div>
+                            <div class="work-body">
+                                <div style="min-width:0;">
+                                    <div class="work-title">${esc(item.title)}</div>
+                                    <div class="work-tag">${esc(item.category)} • ${esc(item.tag)}</div>
+                                </div>
+                                <button type="button" class="wish-btn ${isSaved ? "saved" : ""}" data-wish="${item.id}" aria-label="Save to shortlist">
+                                    <svg class="icon" viewBox="0 0 24 24" ${isSaved ? 'style="fill:currentColor;"' : ""}><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+
+                grid.querySelectorAll("img[data-path]").forEach((imgEl) => {
+                    attachImgFallback(imgEl, imgEl.dataset.path, imgEl.dataset.cloud || undefined);
+                });
+
+                pager.innerHTML = totalPages > 1 ? Array.from({ length: totalPages }, (_, i) => i + 1).map((p) =>
+                    `<button type="button" class="page-btn ${p === currentPage ? "active" : ""}" data-page="${p}">${p}</button>`
+                ).join("") : "";
+
+                grid.querySelectorAll("[data-open]").forEach((el) => {
+                    el.addEventListener("click", () => {
+                        const item = PORTFOLIO_ITEMS.find((x) => String(x.id) === el.dataset.open); if (!item) return;
+                        const lb = document.getElementById("lightboxImg");
+                        delete lb.dataset.triedCloud;
+                        lb.src = item.image; lb.alt = item.title;
+                        attachImgFallback(lb, item.image, item.cloudUrl);
+                        document.getElementById("lightboxTitle").textContent = item.title;
+                        document.getElementById("lightboxTag").textContent = `${item.category} • ${item.tag}`;
+                        document.getElementById("lightboxWaBtn").href = waUrl(`Vanakkam MSK Studio! I want to order a design similar to: ${item.title} (${item.tag})`);
+                        document.getElementById("lightboxModal").classList.add("open");
+                    });
+                });
+                grid.querySelectorAll("[data-wish]").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const id = Number(btn.dataset.wish);
+                        wishlist = wishlist.includes(id) ? wishlist.filter((x) => x !== id) : [...wishlist, id];
+                        saveWish(); render();
+                    });
+                });
+                pager.querySelectorAll("[data-page]").forEach((btn) => {
+                    btn.addEventListener("click", () => { currentPage = Number(btn.dataset.page); render(); });
+                });
+            };
+
+            document.querySelectorAll("#filterRow .filter-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll("#filterRow .filter-btn").forEach((b) => b.classList.remove("active"));
+                    btn.classList.add("active"); activeFilter = btn.dataset.filter; currentPage = 1; render();
+                });
+            });
+            searchIn.addEventListener("input", () => {
+                searchQuery = searchIn.value.trim(); searchClear.style.display = searchQuery ? "block" : "none"; currentPage = 1; render();
+            });
+            searchClear.addEventListener("click", () => {
+                searchIn.value = ""; searchQuery = ""; searchClear.style.display = "none"; currentPage = 1; render();
+            });
+            document.getElementById("lightboxClose").addEventListener("click", () => document.getElementById("lightboxModal").classList.remove("open"));
+            document.getElementById("wishlistOpenBtn").addEventListener("click", () => {
+                const list = document.getElementById("wishlistList");
+                const saved = PORTFOLIO_ITEMS.filter((x) => wishlist.includes(x.id));
+                list.innerHTML = saved.length
+                    ? saved.map((x) => `<div class="wish-item"><img src="${esc(x.image)}" alt="${esc(x.title)}"><div style="flex:1;"><strong style="color:var(--burgundy-deep);">${esc(x.title)}</strong><div style="font-size:12px;color:var(--ink-muted);">${esc(x.category)} • ${esc(x.tag)}</div></div></div>`).join("")
+                    : `<p style="color:var(--ink-muted); font-size:14px;">No shortlisted designs yet. Tap the heart icon on any artwork.</p>`;
+                list.querySelectorAll("img").forEach((imgEl, i) => attachImgFallback(imgEl, saved[i].image, saved[i].cloudUrl));
+                document.getElementById("wishlistWaBtn").href = waUrl(saved.length ? `Vanakkam MSK Studio! I shortlisted these designs:\n${saved.map((x) => `- ${x.title} (${x.tag})`).join("\n")}\nPlease share pricing & availability.` : "Vanakkam MSK Studio! I want to enquire about custom designs.");
+                document.getElementById("wishlistModal").classList.add("open");
+            });
+            document.getElementById("wishlistClose").addEventListener("click", () => document.getElementById("wishlistModal").classList.remove("open"));
+            document.getElementById("wishlistClearBtn").addEventListener("click", () => {
+                wishlist = []; saveWish(); render(); document.getElementById("wishlistModal").classList.remove("open");
+            });
+
+            render();
+            syncFromAdminIndexedDB(render);
+
+            // Live Vercel / Supabase Cloud Sync (connects multi-device admin.html changes automatically!)
+            if (window.location.protocol !== "file:") {
+                fetch("/api/studio-data", { cache: "no-store" })
+                    .then((r) => r.ok ? r.json() : null)
+                    .then((snap) => {
+                        if (!snap || !snap.ok) return;
+                        if (snap.customLogo) {
+                            document.getElementById("headerLogoImg").src = snap.customLogo;
+                            document.getElementById("footerLogoImg").src = snap.customLogo;
+                        }
+                        if (Array.isArray(snap.portfolioItems) && snap.portfolioItems.length > 0) {
+                            const ids = new Set(snap.portfolioItems.map((x) => String(x.id)));
+                            PORTFOLIO_ITEMS = [...snap.portfolioItems, ...PORTFOLIO_ITEMS.filter((x) => !ids.has(String(x.id)))];
+                            render();
+                        }
+                        if (Array.isArray(snap.promoCoupons) && snap.promoCoupons.length > 0) {
+                            ACTIVE_CLOUD_COUPONS = snap.promoCoupons;
+                        }
+                        if (snap.offerBanner && snap.offerBanner.enabled) {
+                            const ob = snap.offerBanner;
+                            const imgSrc = ob.image || ob.cloudUrl;
+                            if (ob.badgeText) document.getElementById("promoBadge").textContent = ob.badgeText;
+                            if (ob.headline) document.getElementById("promoText").textContent = ob.headline;
+                            if (imgSrc) {
+                                document.getElementById("promoThumb").src = imgSrc;
+                                document.getElementById("offerPosterImg").src = imgSrc;
+                            }
+                        }
+                        if (snap.beforeAfter && snap.beforeAfter.beforeImg && snap.beforeAfter.afterImg) {
+                            document.getElementById("compareBeforeImg").src = snap.beforeAfter.beforeImg;
+                            document.getElementById("compareAfterImg").src = snap.beforeAfter.afterImg;
+                        }
+                    })
+                    .catch(() => {});
+            }
+        })();
+
+        // Price Estimator
+        (function initEstimator() {
+            const sSel = document.getElementById("estService"), oSel = document.getElementById("estOption"), fSel = document.getElementById("estFinish");
+            const wrap = document.getElementById("checkGiftWrap"), exp = document.getElementById("checkExpress");
+            const cIn = document.getElementById("estCoupon"), cFb = document.getElementById("estCouponFeedback");
+            let appliedCoupon = "";
+            sSel.innerHTML = Object.entries(ESTIMATOR_PRESETS).map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join("");
+            const fillSub = () => {
+                const p = ESTIMATOR_PRESETS[sSel.value];
+                oSel.innerHTML = p.options.map((o, i) => `<option value="${i}">${esc(o.label)} ${o.addPrice ? `(+₹${o.addPrice})` : ""}</option>`).join("");
+                fSel.innerHTML = p.finishes.map((f, i) => `<option value="${i}">${esc(f.label)} ${f.addPrice ? `(+₹${f.addPrice})` : ""}</option>`).join("");
+                calc();
+            };
+            const calc = () => {
+                const p = ESTIMATOR_PRESETS[sSel.value], o = p.options[Number(oSel.value)] || p.options[0], f = p.finishes[Number(fSel.value)] || p.finishes[0];
+                const subtotal = p.basePrice + o.addPrice + f.addPrice + (wrap.checked ? 99 : 0) + (exp.checked ? 199 : 0);
+                let total = subtotal, cLine = "";
+                const origEl = document.getElementById("estOriginal");
+                if (appliedCoupon) {
+                    const res = evalCoupon(appliedCoupon, subtotal);
+                    if (res.valid) {
+                        total = Math.max(0, subtotal - res.discount);
+                        origEl.textContent = `₹${subtotal}`; origEl.style.display = "inline";
+                        cFb.textContent = res.message; cFb.style.color = "#86efac"; cFb.style.display = "block";
+                        cLine = `\nCoupon: ${res.code} (-₹${res.discount})`;
+                    } else {
+                        origEl.style.display = "none";
+                        cFb.textContent = res.message; cFb.style.color = "#fca5a5"; cFb.style.display = "block";
+                        appliedCoupon = "";
+                    }
+                } else origEl.style.display = "none";
+                document.getElementById("estTotal").textContent = total;
+                document.getElementById("sumService").textContent = p.name;
+                document.getElementById("sumOption").textContent = o.label;
+                document.getElementById("sumFinish").textContent = f.label;
+                document.getElementById("btnOrderEst").href = waUrl(`Vanakkam MSK Studio! Instant quote from website:\nService: ${p.name}\nSpec: ${o.label}\nFinish: ${f.label}${wrap.checked ? "\nAdd-on: Gift Wrapping (+₹99)" : ""}${exp.checked ? "\nAdd-on: 24-Hr Express (+₹199)" : ""}${cLine}\nEstimated Total: ₹${total}`);
+            };
+            sSel.addEventListener("change", fillSub); oSel.addEventListener("change", calc); fSel.addEventListener("change", calc);
+            wrap.addEventListener("change", calc); exp.addEventListener("change", calc);
+            document.getElementById("btnApplyEstCoupon").addEventListener("click", () => {
+                appliedCoupon = cIn.value.trim().toUpperCase(); if (!appliedCoupon) cFb.style.display = "none"; calc();
+            });
+            fillSub();
+        })();
+
+        // Testimonials
+        document.getElementById("reviewList").innerHTML = TESTIMONIALS_DATA.map((r) => `
+            <article class="review-card">
+                <div class="review-head">
+                    <span class="monogram">${esc(r.initials)}</span>
+                    <div>
+                        <strong style="font-size:14px; color:var(--burgundy-deep);">${esc(r.name)}</strong>
+                        <div class="review-role">${esc(r.role)}</div>
+                    </div>
+                    <span class="review-stars" aria-label="${r.rating} out of 5 stars">${"★".repeat(r.rating)}</span>
+                </div>
+                <p class="review-text">${esc(r.text)}</p>
+            </article>
+        `).join("");
+
+        // FAQ Accordion (smooth animated height)
+        document.getElementById("faqList").innerHTML = FAQS_DATA.map((f, idx) => `
+            <div class="faq-item ${idx === 0 ? "open" : ""}">
+                <button type="button" class="faq-q">
+                    <span>${esc(f.q)}</span>
+                    <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a"><div>${esc(f.a)}</div></div>
+            </div>
+        `).join("");
+        document.querySelectorAll(".faq-q").forEach((btn) => btn.addEventListener("click", () => btn.parentElement.classList.toggle("open")));
+
+        // Order Status Tracker (checks live /api/studio-data Supabase first, then IndexedDB, then WhatsApp)
+        document.getElementById("orderTrackForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const code = document.getElementById("orderTrackInput").value.trim().toUpperCase();
+            if (!code) return;
+            const out = document.getElementById("orderTrackResult");
+            out.style.display = "block";
+            out.innerHTML = `<p style="color:var(--ink-2);">Checking status for <strong>${esc(code)}</strong>...</p>`;
+
+            const renderOrder = (order) => {
+                out.innerHTML = `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;"><div><strong style="color:var(--burgundy-deep);">${esc(order.orderCode)} — ${esc(order.itemTitle || "Custom Order")}</strong>${order.customerName ? `<div style="font-size:12px;color:var(--ink-muted);">Customer: ${esc(order.customerName)}</div>` : ""}</div><strong style="color:var(--ok);">${esc(order.status || "Order Confirmed")}</strong></div>${order.note ? `<p style="margin-top:8px;font-size:13px;color:var(--ink-2);">${esc(order.note)}</p>` : ""}`;
+            };
+
+            const fallback = () => {
+                out.innerHTML = `<p style="color:var(--ink-2);">Order <strong>${esc(code)}</strong> not found. Check instantly on WhatsApp:</p><a href="${waUrl(`Vanakkam MSK Studio! Please share the status of my order: ${code}`)}" class="btn btn-burgundy btn-sm" style="margin-top:10px;" target="_blank" rel="noopener noreferrer">Check ${esc(code)} on WhatsApp</a>`;
+            };
+
+            if (window.location.protocol !== "file:") {
+                try {
+                    const r = await fetch(`/api/studio-data?track=${encodeURIComponent(code)}`, { cache: "no-store" });
+                    if (r.ok) {
+                        const data = await r.json();
+                        if (data && data.found && data.order) { renderOrder(data.order); return; }
+                    }
+                } catch {}
+            }
+
+            if (!window.indexedDB) { fallback(); return; }
+            try {
+                const req = indexedDB.open("MSK_Studio_Database", 1);
+                req.onerror = fallback;
+                req.onsuccess = (ev) => {
+                    const db = ev.target.result;
+                    if (!db.objectStoreNames.contains("studio_settings")) { fallback(); return; }
+                    const getReq = db.transaction("studio_settings", "readonly").objectStore("studio_settings").get("orderStatuses");
+                    getReq.onerror = fallback;
+                    getReq.onsuccess = () => {
+                        const list = (getReq.result && Array.isArray(getReq.result.value)) ? getReq.result.value : [];
+                        const order = list.find((o) => String(o.orderCode || "").trim().toUpperCase() === code);
+                        if (!order) { fallback(); return; }
+                        renderOrder(order);
+                    };
+                };
+            } catch { fallback(); }
+        });
+
+        // Inquiry Form -> WhatsApp
+        document.getElementById("inquiryForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("inputName").value.trim();
+            const phone = document.getElementById("inputPhone").value.trim();
+            const service = document.getElementById("inputService").value;
+            const details = document.getElementById("inputDetails").value.trim();
+            window.open(waUrl(`Vanakkam MSK Studio! New Inquiry:\nName: ${name}\nPhone: ${phone}\nService: ${service}${details ? `\nDetails: ${details}` : ""}`), "_blank", "noopener,noreferrer");
+        });
+
+        // Close modals on backdrop click or Escape
+        document.querySelectorAll(".modal").forEach((m) => m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); }));
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".modal.open").forEach((m) => m.classList.remove("open")); });
+    </script>
 </body>
 </html>
