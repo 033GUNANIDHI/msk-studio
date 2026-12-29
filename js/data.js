@@ -10,8 +10,8 @@ const STUDIO_CONFIG = {
     "instagramUrl": "https://www.instagram.com/__msk__studio__?fqnt=MWdnaHA1bWhmdmozdQ==",
     "whatsappNumber": "919585133671",
     "defaultPhoneDisplay": "+91 9585133671",
-    "email": "mskstudio.creatives@gmail.com",
-    "location": "Tamil Nadu, India (Worldwide & All India Shipping Available)",
+    "email": "mskstudio25@gmail.com",
+    "location": "24 Hours Online — Coimbatore, Ramanathapuram & All over Tamil Nadu",
     "stats": [
         {
             "label": "Completed Projects",
