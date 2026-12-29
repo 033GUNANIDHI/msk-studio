@@ -6,6 +6,8 @@
     <title>MSK STUDIO | Frames, Poster & Flex, AI Videos & Editing</title>
     <meta name="description" content="MSK Studio — 24/7 online creative studio serving Coimbatore, Ramanathapuram & all over Tamil Nadu. Custom photo frames, posters, flex banners, AI videos, digital art & video editing.">
     <meta name="theme-color" content="#770014">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/images/logo.jpg">
     <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
 
     <!-- Variable Font: Anek Tamil (Tamil + English in one crisp fast variable font) -->
@@ -260,6 +262,111 @@
         .reveal-ready .reveal.is-visible {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        /* Floating WhatsApp Button + Toast + Order Progress Steps */
+        .floating-wa-btn {
+            position: fixed;
+            left: 16px;
+            bottom: 76px;
+            z-index: 48;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #1FA855;
+            color: #FFFFFF;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 10px 26px rgba(31, 168, 85, 0.45);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease);
+            animation: pulseWa 2.4s ease-in-out infinite;
+        }
+        .floating-wa-btn:hover { transform: scale(1.08); box-shadow: 0 14px 30px rgba(31, 168, 85, 0.6); }
+        @keyframes pulseWa {
+            0%, 100% { box-shadow: 0 10px 26px rgba(31, 168, 85, 0.42), 0 0 0 0 rgba(31, 168, 85, 0.55); }
+            50% { box-shadow: 0 10px 26px rgba(31, 168, 85, 0.42), 0 0 0 10px rgba(31, 168, 85, 0); }
+        }
+        @media (min-width: 768px) {
+            .floating-wa-btn { left: 24px; bottom: 24px; width: 56px; height: 56px; }
+        }
+
+        .msk-toast {
+            position: fixed;
+            left: 50%;
+            bottom: 84px;
+            transform: translate(-50%, 18px);
+            background: var(--burgundy-deep);
+            color: #FFFDF9;
+            border: 1.5px solid var(--gold);
+            border-radius: 999px;
+            padding: 10px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+            z-index: 120;
+            opacity: 0;
+            pointer-events: none;
+            max-width: calc(100vw - 32px);
+            text-align: center;
+            transition: opacity 0.26s var(--ease), transform 0.26s var(--ease);
+        }
+        .msk-toast.show { opacity: 1; transform: translate(-50%, 0); }
+        @media (min-width: 768px) { .msk-toast { bottom: 28px; } }
+
+        .order-steps-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .order-step-item {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: #FFFFFF;
+            color: var(--ink-muted);
+            text-align: center;
+        }
+        .order-step-item.done {
+            background: #ECFDF5;
+            border-color: #16A34A;
+            color: #166534;
+        }
+        .order-step-item.current {
+            background: var(--gold-soft);
+            border-color: var(--gold);
+            color: var(--burgundy-deep);
+        }
+
+        .work-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .work-order-btn {
+            min-height: 36px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: var(--burgundy);
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+        }
+        .work-order-btn:hover { background: var(--burgundy-deep); transform: translateY(-1px); }
+
+        @media (max-width: 430px) {
+            .brand-sub { max-width: 135px; font-size: 10px; }
+            .hero-pill { font-size: 11px; padding: 5px 11px; }
         }
 
         /* Winter Snow Canvas & Floating Controls */
@@ -1824,6 +1931,14 @@
     <!-- Winter Snow Animation Canvas -->
     <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
+    <!-- Floating WhatsApp Instant Chat Button -->
+    <a href="#" class="floating-wa-btn dynamic-wa-link" aria-label="Chat on WhatsApp" title="Order on WhatsApp">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+    </a>
+
+    <!-- Toast Notification -->
+    <div class="msk-toast" id="mskToast" role="status" aria-live="polite"></div>
+
     <!-- Floating Snow Toggle & Scroll-To-Top -->
     <div class="floating-utils">
         <button type="button" class="util-btn" id="snowToggleBtn" aria-label="Toggle winter snow animation" title="Toggle Snow Animation">
@@ -1878,6 +1993,7 @@
             </nav>
 
             <div class="header-actions">
+                <button type="button" id="pwaInstallBtn" class="btn btn-outline-light btn-sm" style="display: none;">Install App</button>
                 <a href="admin.html" class="btn btn-outline-light btn-sm" id="headerAdminLink" style="display: none;">Admin</a>
                 <a href="#" class="btn btn-gold btn-sm dynamic-wa-link">WhatsApp</a>
                 <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu">
@@ -2079,7 +2195,8 @@
                                     </div>
                                 </div>
                                 <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                                    <button type="button" class="btn btn-outline btn-sm" id="btnDownloadMockup">Save Mockup</button>
+                                    <button type="button" class="btn btn-outline btn-sm" id="btnDownloadMockup">Save</button>
+                                    <button type="button" class="btn btn-outline btn-sm" id="btnShareMockup">Share</button>
                                     <a href="#" class="btn btn-burgundy btn-sm" id="btnOrderFrameMockup" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
                                 </div>
                             </div>
@@ -2357,7 +2474,10 @@
                     <h3 id="lightboxTitle" style="color:var(--burgundy-deep); text-transform:capitalize;">Artwork</h3>
                     <p id="lightboxTag" style="font-size:13px; color:var(--burgundy); font-weight:600;"></p>
                 </div>
-                <a href="#" class="btn btn-gold btn-sm" id="lightboxWaBtn" target="_blank" rel="noopener noreferrer">Order Similar Design</a>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <a href="#" class="btn btn-outline btn-sm" id="lightboxExternalVideoBtn" style="display:none;" target="_blank" rel="noopener noreferrer">Watch Full Reel</a>
+                    <a href="#" class="btn btn-gold btn-sm" id="lightboxWaBtn" target="_blank" rel="noopener noreferrer">Order Similar Design</a>
+                </div>
             </div>
         </div>
     </div>
@@ -2486,6 +2606,48 @@
 
         const waUrl = (msg) => `https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
         const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+        let toastTimer = null;
+        function showToast(text) {
+            const el = document.getElementById("mskToast");
+            if (!el) return;
+            el.textContent = text;
+            el.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
+        }
+
+        function refreshDynamicWaLinks() {
+            const baseMsg = "Vanakkam MSK Studio! I would like to enquire about a design/frame order.";
+            document.querySelectorAll(".dynamic-wa-link").forEach((el) => {
+                el.href = waUrl(baseMsg);
+                el.target = "_blank";
+                el.rel = "noopener noreferrer";
+            });
+        }
+
+        // PWA Install prompt (restored from original site)
+        (function initPwa() {
+            let deferred = null;
+            const btn = document.getElementById("pwaInstallBtn");
+            window.addEventListener("beforeinstallprompt", (e) => {
+                e.preventDefault();
+                deferred = e;
+                if (btn) btn.style.display = "inline-flex";
+            });
+            if (btn) {
+                btn.addEventListener("click", async () => {
+                    if (!deferred) return;
+                    deferred.prompt();
+                    await deferred.userChoice;
+                    deferred = null;
+                    btn.style.display = "none";
+                });
+            }
+            if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+                navigator.serviceWorker.register("sw.js").catch(() => {});
+            }
+        })();
 
         // Read any custom logo or newly uploaded artworks saved by admin.html in IndexedDB
         function syncFromAdminIndexedDB(onPortfolioUpdate) {
@@ -2864,7 +3026,7 @@
                 if (!appliedCoupon) couponFb.style.display = "none";
                 update();
             });
-            document.getElementById("btnDownloadMockup").addEventListener("click", () => {
+            const buildMockupCanvas = () => {
                 const c = document.createElement("canvas"); c.width = 900; c.height = 1120;
                 const ctx = c.getContext("2d");
                 ctx.fillStyle = "#4E000D"; ctx.fillRect(0, 0, c.width, c.height);
@@ -2876,7 +3038,33 @@
                 ctx.fillText(`MSK STUDIO — ${activeStyle.label}`, 450, 1030);
                 ctx.fillStyle = "#FFFDF9"; ctx.font = "20px sans-serif";
                 ctx.fillText(`${sizeSel.value} • WhatsApp: ${STUDIO_CONFIG.phoneDisplay}`, 450, 1068);
-                const a = document.createElement("a"); a.download = "msk-studio-frame-mockup.png"; a.href = c.toDataURL("image/png"); a.click();
+                return c;
+            };
+            document.getElementById("btnDownloadMockup").addEventListener("click", () => {
+                try {
+                    const c = buildMockupCanvas();
+                    const a = document.createElement("a"); a.download = "msk-studio-frame-mockup.png"; a.href = c.toDataURL("image/png"); a.click();
+                    showToast("Frame mockup saved! Send it on WhatsApp.");
+                } catch {
+                    showToast("Take a screenshot or tap Order on WhatsApp.");
+                }
+            });
+            document.getElementById("btnShareMockup").addEventListener("click", async () => {
+                try {
+                    const c = buildMockupCanvas();
+                    const blob = await new Promise((res) => c.toBlob(res, "image/png"));
+                    if (blob && navigator.share && navigator.canShare) {
+                        const file = new File([blob], "msk-studio-frame-mockup.png", { type: "image/png" });
+                        if (navigator.canShare({ files: [file] })) {
+                            await navigator.share({ title: "MSK Studio Frame Mockup", text: `${activeStyle.label} (${sizeSel.value})`, files: [file] });
+                            return;
+                        }
+                    }
+                    const a = document.createElement("a"); a.download = "msk-studio-frame-mockup.png"; a.href = c.toDataURL("image/png"); a.click();
+                    showToast("Mockup saved! Attach it directly in WhatsApp.");
+                } catch {
+                    showToast("Preview ready — tap Order on WhatsApp.");
+                }
             });
             update();
         })();
@@ -2915,6 +3103,7 @@
                 }
                 grid.innerHTML = slice.map((item, idx) => {
                     const isSaved = wishlist.includes(item.id);
+                    const itemOrderUrl = waUrl(`Vanakkam MSK Studio! I want to order this design:\nDesign: ${item.title}\nCategory: ${item.category}\nSpec: ${item.tag || "Standard"}`);
                     return `
                         <article class="work-card" style="animation-delay:${idx * 65}ms; animation-fill-mode:both;">
                             <div class="work-media ${item.ratio === "portrait" ? "portrait" : ""}" data-open="${item.id}">
@@ -2926,9 +3115,12 @@
                                     <div class="work-title">${esc(item.title)}</div>
                                     <div class="work-tag">${esc(item.category)} • ${esc(item.tag)}</div>
                                 </div>
-                                <button type="button" class="wish-btn ${isSaved ? "saved" : ""}" data-wish="${item.id}" aria-label="Save to shortlist">
-                                    <svg class="icon" viewBox="0 0 24 24" ${isSaved ? 'style="fill:currentColor;"' : ""}><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                                </button>
+                                <div class="work-actions">
+                                    <a href="${itemOrderUrl}" class="work-order-btn" target="_blank" rel="noopener noreferrer" aria-label="Order ${esc(item.title)} on WhatsApp">Order</a>
+                                    <button type="button" class="wish-btn ${isSaved ? "saved" : ""}" data-wish="${item.id}" aria-label="Save to shortlist">
+                                        <svg class="icon" viewBox="0 0 24 24" ${isSaved ? 'style="fill:currentColor;"' : ""}><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                                    </button>
+                                </div>
                             </div>
                         </article>
                     `;
@@ -2951,6 +3143,12 @@
                         attachImgFallback(lb, item.image, item.cloudUrl);
                         document.getElementById("lightboxTitle").textContent = item.title;
                         document.getElementById("lightboxTag").textContent = `${item.category} • ${item.tag}`;
+                        const vidBtn = document.getElementById("lightboxExternalVideoBtn");
+                        if (item.videoUrl) {
+                            vidBtn.href = item.videoUrl; vidBtn.style.display = "inline-flex";
+                        } else {
+                            vidBtn.style.display = "none";
+                        }
                         document.getElementById("lightboxWaBtn").href = waUrl(`Vanakkam MSK Studio! I want to order a design similar to: ${item.title} (${item.tag})`);
                         document.getElementById("lightboxModal").classList.add("open");
                     });
@@ -2958,8 +3156,10 @@
                 grid.querySelectorAll("[data-wish]").forEach((btn) => {
                     btn.addEventListener("click", () => {
                         const id = Number(btn.dataset.wish);
-                        wishlist = wishlist.includes(id) ? wishlist.filter((x) => x !== id) : [...wishlist, id];
+                        const added = !wishlist.includes(id);
+                        wishlist = added ? [...wishlist, id] : wishlist.filter((x) => x !== id);
                         saveWish(); render();
+                        showToast(added ? "Added to shortlist!" : "Removed from shortlist.");
                     });
                 });
                 pager.querySelectorAll("[data-page]").forEach((btn) => {
@@ -3004,6 +3204,14 @@
                     .then((r) => r.ok ? r.json() : null)
                     .then((snap) => {
                         if (!snap || !snap.ok) return;
+                        if (snap.customConfig && typeof snap.customConfig === "object") {
+                            if (snap.customConfig.whatsappNumber) {
+                                STUDIO_CONFIG.whatsappNumber = String(snap.customConfig.whatsappNumber).replace(/\D/g, "") || STUDIO_CONFIG.whatsappNumber;
+                                refreshDynamicWaLinks();
+                            }
+                            if (snap.customConfig.phoneDisplay) STUDIO_CONFIG.phoneDisplay = snap.customConfig.phoneDisplay;
+                            if (snap.customConfig.email) STUDIO_CONFIG.email = snap.customConfig.email;
+                        }
                         if (snap.customLogo) {
                             document.getElementById("headerLogoImg").src = snap.customLogo;
                             document.getElementById("footerLogoImg").src = snap.customLogo;
@@ -3012,6 +3220,13 @@
                             const ids = new Set(snap.portfolioItems.map((x) => String(x.id)));
                             PORTFOLIO_ITEMS = [...snap.portfolioItems, ...PORTFOLIO_ITEMS.filter((x) => !ids.has(String(x.id)))];
                             render();
+                        }
+                        if (Array.isArray(snap.testimonials) && snap.testimonials.length > 0) {
+                            document.getElementById("reviewList").innerHTML = snap.testimonials.map((r) => {
+                                const ini = String(r.name || "MS").split(/\s+/).map((p) => p[0] || "").join("").slice(0, 2).toUpperCase();
+                                const stars = Math.max(1, Math.min(5, Number(r.rating) || 5));
+                                return `<article class="review-card"><div class="review-head"><span class="monogram">${esc(ini)}</span><div><strong style="font-size:14px;color:var(--burgundy-deep);">${esc(r.name)}</strong><div class="review-role">${esc(r.role || "Verified Client")}</div></div><span class="review-stars">${"★".repeat(stars)}</span></div><p class="review-text">${esc(r.text)}</p></article>`;
+                            }).join("");
                         }
                         if (Array.isArray(snap.promoCoupons) && snap.promoCoupons.length > 0) {
                             ACTIVE_CLOUD_COUPONS = snap.promoCoupons;
@@ -3117,7 +3332,11 @@
             out.innerHTML = `<p style="color:var(--ink-2);">Checking status for <strong>${esc(code)}</strong>...</p>`;
 
             const renderOrder = (order) => {
-                out.innerHTML = `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;"><div><strong style="color:var(--burgundy-deep);">${esc(order.orderCode)} — ${esc(order.itemTitle || "Custom Order")}</strong>${order.customerName ? `<div style="font-size:12px;color:var(--ink-muted);">Customer: ${esc(order.customerName)}</div>` : ""}</div><strong style="color:var(--ok);">${esc(order.status || "Order Confirmed")}</strong></div>${order.note ? `<p style="margin-top:8px;font-size:13px;color:var(--ink-2);">${esc(order.note)}</p>` : ""}`;
+                const STAGES = ["Order Confirmed", "Designing", "Preview Sent on WhatsApp", "Printing & Framing", "Shipped / Ready"];
+                const isDelivered = String(order.status || "").toLowerCase() === "delivered";
+                const idx = Math.max(0, STAGES.findIndex((s) => s.toLowerCase() === String(order.status || "").toLowerCase()));
+                const activeIdx = isDelivered ? STAGES.length - 1 : idx;
+                out.innerHTML = `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;"><div><strong style="color:var(--burgundy-deep);">${esc(order.orderCode)} — ${esc(order.itemTitle || "Custom Order")}</strong>${order.customerName ? `<div style="font-size:12px;color:var(--ink-muted);">Customer: ${esc(order.customerName)}</div>` : ""}</div><strong style="color:var(--ok);">${esc(order.status || "Order Confirmed")}</strong></div>${order.note ? `<p style="margin-top:8px;font-size:13px;color:var(--ink-2);">${esc(order.note)}</p>` : ""}<div class="order-steps-bar">${STAGES.map((label, i) => `<div class="order-step-item ${(i < activeIdx || isDelivered) ? "done" : ""} ${(i === activeIdx && !isDelivered) ? "current" : ""}">${(i < activeIdx || isDelivered) ? "✓ " : ""}${esc(label)}</div>`).join("")}</div>`;
             };
 
             const fallback = () => {
@@ -3153,14 +3372,21 @@
             } catch { fallback(); }
         });
 
-        // Inquiry Form -> WhatsApp
+        // Inquiry Form -> WhatsApp (safe on mobile Safari where window.open may be blocked)
         document.getElementById("inquiryForm").addEventListener("submit", (e) => {
             e.preventDefault();
             const name = document.getElementById("inputName").value.trim();
             const phone = document.getElementById("inputPhone").value.trim();
             const service = document.getElementById("inputService").value;
             const details = document.getElementById("inputDetails").value.trim();
-            window.open(waUrl(`Vanakkam MSK Studio! New Inquiry:\nName: ${name}\nPhone: ${phone}\nService: ${service}${details ? `\nDetails: ${details}` : ""}`), "_blank", "noopener,noreferrer");
+            const url = waUrl(`Vanakkam MSK Studio! New Inquiry:\nName: ${name}\nPhone: ${phone}\nService: ${service}${details ? `\nDetails: ${details}` : ""}`);
+            showToast("Opening WhatsApp with your inquiry...");
+            const win = window.open(url, "_blank", "noopener,noreferrer");
+            if (!win) {
+                const a = document.createElement("a");
+                a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+                document.body.appendChild(a); a.click(); a.remove();
+            }
         });
 
         // Close modals on backdrop click or Escape
