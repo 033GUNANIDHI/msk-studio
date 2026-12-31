@@ -2,7 +2,7 @@
  * MSK STUDIO - Lightweight Network-First Service Worker (PWA)
  * Ensures live Supabase /api/* calls and deployments are never stuck on stale cache.
  */
-const MSK_CACHE_NAME = "msk-studio-shell-v5";
+const MSK_CACHE_NAME = "msk-studio-shell-v7";
 const SHELL_ASSETS = [
     "./",
     "./index.html",
@@ -11,7 +11,12 @@ const SHELL_ASSETS = [
     "./js/data.js",
     "./js/storage.js",
     "./js/main.js",
-    "./assets/images/logo.jpg"
+    "./assets/images/logo.jpg",
+    "./assets/blender/hero-finale.webp",
+    "./assets/blender/frame-wall-bg.webp",
+    "./assets/blender/loops/loop-lens.webp",
+    "./assets/blender/loops/loop-frame.webp",
+    "./assets/blender/loops/loop-invite.webp"
 ];
 
 self.addEventListener("install", (event) => {

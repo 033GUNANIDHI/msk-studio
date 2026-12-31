@@ -1912,6 +1912,967 @@
             .form-grid-2 { grid-template-columns: 1fr 1fr; }
         }
 
+        /* Blender 3D Scroll Cinema Section (Zero-Lag 2D Canvas Frame Scrubber) */
+        .cinema-3d-section {
+            padding: 0;
+            border-bottom: 3px solid var(--gold);
+            background: #1B0005;
+            position: relative;
+            height: 220vh;
+            height: 220svh;
+        }
+        @media (min-width: 900px) {
+            .cinema-3d-section {
+                height: 260vh;
+                height: 260svh;
+            }
+        }
+        .cinema-sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            height: 100svh;
+            width: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 45%, #4A000D 0%, #1E0006 72%, #110003 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cinema-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 1;
+        }
+        .cinema-vignette {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background:
+                linear-gradient(180deg, rgba(22, 0, 5, 0.56) 0%, transparent 22%, transparent 66%, rgba(18, 0, 4, 0.84) 100%),
+                radial-gradient(circle at 50% 50%, transparent 52%, rgba(15, 0, 4, 0.52) 100%);
+        }
+        .cinema-topbar {
+            position: absolute;
+            top: clamp(72px, 10vh, 92px);
+            left: clamp(16px, 4vw, 36px);
+            right: clamp(16px, 4vw, 36px);
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            pointer-events: none;
+        }
+        .cinema-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(34, 0, 7, 0.72);
+            border: 1px solid rgba(248, 183, 57, 0.48);
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            backdrop-filter: blur(8px);
+        }
+        .cinema-skip {
+            pointer-events: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: rgba(34, 0, 7, 0.72);
+            border: 1px solid rgba(255, 253, 249, 0.3);
+            color: #FFFDF9;
+            font-size: 12px;
+            font-weight: 700;
+            backdrop-filter: blur(8px);
+            transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+        }
+        .cinema-skip:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        .cinema-chapters {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: clamp(78px, 11vh, 96px);
+            z-index: 4;
+            padding: 0 clamp(16px, 4vw, 36px);
+            pointer-events: none;
+        }
+        @media (min-width: 900px) {
+            .cinema-chapters {
+                bottom: clamp(32px, 5vh, 52px);
+            }
+        }
+        .cinema-chapter {
+            position: absolute;
+            left: clamp(16px, 4vw, 36px);
+            right: clamp(16px, 4vw, 36px);
+            bottom: 0;
+            max-width: 620px;
+            margin: 0 auto;
+            text-align: center;
+            background: rgba(30, 0, 7, 0.72);
+            border: 1px solid rgba(248, 183, 57, 0.42);
+            border-radius: var(--radius-lg);
+            padding: clamp(14px, 2.4vw, 22px) clamp(16px, 3vw, 28px);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.75);
+            opacity: 0;
+            transform: translateY(16px) scale(0.985);
+            transition: opacity 0.38s var(--ease), transform 0.38s var(--ease);
+            pointer-events: none;
+        }
+        .cinema-chapter.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        .cinema-chap-num {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+        .cinema-chapter h3 {
+            color: #FFFDF9;
+            font-size: clamp(1.16rem, 2.5vw, 1.7rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+        .cinema-chapter p {
+            color: rgba(255, 253, 249, 0.86);
+            font-size: clamp(0.84rem, 1.25vw, 0.96rem);
+            line-height: 1.48;
+        }
+        .cinema-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .cinema-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--gold);
+            background: rgba(248, 183, 57, 0.14);
+            border: 1px solid rgba(248, 183, 57, 0.38);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .cinema-ctas {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .cinema-progress-track {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 4px;
+            background: rgba(255, 253, 249, 0.12);
+            z-index: 5;
+        }
+        .cinema-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #B57B0D 0%, #F8B739 55%, #FFE082 100%);
+            box-shadow: 0 0 12px rgba(248, 183, 57, 0.75);
+            transition: width 0.08s linear;
+        }
+        .cinema-scroll-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255, 253, 249, 0.78);
+        }
+        .cinema-scroll-hint svg {
+            animation: subtleFloat 1.8s ease-in-out infinite;
+        }
+        .hero-3d-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 4;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(34, 0, 7, 0.86);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+        }
+        .hero-frame.tilt-active {
+            animation: none;
+            transition: transform 0.16s ease-out;
+            will-change: transform;
+        }
+
+        /* =================================================================
+           MSK STUDIO — Upgrades Pack (Intro Reveal, Chapter Dots & Auto-Play,
+           3D Service Spotlight, Live 3D Invite Demo, Gallery Wall Frame Studio,
+           TA|EN Toggle & Desktop Gold Cursor Glow)
+           ================================================================= */
+
+        /* #5 — 1.2s Luxury Gold Medallion Intro Reveal */
+        .msk-intro {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            background: radial-gradient(circle at 50% 48%, #5E0011 0%, #240007 68%, #0E0003 100%);
+            opacity: 1;
+            transition: opacity 0.45s var(--ease), visibility 0.45s var(--ease);
+        }
+        .msk-intro.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .msk-intro-ring {
+            position: relative;
+            width: clamp(136px, 34vw, 196px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 7px;
+            background: conic-gradient(from 0deg, #F8B739, #4E000D, #FFE28A, #B57B0D, #F8B739);
+            box-shadow: 0 0 60px rgba(248, 183, 57, 0.35), 0 18px 46px rgba(0, 0, 0, 0.65);
+            animation: introSpinIn 1.05s var(--ease) both;
+        }
+        .msk-intro-ring img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #110003;
+            border: 3px solid #2A0007;
+        }
+        .msk-intro-title {
+            color: var(--gold);
+            font-size: clamp(1.1rem, 3.2vw, 1.45rem);
+            font-weight: 800;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            animation: fadeUp 0.6s var(--ease) 0.18s both;
+        }
+        .msk-intro-sub {
+            color: rgba(255, 253, 249, 0.78);
+            font-size: 12px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            animation: fadeUp 0.6s var(--ease) 0.28s both;
+        }
+        @keyframes introSpinIn {
+            0% { transform: scale(0.72) rotate(-26deg); opacity: 0; }
+            60% { transform: scale(1.04) rotate(4deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        /* #6 — Desktop Floating Gold Cursor Glow (pointer-only, 0% touch cost) */
+        #goldCursorGlow {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 39;
+            opacity: 0;
+            transform: translate3d(-999px, -999px, 0);
+            background: radial-gradient(circle, rgba(248, 183, 57, 0.14) 0%, rgba(248, 183, 57, 0.05) 38%, transparent 72%);
+            transition: opacity 0.35s var(--ease);
+            will-change: transform;
+        }
+        #goldCursorGlow.active { opacity: 1; }
+
+        /* #6 — TA | EN Language Toggle Pill */
+        .lang-toggle {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 253, 249, 0.08);
+            border: 1px solid rgba(248, 183, 57, 0.45);
+            border-radius: 999px;
+            padding: 2px;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+        .lang-btn {
+            border: 0;
+            background: transparent;
+            color: rgba(255, 253, 249, 0.78);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            padding: 4px 8px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+        }
+        .lang-btn.active {
+            background: var(--gold);
+            color: var(--burgundy-deep);
+        }
+
+        /* #2 — Cinema Chapter Dots & Auto-Play Tour Control */
+        .cinema-controls-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            pointer-events: auto;
+        }
+        .cinema-play-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: var(--gold);
+            border: 1px solid var(--gold);
+            color: var(--burgundy-deep);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 22px -10px rgba(248, 183, 57, 0.8);
+            transition: transform 0.2s var(--ease), background-color 0.2s var(--ease);
+        }
+        .cinema-play-btn:hover { transform: translateY(-1px); background: var(--gold-hover); }
+        .cinema-play-btn.playing {
+            background: rgba(34, 0, 7, 0.86);
+            color: var(--gold);
+        }
+        .cinema-dots-nav {
+            position: absolute;
+            right: clamp(12px, 2.8vw, 28px);
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: auto;
+        }
+        .cinema-nav-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(248, 183, 57, 0.72);
+            background: rgba(30, 0, 7, 0.55);
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.22s var(--ease), background-color 0.22s var(--ease), height 0.22s var(--ease);
+        }
+        .cinema-nav-dot.active {
+            background: var(--gold);
+            height: 26px;
+            border-radius: 999px;
+            box-shadow: 0 0 12px rgba(248, 183, 57, 0.8);
+        }
+        @media (max-width: 520px) {
+            .cinema-dots-nav { right: 8px; gap: 8px; }
+            .cinema-nav-dot { width: 9px; height: 9px; }
+            .cinema-nav-dot.active { height: 22px; }
+        }
+
+        /* #4 — Blender 3D Service Spotlight Cards (47 KB animated loop feel) */
+        .spotlight-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        @media (min-width: 720px) {
+            .spotlight-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        .spotlight-card {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1.5px solid rgba(248, 183, 57, 0.42);
+            background: #220007;
+            color: #FFFDF9;
+            box-shadow: 0 16px 36px -20px rgba(78, 0, 13, 0.65);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
+        }
+        .spotlight-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+        .spotlight-media {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: #140004;
+        }
+        .spotlight-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: spotlightFloat 10s ease-in-out infinite alternate;
+        }
+        .spotlight-card:nth-child(2) .spotlight-media img { animation-delay: -3s; }
+        .spotlight-card:nth-child(3) .spotlight-media img { animation-delay: -6s; }
+        .spotlight-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, transparent 35%, rgba(255, 224, 130, 0.22) 50%, transparent 65%);
+            transform: translateX(-120%);
+            animation: sheenSweep 5.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes spotlightFloat {
+            from { transform: scale(1) translate3d(0, 0, 0); }
+            to { transform: scale(1.09) translate3d(-2%, -2%, 0); }
+        }
+        .spotlight-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 2;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(30, 0, 7, 0.85);
+            border: 1px solid rgba(248, 183, 57, 0.55);
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .spotlight-body {
+            padding: 14px 16px 16px;
+        }
+        .spotlight-body h3 {
+            color: var(--gold);
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+        .spotlight-body p {
+            color: rgba(255, 253, 249, 0.82);
+            font-size: 12.5px;
+            line-height: 1.45;
+        }
+
+        /* #1 — Interactive Live 3D Web Invitation Mini-Demo */
+        .invite-demo-wrap {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(24px, 4vw, 48px);
+            align-items: center;
+        }
+        @media (min-width: 860px) {
+            .invite-demo-wrap { grid-template-columns: 1.05fr 0.95fr; }
+        }
+        .invite-stage {
+            position: relative;
+            min-height: 360px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 58px 18px 28px;
+            border-radius: var(--radius-lg);
+            background: radial-gradient(circle at 50% 35%, rgba(248, 183, 57, 0.2), transparent 56%), #240007;
+            border: 1.5px solid rgba(248, 183, 57, 0.45);
+            overflow: hidden;
+            perspective: 1200px;
+        }
+        .invite-confetti {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 8;
+            overflow: hidden;
+        }
+        .invite-confetti span {
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            border-radius: 2px;
+            background: var(--gold);
+            opacity: 0;
+            animation: confettiBurst 1.3s ease-out forwards;
+        }
+        @keyframes confettiBurst {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--dx), var(--dy)) scale(0.4) rotate(520deg); opacity: 0; }
+        }
+        .env-3d {
+            position: relative;
+            width: min(310px, 84vw);
+            height: 205px;
+            transform-style: preserve-3d;
+            transition: transform 0.6s var(--ease);
+            cursor: pointer;
+        }
+        .env-3d:not(.open):hover { transform: translateY(-6px) rotateX(6deg); }
+        .env-back {
+            position: absolute;
+            inset: 0;
+            border-radius: 10px;
+            background: linear-gradient(155deg, #4E000D, #2D0007);
+            border: 1.5px solid rgba(248, 183, 57, 0.65);
+            box-shadow: 0 26px 48px -20px rgba(0, 0, 0, 0.85);
+            z-index: 1;
+        }
+        .env-card {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 12px;
+            height: 182px;
+            border-radius: 10px;
+            background: linear-gradient(170deg, #FFFDF7 0%, #FDF1D6 100%);
+            border: 2px solid var(--gold);
+            padding: 16px 14px;
+            text-align: center;
+            color: var(--burgundy-deep);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+            z-index: 2;
+            transform: translateY(0) scale(0.96);
+            transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.14s, z-index 0.01s linear 0.35s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        .env-3d.open .env-card {
+            transform: translateY(-102px) scale(1);
+            z-index: 6;
+            box-shadow: 0 22px 44px rgba(0, 0, 0, 0.52), 0 0 26px rgba(248, 183, 57, 0.35);
+        }
+        .env-card-eyebrow {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--gold-deep);
+        }
+        .env-card h4 {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--burgundy);
+            line-height: 1.15;
+        }
+        .env-card p {
+            font-size: 11px;
+            color: var(--ink-2);
+            line-height: 1.38;
+        }
+        .env-countdown {
+            display: inline-flex;
+            gap: 6px;
+            margin-top: 6px;
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--burgundy-deep);
+        }
+        .env-countdown span {
+            background: rgba(248, 183, 57, 0.25);
+            border: 1px solid rgba(181, 123, 13, 0.35);
+            padding: 2px 7px;
+            border-radius: 6px;
+        }
+        .env-front {
+            position: absolute;
+            inset: 0;
+            border-radius: 10px;
+            z-index: 3;
+            pointer-events: none;
+            background:
+                linear-gradient(to top right, #6B0012 49.5%, transparent 50%) left / 50% 100% no-repeat,
+                linear-gradient(to top left, #5E0010 49.5%, transparent 50%) right / 50% 100% no-repeat,
+                linear-gradient(to bottom, transparent 48%, #770014 48.5%) center / 100% 100% no-repeat;
+            border-bottom: 2px solid rgba(248, 183, 57, 0.72);
+            border-left: 1.5px solid rgba(248, 183, 57, 0.45);
+            border-right: 1.5px solid rgba(248, 183, 57, 0.45);
+        }
+        .env-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 114px;
+            z-index: 4;
+            transform-origin: top center;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            background: linear-gradient(180deg, #8F0920 0%, #59000E 100%);
+            border-top: 2px solid var(--gold);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.01s linear 0.28s;
+        }
+        .env-3d.open .env-flap {
+            transform: rotateX(176deg);
+            z-index: 0;
+        }
+        .env-seal {
+            position: absolute;
+            left: 50%;
+            top: 96px;
+            transform: translate(-50%, -50%);
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            z-index: 5;
+            background: radial-gradient(circle at 32% 30%, #FFE694 0%, #F8B739 48%, #9B6406 100%);
+            border: 2px solid #FFF2C2;
+            color: var(--burgundy-deep);
+            font-weight: 800;
+            font-size: 11px;
+            letter-spacing: 0.06em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.52), 0 0 18px rgba(248, 183, 57, 0.55);
+            transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+            animation: xanthousGlow 2.4s ease-in-out infinite;
+        }
+        @keyframes xanthousGlow {
+            0%, 100% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.52), 0 0 14px rgba(248, 183, 57, 0.45); }
+            50% { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.52), 0 0 28px rgba(248, 183, 57, 0.85); }
+        }
+        .env-3d.open .env-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+            pointer-events: none;
+        }
+        .invite-hint {
+            margin-top: 22px;
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+        }
+        .invite-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        /* #3 — Photorealistic Blender Gallery Wall Upgrade for Frame Studio */
+        .frame-stage {
+            position: relative;
+            background:
+                linear-gradient(180deg, rgba(20, 0, 4, 0.16) 0%, rgba(20, 0, 4, 0.42) 100%),
+                url("assets/blender/frame-wall-bg.webp") center / cover no-repeat,
+                radial-gradient(circle at 50% 35%, #6B0012, #3A0009);
+            border: 1.5px solid rgba(248, 183, 57, 0.4);
+            perspective: 1000px;
+            overflow: hidden;
+        }
+        .frame-mockup {
+            position: relative;
+            will-change: transform;
+        }
+        .frame-viewport {
+            position: relative;
+        }
+        .frame-viewport::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(128deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 24%, transparent 44%, transparent 82%, rgba(248, 183, 57, 0.08) 100%);
+            mix-blend-mode: screen;
+        }
+        .frame-mockup.style-led-glow {
+            box-shadow: 0 0 42px rgba(248, 183, 57, 0.72), 0 0 90px rgba(248, 183, 57, 0.28), 0 24px 40px rgba(0, 0, 0, 0.58);
+        }
+
+        /* =================================================================
+           MOBILE VIEW POLISH PACK (360px - 640px phones, zero overflow!)
+           ================================================================= */
+        @media (max-width: 640px) {
+            body {
+                padding-bottom: 76px;
+            }
+            /* Header: clean single-line fit with TA|EN pill + WA + hamburger */
+            .header-inner {
+                padding: 8px 12px;
+                gap: 8px;
+            }
+            .brand {
+                gap: 8px;
+            }
+            .brand-logo-wrap {
+                width: 38px;
+                height: 38px;
+            }
+            .brand-name {
+                font-size: 14.5px;
+                letter-spacing: 0.05em;
+            }
+            .header-actions {
+                gap: 6px;
+            }
+            .header-actions .btn-gold.btn-sm {
+                min-height: 36px;
+                padding: 6px 10px;
+                font-size: 12px;
+            }
+            .menu-btn {
+                min-width: 38px;
+                min-height: 38px;
+            }
+            .lang-btn {
+                padding: 3px 6px;
+                font-size: 10px;
+            }
+
+            /* Hero: balanced 2x2 CTA grid & tighter 3D showcase card */
+            .hero-section {
+                padding: 32px 0 42px;
+            }
+            .cta-row {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                margin-bottom: 24px;
+            }
+            .cta-row .btn {
+                width: 100%;
+                min-height: 44px;
+                padding: 8px 10px;
+                font-size: 12.5px;
+                white-space: normal;
+                text-align: center;
+                line-height: 1.25;
+            }
+            .hero-frame {
+                padding: 8px;
+            }
+            .hero-frame-cap {
+                font-size: 11px;
+                padding-top: 8px;
+            }
+            .hero-3d-badge {
+                top: 10px;
+                right: 10px;
+                font-size: 9px;
+                padding: 3px 8px;
+            }
+
+            /* Intro Reveal: single-line title on narrow screens */
+            .msk-intro-title {
+                letter-spacing: 0.16em;
+            }
+            .msk-intro-sub {
+                font-size: 11px;
+                letter-spacing: 0.08em;
+                text-align: center;
+                padding: 0 16px;
+            }
+
+            /* #cinema-3d: zero overlap with sticky header, right dots, or bottom bar */
+            .cinema-3d-section {
+                height: 215svh;
+            }
+            .cinema-topbar {
+                top: 66px;
+                left: 10px;
+                right: 10px;
+                gap: 6px;
+            }
+            .cinema-pill {
+                font-size: 9.5px;
+                padding: 4px 8px;
+                letter-spacing: 0.06em;
+                gap: 5px;
+            }
+            .cinema-controls-right {
+                gap: 5px;
+            }
+            .cinema-play-btn {
+                font-size: 10.5px;
+                padding: 5px 10px;
+                gap: 4px;
+            }
+            .cinema-skip {
+                font-size: 10.5px;
+                padding: 5px 9px;
+            }
+            .cinema-chapters {
+                bottom: 84px;
+                padding: 0 30px 0 12px;
+            }
+            .cinema-chapter {
+                left: 12px;
+                right: 30px;
+                padding: 12px 14px;
+                border-radius: 14px;
+            }
+            .cinema-chap-num {
+                font-size: 10px;
+            }
+            .cinema-chapter h3 {
+                font-size: 1.05rem;
+                margin-bottom: 4px;
+            }
+            .cinema-chapter p {
+                font-size: 0.78rem;
+                line-height: 1.4;
+            }
+            .cinema-tags {
+                gap: 5px;
+                margin-top: 8px;
+            }
+            .cinema-tag {
+                font-size: 10px;
+                padding: 2px 8px;
+            }
+            .cinema-ctas {
+                margin-top: 10px;
+                gap: 8px;
+            }
+            .cinema-ctas .btn-sm {
+                min-height: 36px;
+                padding: 6px 12px;
+                font-size: 11.5px;
+            }
+            .cinema-scroll-hint {
+                font-size: 10px;
+                margin-top: 6px;
+            }
+
+            /* Services: full width descriptions without wasted left indent */
+            .service-desc {
+                padding-left: 0 !important;
+            }
+            .service-row {
+                padding: 18px 8px;
+            }
+            .spotlight-grid {
+                gap: 14px;
+                margin-bottom: 24px;
+            }
+
+            /* #invite-demo: plenty of vertical headroom so opened card never clips */
+            .invite-stage {
+                min-height: 390px;
+                padding: 122px 12px 24px;
+            }
+            .env-3d {
+                width: min(286px, 84vw);
+                height: 192px;
+            }
+            .env-card {
+                height: 174px;
+                left: 12px;
+                right: 12px;
+                padding: 14px 12px;
+            }
+            .env-3d.open .env-card {
+                transform: translateY(-96px) scale(1);
+            }
+            .env-card h4 {
+                font-size: 17px;
+            }
+            .env-flap {
+                height: 106px;
+            }
+            .env-seal {
+                top: 90px;
+                width: 48px;
+                height: 48px;
+                font-size: 10px;
+            }
+            .invite-actions {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .invite-actions .btn {
+                width: 100%;
+                padding: 8px 10px;
+                font-size: 12.5px;
+                white-space: normal;
+                text-align: center;
+            }
+
+            /* #frame-studio: showcase Blender spotlight gallery wall clearly around frame */
+            .frame-stage {
+                padding: 26px 14px;
+            }
+            .frame-mockup {
+                max-width: min(268px, 80vw);
+                padding: 10px;
+                border-width: 8px;
+            }
+
+            /* Floating controls: compact & tidy above sticky bottom bar */
+            .floating-wa-btn {
+                width: 46px;
+                height: 46px;
+                left: 12px;
+                bottom: 72px;
+            }
+            .floating-utils {
+                right: 12px;
+                bottom: 72px;
+                gap: 8px;
+            }
+            .util-btn {
+                width: 38px;
+                height: 38px;
+            }
+        }
+        @media (max-width: 480px) {
+            .brand-sub {
+                display: none;
+            }
+        }
+        @media (max-width: 375px) {
+            .header-actions .btn-gold.btn-sm {
+                padding: 6px 8px;
+                font-size: 11px;
+            }
+            .cinema-pill span:last-child {
+                max-width: 92px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+        }
+
         /* Accessibility: Reduce Motion */
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -1927,6 +2888,18 @@
     </style>
 </head>
 <body>
+
+    <!-- #5 — 1.2s Luxury Gold Medallion Intro Reveal (Once per session) -->
+    <div class="msk-intro hidden" id="mskIntro" aria-hidden="true">
+        <div class="msk-intro-ring">
+            <img src="assets/blender/hero-finale.webp" alt="MSK Studio 3D Gold Emblem">
+        </div>
+        <div class="msk-intro-title">MSK STUDIO</div>
+        <div class="msk-intro-sub">Capturing Moments • Creating Memories</div>
+    </div>
+
+    <!-- #6 — Floating Gold Ambient Cursor Glow (Desktop pointer only) -->
+    <div id="goldCursorGlow" aria-hidden="true"></div>
 
     <!-- Winter Snow Animation Canvas -->
     <canvas id="snowCanvas" aria-hidden="true"></canvas>
@@ -1983,6 +2956,7 @@
 
             <nav aria-label="Main navigation">
                 <ul class="nav-links">
+                    <li><a href="#cinema-3d">3D Experience</a></li>
                     <li><a href="#services">Services</a></li>
                     <li><a href="#frame-studio">Frame Studio</a></li>
                     <li><a href="#portfolio">Portfolio</a></li>
@@ -1993,6 +2967,10 @@
             </nav>
 
             <div class="header-actions">
+                <div class="lang-toggle" role="group" aria-label="Language switch">
+                    <button type="button" class="lang-btn active" data-lang="ta">TA</button>
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                </div>
                 <button type="button" id="pwaInstallBtn" class="btn btn-outline-light btn-sm" style="display: none;">Install App</button>
                 <a href="admin.html" class="btn btn-outline-light btn-sm" id="headerAdminLink" style="display: none;">Admin</a>
                 <a href="#" class="btn btn-gold btn-sm dynamic-wa-link">WhatsApp</a>
@@ -2003,6 +2981,7 @@
         </div>
 
         <div class="mobile-nav" id="mobileNav">
+            <a href="#cinema-3d">3D Experience / 3D அனுபவம்</a>
             <a href="#services">Services / சேவைகள்</a>
             <a href="#frame-studio">Frame Studio / லைவ் ஃப்ரேம்</a>
             <a href="#portfolio">Portfolio / எங்கள் படைப்புகள்</a>
@@ -2024,17 +3003,18 @@
                             <span>24 Hours Online • Coimbatore • Ramanathapuram • All TN</span>
                         </div>
                         <h1 class="hero-anim d2">
-                            Custom Photo Frames, Flex Banners &amp; Cinematic Edits
-                            <span class="tamil-sub">உங்கள் நினைவுகளை அழகான ஃப்ரேம்கள், போஸ்டர்கள் &amp; வீடியோக்களாக மாற்றுகிறோம்.</span>
+                            3D Frames, Cinematic Edits, AI Videos &amp; Luxury Design
+                            <span class="tamil-sub">உங்கள் நினைவுகளை சினிமா லெவல் ஃப்ரேம்கள், போஸ்டர்கள், 3D அழைப்பிதழ்கள் &amp; AI வீடியோக்களாக மாற்றுகிறோம்.</span>
                         </h1>
                         <p class="hero-desc hero-anim d3">
-                            Acrylic &amp; LED memory frames, grand wedding &amp; shop flex banners, movie posters, AI videos, digital art portraits, and Instagram reels editing — preview approved on WhatsApp before print.
+                            Video editing, poster &amp; flex design, imaginary art, 3D web invitations, LED &amp; acrylic photo frames, AI video creation, and pro photo colour correction — preview approved on WhatsApp before delivery.
                         </p>
                         <div class="cta-row hero-anim d4">
-                            <a href="#portfolio" class="btn btn-gold">
-                                <span>Explore Work</span>
-                                <svg class="icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            <a href="#cinema-3d" class="btn btn-gold">
+                                <span>Experience 3D</span>
+                                <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
                             </a>
+                            <a href="#portfolio" class="btn btn-outline-light">Explore Work</a>
                             <a href="#calculator" class="btn btn-outline-light">Estimate Price</a>
                             <a href="#" class="btn btn-outline-light dynamic-wa-link">WhatsApp Order</a>
                         </div>
@@ -2043,7 +3023,8 @@
                     </div>
 
                     <div class="hero-visual hero-anim d3">
-                        <div class="hero-frame">
+                        <div class="hero-frame" id="heroTiltFrame">
+                            <span class="hero-3d-badge">Blender 3D</span>
                             <div class="hero-slides" id="heroSlides">
                                 <button type="button" class="hero-slide-nav prev" id="heroPrevBtn" aria-label="Previous artwork">
                                     <svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
@@ -2053,7 +3034,7 @@
                                 </button>
                             </div>
                             <div class="hero-frame-cap">
-                                <strong id="heroSlideLabel">Digital Art &amp; Spotify Frame</strong>
+                                <strong id="heroSlideLabel">MSK Studio • 3D Brand Emblem</strong>
                                 <div class="hero-slide-dots" id="heroSlideDots"></div>
                             </div>
                         </div>
@@ -2062,13 +3043,171 @@
             </div>
         </section>
 
+        <!-- Blender 3D Scroll Cinema Showcase (Zero-Lag 2D Canvas Sequence) -->
+        <section id="cinema-3d" class="cinema-3d-section" aria-label="MSK Studio 3D Interactive Showcase">
+            <div class="cinema-sticky">
+                <canvas id="cinemaCanvas" class="cinema-canvas" aria-hidden="true"></canvas>
+                <div class="cinema-vignette" aria-hidden="true"></div>
+
+                <div class="cinema-topbar">
+                    <span class="cinema-pill">
+                        <span class="live-dot" aria-hidden="true"></span>
+                        <span>3D Studio Tour</span>
+                    </span>
+                    <div class="cinema-controls-right">
+                        <button type="button" class="cinema-play-btn" id="cinemaPlayBtn" aria-label="Auto-play 3D tour">
+                            <span id="cinemaPlayIcon">▶</span>
+                            <span id="cinemaPlayText">Play Tour</span>
+                        </button>
+                        <a href="#services" class="cinema-skip">
+                            <span>Skip</span>
+                            <svg class="icon" style="width:14px;height:14px;" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="cinema-dots-nav" id="cinemaDotsNav" aria-label="Jump to 3D chapter">
+                    <button type="button" class="cinema-nav-dot active" data-jump="0" aria-label="Chapter 1: Brand Reveal" title="01 / Brand Reveal"></button>
+                    <button type="button" class="cinema-nav-dot" data-jump="1" aria-label="Chapter 2: Video, AI and Colour" title="02 / Video, AI & Colour"></button>
+                    <button type="button" class="cinema-nav-dot" data-jump="2" aria-label="Chapter 3: Frames, Posters and Flex" title="03 / Frames, Posters & Flex"></button>
+                    <button type="button" class="cinema-nav-dot" data-jump="3" aria-label="Chapter 4: 3D Web Invitations" title="04 / 3D Web Invitations"></button>
+                </div>
+
+                <div class="cinema-chapters">
+                    <div class="cinema-chapter active" data-chapter="0">
+                        <span class="cinema-chap-num">01 / Crafted in 3D</span>
+                        <h3>Welcome to MSK Studio Universe</h3>
+                        <p>உங்கள் கற்பனையை சினிமா லெவல் டிசைன், 3D அனிமேஷன் &amp; பிரிண்ட் தரம் கொண்ட படைப்புகளாக மாற்றுகிறோம்.</p>
+                        <div class="cinema-scroll-hint">
+                            <span>Scroll to explore</span>
+                            <svg class="icon" style="width:14px;height:14px;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+                    </div>
+
+                    <div class="cinema-chapter" data-chapter="1">
+                        <span class="cinema-chap-num">02 / Motion, AI &amp; Colour</span>
+                        <h3>Video Editing, AI Videos &amp; Colour Grading</h3>
+                        <p>Beat-sync reels, hyper-realistic AI storytelling videos, and cinema-grade photo colour corrections.</p>
+                        <div class="cinema-tags">
+                            <span class="cinema-tag">Video Editing</span>
+                            <span class="cinema-tag">AI Videos Creating</span>
+                            <span class="cinema-tag">Photo Colour Corrections</span>
+                        </div>
+                    </div>
+
+                    <div class="cinema-chapter" data-chapter="2">
+                        <span class="cinema-chap-num">03 / Luxury Print &amp; Digital Art</span>
+                        <h3>Frames, Posters, Flex &amp; Imaginary Art</h3>
+                        <p>LED backlit acrylic frames, high-DPI movie posters, grand event flex banners &amp; hand-crafted fantasy art.</p>
+                        <div class="cinema-tags">
+                            <span class="cinema-tag">Frames</span>
+                            <span class="cinema-tag">Poster Design</span>
+                            <span class="cinema-tag">Flex Design</span>
+                            <span class="cinema-tag">Imaginary Art</span>
+                        </div>
+                    </div>
+
+                    <div class="cinema-chapter" data-chapter="3">
+                        <span class="cinema-chap-num">04 / Next-Gen Invitations</span>
+                        <h3>3D Web Invitations &amp; All-In-One Studio</h3>
+                        <p>Interactive 3D digital invitations for weddings, birthdays &amp; events — smooth on every mobile phone.</p>
+                        <div class="cinema-ctas">
+                            <a href="#services" class="btn btn-gold btn-sm">View All 8 Services</a>
+                            <a href="#" class="btn btn-outline-light btn-sm dynamic-wa-link">Order on WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cinema-progress-track" aria-hidden="true">
+                    <div class="cinema-progress-bar" id="cinemaProgressBar"></div>
+                </div>
+            </div>
+        </section>
+
         <!-- Services -->
         <section id="services">
             <div class="container reveal">
-                <span class="eyebrow">What We Create / சேவைகள்</span>
-                <h2>Our Creative Services</h2>
-                <p class="section-desc">Personalized gift frames, grand flex banners, and high-energy digital videos. Online preview sent on WhatsApp before final delivery.</p>
+                <span class="eyebrow" data-i18n="srv_eye">What We Create / சேவைகள்</span>
+                <h2 data-i18n="srv_title">Our Creative Services</h2>
+                <p class="section-desc" data-i18n="srv_desc">Personalized gift frames, grand flex banners, 3D web invitations, AI videos, photo colour correction &amp; cinematic editing. Preview approved on WhatsApp before final delivery.</p>
+
+                <!-- #4 — Blender 3D Service Spotlight Cards -->
+                <div class="spotlight-grid">
+                    <a href="#calculator" class="spotlight-card">
+                        <div class="spotlight-media">
+                            <span class="spotlight-tag">Blender 3D</span>
+                            <img src="assets/blender/loops/loop-lens.webp" alt="3D Cinema Aperture Lens for Video Editing, AI Videos & Colour Grading" loading="lazy">
+                        </div>
+                        <div class="spotlight-body">
+                            <h3>Video, AI &amp; Colour</h3>
+                            <p>Beat-sync reels, AI videos creating &amp; cinema-grade photo colour corrections.</p>
+                        </div>
+                    </a>
+                    <a href="#frame-studio" class="spotlight-card">
+                        <div class="spotlight-media">
+                            <span class="spotlight-tag">Luxury Print</span>
+                            <img src="assets/blender/loops/loop-frame.webp" alt="3D LED Backlit Photo Frame for Frames, Posters, Flex & Imaginary Art" loading="lazy">
+                        </div>
+                        <div class="spotlight-body">
+                            <h3>Frames, Posters &amp; Art</h3>
+                            <p>Acrylic LED frames, movie posters, grand flex banners &amp; fantasy imaginary art.</p>
+                        </div>
+                    </a>
+                    <a href="#invite-demo" class="spotlight-card">
+                        <div class="spotlight-media">
+                            <span class="spotlight-tag">Live Demo ↓</span>
+                            <img src="assets/blender/loops/loop-invite.webp" alt="3D Royal Velvet Envelope for 3D Web Invitations" loading="lazy">
+                        </div>
+                        <div class="spotlight-body">
+                            <h3>3D Web Invitations</h3>
+                            <p>Tap-to-open interactive wedding &amp; event web invites — smooth on every phone.</p>
+                        </div>
+                    </a>
+                </div>
+
                 <div class="service-list" id="serviceList"></div>
+            </div>
+        </section>
+
+        <!-- #1 — Interactive Live 3D Web Invitation Mini-Demo -->
+        <section id="invite-demo" class="band-wine">
+            <div class="container reveal">
+                <div class="invite-demo-wrap">
+                    <div>
+                        <span class="eyebrow" data-i18n="inv_eye">Interactive Demo / 3D அழைப்பிதழ்</span>
+                        <h2 data-i18n="inv_title">Try a Live 3D Web Invitation</h2>
+                        <p class="section-desc" data-i18n="inv_desc">Tap the golden MSK wax seal to open this royal digital invitation preview. We customize every invite with your couple names, music, Google Maps location, countdown &amp; smooth 3D animations.</p>
+                        <ul class="service-highlights" style="color: rgba(255,253,249,0.9); margin-bottom: 18px;">
+                            <li>One-Tap WhatsApp Shareable Link</li>
+                            <li>Custom Music, Photos &amp; Countdown</li>
+                            <li>Lag-Free on All Android &amp; iPhone Models</li>
+                            <li>Delivered Within 48 Hours</li>
+                        </ul>
+                        <div class="invite-actions">
+                            <button type="button" class="btn btn-gold" id="inviteToggleBtn">Open / Close Envelope</button>
+                            <a href="#" class="btn btn-outline-light dynamic-wa-link" data-wa-msg="Vanakkam MSK Studio! I loved the 3D Web Invitation demo and want to order one.">Order 3D Invite</a>
+                        </div>
+                    </div>
+
+                    <div class="invite-stage" id="inviteStage">
+                        <div class="invite-confetti" id="inviteConfetti" aria-hidden="true"></div>
+                        <div class="env-3d" id="env3d" role="button" tabindex="0" aria-label="Tap golden seal to open 3D wedding invitation demo">
+                            <div class="env-back"></div>
+                            <div class="env-card">
+                                <span class="env-card-eyebrow">Save The Date • 3D Invite</span>
+                                <h4>Karthik &amp; Divya</h4>
+                                <p>Request the honour of your gracious presence at our Royal Wedding Celebration.</p>
+                                <div class="env-countdown" id="envCountdown">
+                                    <span>42D</span><span>10H</span><span>28M</span>
+                                </div>
+                            </div>
+                            <div class="env-front"></div>
+                            <div class="env-flap"></div>
+                            <div class="env-seal" aria-hidden="true">MSK</div>
+                        </div>
+                        <p class="invite-hint" id="inviteHint">Tap the gold seal to open ✨</p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -2104,7 +3243,7 @@
 
                 <div class="panel">
                     <div class="studio-grid">
-                        <div class="frame-stage">
+                        <div class="frame-stage" id="frameStage">
                             <div class="frame-mockup style-led-glow" id="frameMockup">
                                 <div class="frame-viewport">
                                     <img id="framePreviewImg" src="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg" data-path="assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg" alt="Live frame mockup preview">
@@ -2565,8 +3704,10 @@
             { id: "frames", title: "Customized Photo Frames", badge: "Bestseller", desc: "Premium acrylic glass frames, matte wooden frames, floating Spotify code frames, and luxury LED backlit memory frames.", highlights: ["Acrylic & Matte Wood Finish", "Waterproof & Scratch Proof", "Free Photo Retouching", "All-India Safe Box Packing"], startingPrice: "₹299" },
             { id: "posters", title: "Poster & Cover Design", badge: "Trending", desc: "Cinematic movie-grade posters, high-energy event flyers, YouTube thumbnails, birthday collages, and brand promotion posters.", highlights: ["Ultra-High 300+ DPI", "Movie / Minimal Aesthetics", "Print & Social Ready", "24-Hour Turnaround"], startingPrice: "₹199" },
             { id: "flex", title: "Flex & Banner Design", badge: "Commercial", desc: "Massive scale shop hoardings, grand wedding flex banners, birthday celebration backdrops, standees, and vinyl sticker artworks.", highlights: ["Sharp Vector Clarity", "Vibrant CMYK Print Colors", "Tamil & English Typography", "Fast Delivery for Print Press"], startingPrice: "₹199" },
-            { id: "ai-videos", title: "AI Videos & Storytelling", badge: "Next-Gen", desc: "Hyper-realistic AI cinematic visuals, talking AI avatars, anime transitions, fantasy concept video clips, and creative ad shorts.", highlights: ["Photorealistic AI Characters", "Cinematic Lighting", "AI Voiceover Integration", "Instagram & Shorts Formats"], startingPrice: "₹199" },
+            { id: "3d-invitations", title: "3D Web Invitations", badge: "Signature 3D", desc: "Interactive 3D digital wedding, reception, birthday & housewarming invitations with smooth mobile animations, music, countdown & maps.", highlights: ["Smooth on Every Mobile", "Custom 3D Scenes & Music", "One-Tap WhatsApp Share Link", "Location Map & Countdown"], startingPrice: "₹799" },
+            { id: "ai-videos", title: "AI Videos Creating", badge: "Next-Gen", desc: "Hyper-realistic AI cinematic visuals, talking AI avatars, anime transitions, fantasy concept video clips, and creative ad shorts.", highlights: ["Photorealistic AI Characters", "Cinematic Lighting", "AI Voiceover Integration", "Instagram & Shorts Formats"], startingPrice: "₹199" },
             { id: "digital-art", title: "Imaginary & Digital Art", badge: "Creative", desc: "Turn your normal photos into dreamy digital oil paintings, fantasy avatars, concept art, caricatures, and couple portraits.", highlights: ["Hand-crafted Digital Brushwork", "High Detail Zoom Quality", "Frame-Ready Resolution", "Custom Background Themes"], startingPrice: "₹249" },
+            { id: "color-correction", title: "Photo Colour Corrections", badge: "Pro Grade", desc: "Cinema-style colour grading, old photo restoration, skin tone balancing, lighting recovery, and luxury editorial retouching.", highlights: ["Natural Skin Tone Balance", "Old & Faded Photo Restore", "HDR Lighting & Sharpness", "Batch Wedding Color Grade"], startingPrice: "₹99" },
             { id: "video-editing", title: "Cinematic Video Editing", badge: "High Reach", desc: "Hook-focused Instagram Reels, YouTube long-form videos, wedding highlights, music videos, motion typography, and sound design.", highlights: ["Beat-Sync Editing", "Dynamic Captions & SFX", "Color Grading & VFX", "Optimized for Instagram Reach"], startingPrice: "₹199" }
         ];
 
@@ -2587,7 +3728,9 @@
             flex: { name: "Flex / Banner Design", basePrice: 199, options: [{ label: "Medium Size (up to 6 x 4 ft)", addPrice: 0 }, { label: "Large Wedding/Event Flex (up to 12 x 8 ft)", addPrice: 400 }, { label: "Mega Shop Hoarding / Billboard (15+ ft)", addPrice: 850 }], finishes: [{ label: "Print Ready CMYK File with Bleed Marks", addPrice: 0 }, { label: "Includes Editable Source File (PSD/AI)", addPrice: 300 }] },
             "ai-videos": { name: "AI Video Creation", basePrice: 299, options: [{ label: "Short Cinematic AI Clip (10-15s)", addPrice: 0 }, { label: "Full Reel / Promo Video (30-45s)", addPrice: 300 }, { label: "Premium AI Story / Avatar Explainer (60s+)", addPrice: 1200 }], finishes: [{ label: "Full HD 1080p Resolution", addPrice: 0 }, { label: "Ultra HD 4K Upscale + AI Voiceover", addPrice: 350 }] },
             "digital-art": { name: "Imaginary & Digital Art", basePrice: 249, options: [{ label: "Single Person Digital Portrait", addPrice: 0 }, { label: "Couple / Duo Fantasy Painting", addPrice: 350 }, { label: "Family Portrait (3 to 5 Persons)", addPrice: 350 }], finishes: [{ label: "Digital High-Res Soft Copy Only", addPrice: 0 }, { label: "Add Mounted A4 Print & Acrylic Frame", addPrice: 650 }] },
-            "video-editing": { name: "Cinematic Video Editing", basePrice: 199, options: [{ label: "Single Viral Instagram Reel (up to 30s)", addPrice: 0 }, { label: "Bundle of 3 High-Energy Reels", addPrice: 200 }, { label: "Full YouTube / Event Video (3 to 7 mins)", addPrice: 500 }], finishes: [{ label: "Standard Beat-Sync & Subtitles", addPrice: 0 }, { label: "Advanced Color Grade + Custom 3D Motion Graphics", addPrice: 400 }] }
+            "video-editing": { name: "Cinematic Video Editing", basePrice: 199, options: [{ label: "Single Viral Instagram Reel (up to 30s)", addPrice: 0 }, { label: "Bundle of 3 High-Energy Reels", addPrice: 200 }, { label: "Full YouTube / Event Video (3 to 7 mins)", addPrice: 500 }], finishes: [{ label: "Standard Beat-Sync & Subtitles", addPrice: 0 }, { label: "Advanced Color Grade + Custom 3D Motion Graphics", addPrice: 400 }] },
+            "3d-invitations": { name: "3D Web Invitation", basePrice: 799, options: [{ label: "Classic Animated 3D Event Invite Link", addPrice: 0 }, { label: "Luxury Wedding 3D Site (Music + Map + Countdown)", addPrice: 700 }, { label: "Custom Blender 3D Scene & Couple Story Site", addPrice: 1700 }], finishes: [{ label: "Mobile-First Shareable Web Link", addPrice: 0 }, { label: "Express 48-Hour Launch + WhatsApp Card", addPrice: 400 }] },
+            "color-correction": { name: "Photo Colour Correction", basePrice: 99, options: [{ label: "Single Portrait / Hero Photo Grade", addPrice: 0 }, { label: "Event / Couple Set (up to 10 Photos)", addPrice: 300 }, { label: "Old Photo Restoration + Color Enhancement", addPrice: 250 }], finishes: [{ label: "Natural Cinema Colour Grade (JPG/PNG)", addPrice: 0 }, { label: "Print-Ready High-Res Master + Raw Retouch", addPrice: 150 }] }
         };
 
         const TESTIMONIALS_DATA = [
@@ -2776,6 +3919,7 @@
             const dotsEl = document.getElementById("heroSlideDots");
             const labelEl = document.getElementById("heroSlideLabel");
             const slides = [
+                { src: "assets/blender/hero-finale.webp", label: "MSK Studio • 3D Brand Emblem" },
                 { src: "assets/images/WhatsApp Image 2026-11-19 at 3.07.25 PM (1).jpeg", label: "Royal Digital Art Portrait" },
                 { src: "assets/uploads/art_1796368587495_1796368587495.jpg", cloud: "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1796368587495_1796368587495.jpg", label: "A3 Imaginary Design Frame" },
                 { src: "assets/uploads/art_1797225969952_1797225969952.jpg", cloud: "https://raw.githubusercontent.com/033GUNANIDHI/msk-studio/main/assets/uploads/art_1797225969952_1797225969952.jpg", label: "15 × 8 Grand Flex Design" },
@@ -2811,9 +3955,398 @@
             reset();
         })();
 
+        // Subtle pointer-only 3D tilt for Hero card (0% overhead on touch / reduced-motion)
+        (function initHeroTilt() {
+            const card = document.getElementById("heroTiltFrame");
+            if (!card) return;
+            const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+            const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (!canHover || reduced) return;
+            card.addEventListener("pointermove", (e) => {
+                const r = card.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - 0.5;
+                const y = (e.clientY - r.top) / r.height - 0.5;
+                card.classList.add("tilt-active");
+                card.style.transform = `perspective(950px) rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(-y * 7).toFixed(2)}deg) translateY(-4px)`;
+            }, { passive: true });
+            card.addEventListener("pointerleave", () => {
+                card.style.transform = "";
+                card.classList.remove("tilt-active");
+            });
+        })();
+
+        // Blender 3D Scroll Cinema Controller (Zero-Lag 2D Canvas Sequence)
+        (function initBlenderCinema3D() {
+            const section = document.getElementById("cinema-3d");
+            const canvas = document.getElementById("cinemaCanvas");
+            const progressBar = document.getElementById("cinemaProgressBar");
+            const chapters = Array.from(document.querySelectorAll(".cinema-chapter"));
+            if (!section || !canvas) return;
+
+            const ctx = canvas.getContext("2d", { alpha: false });
+            const TOTAL = 48;
+            const frames = new Array(TOTAL).fill(null);
+            const loaded = new Array(TOTAL).fill(false);
+            const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+
+            let currentIdx = 0;
+            let targetIdx = 0;
+            let lastDrawn = -1;
+            let rafId = null;
+
+            const resizeCanvas = () => {
+                const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                const w = canvas.clientWidth || window.innerWidth;
+                const h = canvas.clientHeight || window.innerHeight;
+                if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+                    canvas.width = Math.round(w * dpr);
+                    canvas.height = Math.round(h * dpr);
+                    lastDrawn = -1;
+                    drawFrame(Math.round(currentIdx));
+                }
+            };
+
+            const drawCover = (img) => {
+                const cw = canvas.width, ch = canvas.height;
+                const iw = img.naturalWidth || img.width;
+                const ih = img.naturalHeight || img.height;
+                if (!iw || !ih) return;
+                ctx.fillStyle = "#180005";
+                ctx.fillRect(0, 0, cw, ch);
+                // Smart responsive fit: full cover on landscape, balanced zoom on narrow mobile
+                const scaleCover = Math.max(cw / iw, ch / ih);
+                const scaleContain = Math.min(cw / iw, ch / ih);
+                const isPortrait = cw / ch < 0.85;
+                const s = isPortrait ? scaleContain * 1.18 : scaleCover;
+                const dw = iw * s, dh = ih * s;
+                const dx = (cw - dw) * 0.5;
+                const dy = (ch - dh) * (isPortrait ? 0.27 : 0.46);
+                ctx.drawImage(img, dx, dy, dw, dh);
+            };
+
+            const findNearestLoaded = (idx) => {
+                if (loaded[idx] && frames[idx]) return frames[idx];
+                for (let d = 1; d < TOTAL; d++) {
+                    if (idx - d >= 0 && loaded[idx - d] && frames[idx - d]) return frames[idx - d];
+                    if (idx + d < TOTAL && loaded[idx + d] && frames[idx + d]) return frames[idx + d];
+                }
+                return fallbackHero.complete && fallbackHero.naturalWidth ? fallbackHero : null;
+            };
+
+            const drawFrame = (idx) => {
+                const clamped = Math.max(0, Math.min(TOTAL - 1, idx));
+                const img = findNearestLoaded(clamped);
+                if (!img) return;
+                drawCover(img);
+                lastDrawn = clamped;
+            };
+
+            // Instant hero image drawn immediately before sequence finishes streaming
+            const fallbackHero = new Image();
+            fallbackHero.decoding = "async";
+            fallbackHero.onload = () => { if (lastDrawn === -1) drawFrame(0); };
+            fallbackHero.src = "assets/blender/hero-finale.webp";
+
+            const loadOne = (i) => new Promise((resolve) => {
+                if (frames[i]) { resolve(); return; }
+                const img = new Image();
+                img.decoding = "async";
+                const fname = `assets/blender/seq/frame_${String(i).padStart(2, "0")}.webp`;
+                img.onload = () => {
+                    loaded[i] = true;
+                    if (i === Math.round(currentIdx) || lastDrawn === -1) drawFrame(Math.round(currentIdx));
+                    resolve();
+                };
+                img.onerror = () => resolve();
+                img.src = fname;
+                frames[i] = img;
+            });
+
+            // Progressive loading: key checkpoints first, then smooth batches (skips heavy download on Save-Data / reduced motion)
+            let seqStarted = false;
+            const startProgressiveLoad = async () => {
+                if (seqStarted) return;
+                seqStarted = true;
+                if (reduced || saveData) {
+                    await loadOne(TOTAL - 1);
+                    drawFrame(TOTAL - 1);
+                    return;
+                }
+                await Promise.all([0, 12, 24, 36, TOTAL - 1].map(loadOne));
+                const rest = [];
+                for (let i = 0; i < TOTAL; i++) {
+                    if (!frames[i]) rest.push(i);
+                }
+                const batchSize = 6;
+                for (let b = 0; b < rest.length; b += batchSize) {
+                    await Promise.all(rest.slice(b, b + batchSize).map(loadOne));
+                }
+            };
+
+            const setActiveChapter = (p) => {
+                let active = 0;
+                if (p >= 0.75) active = 3;
+                else if (p >= 0.49) active = 2;
+                else if (p >= 0.23) active = 1;
+                chapters.forEach((ch, idx) => ch.classList.toggle("active", idx === active));
+                document.querySelectorAll("#cinemaDotsNav .cinema-nav-dot").forEach((d, idx) => d.classList.toggle("active", idx === active));
+            };
+
+            const tick = () => {
+                const diff = targetIdx - currentIdx;
+                if (Math.abs(diff) < 0.04) {
+                    currentIdx = targetIdx;
+                    const rounded = Math.round(currentIdx);
+                    if (rounded !== lastDrawn) drawFrame(rounded);
+                    rafId = null;
+                    return;
+                }
+                currentIdx += diff * 0.22;
+                const rounded = Math.round(currentIdx);
+                if (rounded !== lastDrawn) drawFrame(rounded);
+                rafId = requestAnimationFrame(tick);
+            };
+
+            // #2 — Chapter Dots Jump + Smooth Auto-Play 3D Tour
+            let autoPlaying = false;
+            let autoRaf = null;
+            let autoLastTs = 0;
+            const playBtn = document.getElementById("cinemaPlayBtn");
+            const playIcon = document.getElementById("cinemaPlayIcon");
+            const playText = document.getElementById("cinemaPlayText");
+            const chapterAnchors = [0.04, 0.34, 0.62, 0.96];
+
+            const stopAutoPlay = () => {
+                autoPlaying = false;
+                if (autoRaf) cancelAnimationFrame(autoRaf);
+                autoRaf = null;
+                if (playBtn) playBtn.classList.remove("playing");
+                if (playIcon) playIcon.textContent = "▶";
+                if (playText) playText.textContent = "Play Tour";
+            };
+
+            const getSectionBounds = () => {
+                const top = window.scrollY + section.getBoundingClientRect().top;
+                const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+                return { top, scrollable };
+            };
+
+            const jumpToProgress = (p) => {
+                stopAutoPlay();
+                const { top, scrollable } = getSectionBounds();
+                window.scrollTo({ top: top + scrollable * p, behavior: "smooth" });
+            };
+
+            document.querySelectorAll("#cinemaDotsNav .cinema-nav-dot").forEach((dot) => {
+                dot.addEventListener("click", () => {
+                    const idx = Number(dot.dataset.jump) || 0;
+                    jumpToProgress(chapterAnchors[idx] ?? 0);
+                });
+            });
+
+            if (playBtn) {
+                playBtn.addEventListener("click", () => {
+                    if (autoPlaying) { stopAutoPlay(); return; }
+                    startProgressiveLoad();
+                    const { top, scrollable } = getSectionBounds();
+                    const startProgress = Math.max(0, Math.min(1, (window.scrollY - top) / scrollable));
+                    let p = startProgress >= 0.97 ? 0 : startProgress;
+                    autoPlaying = true;
+                    playBtn.classList.add("playing");
+                    if (playIcon) playIcon.textContent = "⏸";
+                    if (playText) playText.textContent = "Pause";
+                    autoLastTs = performance.now();
+                    const stepAuto = (now) => {
+                        if (!autoPlaying) return;
+                        const dt = (now - autoLastTs) / 1000;
+                        autoLastTs = now;
+                        p += dt * 0.14; // ~7s silky full 3D tour
+                        if (p >= 1) {
+                            window.scrollTo(0, top + scrollable);
+                            stopAutoPlay();
+                            return;
+                        }
+                        window.scrollTo(0, top + scrollable * p);
+                        autoRaf = requestAnimationFrame(stepAuto);
+                    };
+                    autoRaf = requestAnimationFrame(stepAuto);
+                });
+                // Cancel auto-tour gracefully if user manually interacts
+                ["wheel", "touchstart", "keydown"].forEach((ev) => {
+                    window.addEventListener(ev, () => { if (autoPlaying) stopAutoPlay(); }, { passive: true });
+                });
+            }
+
+            const onScroll = () => {
+                const rect = section.getBoundingClientRect();
+                const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+                const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+                if (progressBar) progressBar.style.width = `${(progress * 100).toFixed(1)}%`;
+                setActiveChapter(progress);
+                if (reduced || saveData) return;
+                targetIdx = progress * (TOTAL - 1);
+                if (!rafId) rafId = requestAnimationFrame(tick);
+            };
+
+            resizeCanvas();
+            window.addEventListener("resize", resizeCanvas, { passive: true });
+            window.addEventListener("scroll", onScroll, { passive: true });
+            onScroll();
+
+            if ("IntersectionObserver" in window) {
+                const io = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting) {
+                        startProgressiveLoad();
+                        io.disconnect();
+                    }
+                }, { rootMargin: "350px 0px" });
+                io.observe(section);
+            } else {
+                startProgressiveLoad();
+            }
+            setTimeout(startProgressiveLoad, 1400);
+        })();
+
+        // #5 — 1.2s Luxury Gold Medallion Intro Reveal (Once per session)
+        (function initIntroReveal() {
+            const el = document.getElementById("mskIntro");
+            if (!el) return;
+            const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (reduced || sessionStorage.getItem("msk_intro_seen") === "1") return;
+            sessionStorage.setItem("msk_intro_seen", "1");
+            el.classList.remove("hidden");
+            el.setAttribute("aria-hidden", "false");
+            setTimeout(() => {
+                el.classList.add("hidden");
+                el.setAttribute("aria-hidden", "true");
+            }, 1200);
+        })();
+
+        // #6 — Desktop Floating Gold Cursor Glow (pointer-only, rAF throttled)
+        (function initGoldCursor() {
+            const glow = document.getElementById("goldCursorGlow");
+            if (!glow) return;
+            const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+            const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (!canHover || reduced) return;
+            let tx = -999, ty = -999, cx = -999, cy = -999, raf = null;
+            const run = () => {
+                cx += (tx - cx) * 0.16;
+                cy += (ty - cy) * 0.16;
+                glow.style.transform = `translate3d(${(cx - 170).toFixed(1)}px, ${(cy - 170).toFixed(1)}px, 0)`;
+                if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) raf = requestAnimationFrame(run);
+                else raf = null;
+            };
+            window.addEventListener("pointermove", (e) => {
+                tx = e.clientX; ty = e.clientY;
+                glow.classList.add("active");
+                if (!raf) raf = requestAnimationFrame(run);
+            }, { passive: true });
+            document.addEventListener("pointerleave", () => glow.classList.remove("active"));
+        })();
+
+        // #1 — Interactive Live 3D Web Invitation Envelope Demo
+        (function initInviteDemo() {
+            const env = document.getElementById("env3d");
+            const btn = document.getElementById("inviteToggleBtn");
+            const hint = document.getElementById("inviteHint");
+            const confetti = document.getElementById("inviteConfetti");
+            if (!env) return;
+
+            const burstGold = () => {
+                if (!confetti || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                confetti.innerHTML = "";
+                const colors = ["#F8B739", "#FFE58F", "#FFFFFF", "#E5A325", "#FFCCD5"];
+                for (let i = 0; i < 20; i++) {
+                    const s = document.createElement("span");
+                    const ang = (i / 20) * Math.PI * 2 + Math.random() * 0.3;
+                    const dist = 65 + Math.random() * 115;
+                    s.style.left = "50%";
+                    s.style.top = "44%";
+                    s.style.background = colors[i % colors.length];
+                    s.style.setProperty("--dx", `${Math.cos(ang) * dist}px`);
+                    s.style.setProperty("--dy", `${Math.sin(ang) * dist - 45}px`);
+                    confetti.appendChild(s);
+                }
+                setTimeout(() => { confetti.innerHTML = ""; }, 1400);
+            };
+
+            const toggle = () => {
+                const isOpen = env.classList.toggle("open");
+                if (isOpen) {
+                    burstGold();
+                    if (hint) hint.textContent = "Tap again to close envelope ✨";
+                } else {
+                    if (hint) hint.textContent = "Tap the gold seal to open ✨";
+                }
+            };
+            env.addEventListener("click", toggle);
+            env.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+            if (btn) btn.addEventListener("click", toggle);
+        })();
+
+        // #3 — Subtle pointer-only 3D tilt inside Blender Gallery Wall Frame Studio
+        (function initFrameStageTilt() {
+            const stage = document.getElementById("frameStage");
+            const mockup = document.getElementById("frameMockup");
+            if (!stage || !mockup) return;
+            const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+            const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (!canHover || reduced) return;
+            stage.addEventListener("pointermove", (e) => {
+                const r = stage.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - 0.5;
+                const y = (e.clientY - r.top) / r.height - 0.5;
+                mockup.style.transform = `perspective(900px) rotateY(${(x * 12).toFixed(2)}deg) rotateX(${(-y * 10).toFixed(2)}deg) scale(1.02)`;
+            }, { passive: true });
+            stage.addEventListener("pointerleave", () => { mockup.style.transform = ""; });
+        })();
+
+        // #6 — TA | EN Language Switcher (persists in localStorage)
+        (function initLangToggle() {
+            const I18N = {
+                ta: {
+                    srv_eye: "What We Create / சேவைகள்",
+                    srv_title: "Our Creative Services",
+                    srv_desc: "Personalized gift frames, grand flex banners, 3D web invitations, AI videos, photo colour correction & cinematic editing. Preview approved on WhatsApp before final delivery.",
+                    inv_eye: "Interactive Demo / 3D அழைப்பிதழ்",
+                    inv_title: "Try a Live 3D Web Invitation",
+                    inv_desc: "Tap the golden MSK wax seal to open this royal digital invitation preview. We customize every invite with your couple names, music, Google Maps location, countdown & smooth 3D animations.",
+                },
+                en: {
+                    srv_eye: "What We Create",
+                    srv_title: "All 8 Creative Services",
+                    srv_desc: "Luxury photo frames, poster & flex design, imaginary art, 3D web invitations, AI videos, photo colour correction & video editing — preview approved on WhatsApp before delivery.",
+                    inv_eye: "Interactive Live Demo",
+                    inv_title: "Experience a 3D Web Invitation",
+                    inv_desc: "Tap the golden MSK wax seal to unveil the card. Every 3D web invite includes custom names, music, Google Maps directions, live countdown & silky mobile-first animations.",
+                }
+            };
+            const applyLang = (lang) => {
+                const dict = I18N[lang] || I18N.ta;
+                document.documentElement.lang = lang === "en" ? "en" : "ta";
+                document.querySelectorAll("[data-i18n]").forEach((el) => {
+                    const key = el.dataset.i18n;
+                    if (dict[key]) el.textContent = dict[key];
+                });
+                document.querySelectorAll(".tamil-sub").forEach((el) => {
+                    el.style.display = lang === "en" ? "none" : "";
+                });
+                document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+                try { localStorage.setItem("msk_lang", lang); } catch {}
+            };
+            document.querySelectorAll(".lang-btn").forEach((b) => {
+                b.addEventListener("click", () => applyLang(b.dataset.lang));
+            });
+            let saved = "ta";
+            try { saved = localStorage.getItem("msk_lang") || "ta"; } catch {}
+            applyLang(saved);
+        })();
+
         // Header links & mobile menu
         document.querySelectorAll(".dynamic-wa-link").forEach((el) => {
-            el.href = waUrl("Vanakkam MSK Studio! I would like to enquire about a design/frame order.");
+            el.href = waUrl(el.dataset.waMsg || "Vanakkam MSK Studio! I would like to enquire about a design/frame order.");
             el.target = "_blank";
             el.rel = "noopener noreferrer";
         });
